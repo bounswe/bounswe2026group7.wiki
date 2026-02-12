@@ -8,8 +8,6 @@
 * [Beratcan Doğan](Beratcan-Doğan)
 * [İbrahim Kayan](İbrahim-Kayan)
 * [Mehmet Bora Sarıoğlu](Mehmet-Bora-Sarıoğlu)
-* [Burak Ögüt](Burak Ögüt)
-
 </details>
 
 ---
