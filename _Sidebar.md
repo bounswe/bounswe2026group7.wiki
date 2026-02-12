@@ -20,7 +20,7 @@
 ---
 
 ### Weekly Meetings
-* [Weekly Meeting 1 (13.02.2026)](Weekly-Meeting-1)
+* [Weekly Meeting 1 (12.02.2026)](Weekly-Meeting-1)
 
 ---
 
