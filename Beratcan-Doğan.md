@@ -23,5 +23,5 @@ Outside of academics, I enjoy skiing and sailing.
 ---
 
 ## Contact
-- Email: [beratcan557@gmail.com](mailto:beratcan557@gmail.com)
-- LinkedIn: [linkedin.com/in/beratcan-doğan](https://www.linkedin.com/in/beratcan-do%C4%9Fan-750931177/)
+- Email: [click here](mailto:beratcan557@gmail.com)
+- LinkedIn: [click here](https://www.linkedin.com/in/beratcan-do%C4%9Fan-750931177/)
