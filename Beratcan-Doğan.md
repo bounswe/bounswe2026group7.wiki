@@ -1,4 +1,5 @@
-![Profile Photo](https://github.com/user-attachments/assets/82a7d24e-b256-4c71-9f30-f202a87d3255)
+<img src="[uploads/xxxxxx.jpg](https://github.com/user-attachments/assets/82a7d24e-b256-4c71-9f30-f202a87d3255)" width="200" />
+
 ## About Me
 I am Beratcan Doğan, a third-year Computer Engineering (CMPE) student.  
 I have a strong background in backend development and system-level programming.  
