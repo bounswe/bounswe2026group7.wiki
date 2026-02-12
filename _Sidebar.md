@@ -7,7 +7,7 @@
 * [Muhammet Sami Çakmak](Muhammet-Sami-Çakmak)
 * [Beratcan Doğan](Beratcan-Doğan)
 * [İbrahim Kayan](İbrahim-Kayan)
-* [Burak Ögüt]()
+* [Burak Ögüt](https://github.com/bounswe/bounswe2026group7/wiki/Burak-%C3%96g%C3%BCt)
 * [Mehmet Bora Sarıoğlu](Mehmet-Bora-Sarıoğlu)
 
 </details>
