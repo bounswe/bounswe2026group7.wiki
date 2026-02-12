@@ -1,0 +1,22 @@
+# Beratcan Doğan
+
+## About Me
+I am Beratcan Doğan, a third-year Computer Engineering (CMPE) student.  
+I have a strong background in backend development and system-level programming.  
+Outside of academics, I enjoy skiing and sailing.
+
+---
+
+## Skills
+- C
+- Python
+- C++
+- Java
+- Spring Boot
+- Assembly
+
+---
+
+## Contact
+- Email: [beratcan557@gmail.com](mailto:beratcan557@gmail.com)
+- LinkedIn: [linkedin.com/in/beratcan-doğan](https://www.linkedin.com/in/beratcan-do%C4%9Fan-750931177/)
