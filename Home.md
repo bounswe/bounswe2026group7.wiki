@@ -1,1 +1,27 @@
-Welcome to the bounswe2026group7 wiki!
+<details>
+  <summary><b>Team Members</b></summary>
+
+  * [Amin Abu-Hilga](Amin-Abu-Hilga)
+  * [Övgü Su Afşar](Ovgü-Su-Afşar)
+  * [Halis Tunay Aslan](Halis-Tunay-Aslan)
+  * [Muhammet Sami Çakmak](Muhammet-Sami-Çakmak)
+  * [Beratcan Doğan](Beratcan-Doğan)
+  * [İbrahim Kayan](İbrahim-Kayan)
+  * [Mehmet Bora Sarıoğlu](Mehmet-Bora-Sarıoğlu)
+</details>
+
+---
+
+### Weekly Meetings
+* [Weekly Meeting 1 (13.02.2026)](Weekly-Meeting-1)
+
+---
+
+### Lab Reports
+* [Lab 1 Report (12/02/2026)](Lab-1-Report-12-02-2026)
+
+---
+
+### Project Requirements
+* [Elicitation Questions YourProjectName](Elicitation-Questions-YourProjectName)
+* [Requirements](Requirements)
