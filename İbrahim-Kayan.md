@@ -12,13 +12,13 @@ During my internship, I developed a comprehensive web project where I gained han
 ## Skills
 - Java
 - Python
--C
--C++
--Assembly
--Spring Boot(Java)
--React 
--Node.js
--HTML/CSS , JavaScript
+- C
+- C++
+- Assembly
+- Spring Boot(Java)
+- React 
+- Node.js
+- HTML/CSS , JavaScript
 
 
 
