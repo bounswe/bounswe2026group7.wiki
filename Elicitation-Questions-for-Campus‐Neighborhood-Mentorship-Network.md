@@ -10,8 +10,8 @@
 9. **Accessibility**: Are there specific features needed to ensure the platform is easy to use for older retirees who may have varying levels of technical expertise?
 10. **Matching Algorithm Control**: Should the matching be fully automated by an algorithm, or should users be presented with a list of "top 3 recommended matches" to choose from themselves?
 11. **User Sign-Up Schema and User Verification**: How should the users sign up(via email, student email, professinal email, should they verify their identity via NFC chip on their I.D.)?
-12. What criteria will be used to select mentors? For example, will eligibility depend on professional experience, background verification, community involvement, or institutional partnerships?
-13. How will information about mentors (e.g., profession, experience, interests, availability, and location) be collected and verified? Will this data come from self-registration, partner organizations, or external public records?
-14. How will mentees (customers) define their mentorship preferences and criteria? For example, will they select preferences based on career interests, personal goals, personality traits, availability, geographic proximity, or preferred mentorship style?
-15. Will the platform provide guided questionnaires or recommendation tools to help mentees specify these criteria effectively?
+12. **What criteria will be used to select mentors?**: For example, will eligibility depend on professional experience, background verification, community involvement, or institutional partnerships?
+13. **How will information about mentors**: (e.g., profession, experience, interests, availability, and location) be collected and verified? Will this data come from self-registration, partner organizations, or external public records?
+14. **How will mentees (customers) define their mentorship preferences and criteria?**: For example, will they select preferences based on career interests, personal goals, personality traits, availability, geographic proximity, or preferred mentorship style?
+15. **Will the platform provide guided questionnaires or recommendation tools to help mentees specify these criteria effectively?**
 
