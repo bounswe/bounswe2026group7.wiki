@@ -1,10 +1,15 @@
-![cmpe354personal ](https://github.com/user-attachments/assets/7fba6054-ff33-4194-b801-61a766a06b45)# Burak Öğüt
-
-### About Me
-
-I am a 4th-grade Computer Engineering student with a interest in developing cross-platform mobile applications. When I am not focused on my studies, I am likely underwater as a CMAS 3-star diver or exploring new movements on the dance floor. I also have a great passion for the culinary arts, often experimenting with new recipes while listening to the latest music releases.
-
----
+<table>
+  <tr>
+    <td width="300" valign="top">
+      <img src="https://github.com/user-attachments/assets/7fba6054-ff33-4194-b801-61a766a06b45" width="200" alt="Burak Öğüt Profile Photo">
+    </td>
+    <td valign="top">
+      <h1>Burak Öğüt</h1>
+      <h3>About Me</h3>
+      <p>I am a 4th-grade Computer Engineering student at Bogazici University. Outside of my academic pursuits in software development, I am a passionate <b>CMAS 3-star scuba diver</b> and an active dancer. I enjoy exploring new music genres and experimenting with new recipes in the kitchen.</p>
+    </td>
+  </tr>
+</table>
 
 ### Skills
 * **Mobile Development**: React Native
