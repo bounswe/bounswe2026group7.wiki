@@ -9,4 +9,4 @@
 8. **Feedback Loops**: How should the system collect feedback on the "health" of the mentorship relationship without making either party feel uncomfortable?
 9. **Accessibility**: Are there specific features needed to ensure the platform is easy to use for older retirees who may have varying levels of technical expertise?
 10. **Matching Algorithm Control**: Should the matching be fully automated by an algorithm, or should users be presented with a list of "top 3 recommended matches" to choose from themselves?
-
+11. **User Sign-Up Schema and User Verification**: How should the users sign up(via email, student email, professinal email, should they verify their identity via NFC chip on their I.D.)?
