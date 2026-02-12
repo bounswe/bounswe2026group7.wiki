@@ -1,7 +1,7 @@
 <table>
   <tr>
-    <td width="300" valign="top">
-      <img src="https://github.com/user-attachments/assets/7fba6054-ff33-4194-b801-61a766a06b45" width="200" alt="Burak Öğüt Profile Photo">
+    <td width="300" valign="center">
+      <img src="https://github.com/user-attachments/assets/7fba6054-ff33-4194-b801-61a766a06b45" width="280" alt="Burak Öğüt Profile Photo">
     </td>
     <td valign="top">
       <h1>Burak Öğüt</h1>
