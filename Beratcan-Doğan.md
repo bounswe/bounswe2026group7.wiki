@@ -1,5 +1,3 @@
-# Beratcan Doğan
-
 ## About Me
 I am Beratcan Doğan, a third-year Computer Engineering (CMPE) student.  
 I have a strong background in backend development and system-level programming.  
