@@ -7,8 +7,8 @@ I have object orianted programing skills and experience of digital system design
 ---
 
 ## 🎯 Interests
-playing video games
-researching history
+- playing video games
+- researching history
 
 ---
 
