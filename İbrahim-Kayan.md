@@ -11,7 +11,7 @@ During my internship, I developed a comprehensive web project where I gained han
 
 ## Skills
 - Java
--Python
+- Python
 -C
 -C++
 -Assembly
