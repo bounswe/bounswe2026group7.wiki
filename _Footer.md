@@ -1,0 +1,3 @@
+Mentornship Criterias: 
+1-What criteria will be used to select mentors? For example, will eligibility depend on professional experience, background verification, community involvement, or institutional partnerships?
+2-How will information about mentors (e.g., profession, experience, interests, availability, and location) be collected and verified? Will this data come from self-registration, partner organizations, or external public records?
