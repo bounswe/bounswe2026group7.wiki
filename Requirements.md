@@ -12,4 +12,4 @@ This document provides the initial draft of functional and non-functional requir
 * **NFR1: Accessibility for Senior Users**: The user interface must adhere to accessibility standards (e.g., WCAG 2.1) including high-contrast modes and adjustable text sizes to ensure ease of use for retired professionals and neighborhood residents.
 
 ---
-*Linked to Issue: [#1](https://github.com/bounswe/bounswe2026group7/issues/1)*
+*Linked to Issue: [#1](https://github.com/bounswe/bounswe2026group7/issues/10)*
