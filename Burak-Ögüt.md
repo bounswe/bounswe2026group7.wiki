@@ -22,6 +22,5 @@ I am a 4th-grade Computer Engineering student with a interest in developing cros
 
 ### Contact
 * **Email**: [ogutburak5@gmail.com](ogutburak5@gmail.com)
-* **LinkedIn**: [linkedin.com/in/yourprofile](https://www.linkedin.com/in/yourprofile)
 
 ---
