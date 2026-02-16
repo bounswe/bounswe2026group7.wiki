@@ -1,5 +1,6 @@
 
 1. **Matching Criteria**: What specific factors (e.g., career field, academic major, shared hobbies, personality traits, or life goals) are most important to you when being matched with a mentor or mentee?
+ - Does user need to have ability to change weight of any of factors for matching, depending on what he values most among these factors  ?
 2. **Scheduling & Availability**: How should the system handle mentor availability to ensure it respects their time while providing students with enough meeting options?
 3. **Communication Preferences**: Do you prefer the platform to facilitate initial contact through built-in messaging, or should it simply provide contact information for external use (Email, LinkedIn, etc.)?
 4. **Goal Management**: What kind of tools would help you track progress? (e.g., a shared checklist of milestones, a joint calendar for deadlines, or a "goal board"?)
