@@ -22,6 +22,7 @@
 ---
 
 ### Agenda
+* Analysing our Teaching Assistant's first feedback to Lab 1.
 * Reviewing progress on GitHub Project and issue tracking.
 * Finalizing the elicitation questions for the project domain.
 * Discussing the transition from "In Progress" to "Waiting For Review" states.
@@ -31,7 +32,7 @@
 ---
 
 ### Discussion Items
-* **GitHub Management:** Discussed the successful initialization of the GitHub Project (#13). The team agreed that the current task stages (Todo, In Progress, Done) are working well for tracking progress.
+* **GitHub Management:** Discussed the successful initialization of the GitHub Project (#13). The team agreed that the current task stages (Todo, In Progress, Waiting for Review, Done) are working well for tracking progress.
 * **Elicitation Questions:** Reviewed the status of Issue #14 ("Fixing elicitation questions"). The team emphasized that all questions must be open-ended and requirement-focused to meet the acceptance criteria.
 * **Team Synergy:** Noted the helpful feedback provided on individual tasks, specifically regarding the project structure and labels. 
 * **Documentation:** Confirmed that personal wiki pages for lab reports are being initialized by everyone as per the previous action plan.
