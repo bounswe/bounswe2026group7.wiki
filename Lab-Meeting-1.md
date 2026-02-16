@@ -1,6 +1,6 @@
 
 
-# Weekly Meeting 1 (12.02.2026)
+# Lab Meeting 1 (12.02.2026)
 
 **Date:** 12.02.2026
 
