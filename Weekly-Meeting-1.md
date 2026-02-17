@@ -48,4 +48,4 @@
 | 2 | Update project wiki with finalized questions | Mehmet Bora | #14 |
 | 3 | Ensure all personal lab report pages are linked | Everyone | #209 |
 | 4 | Monitor “Scrumboard” for new task assignments | Everyone | - |
-| 5 | Writing this week's meeting notes and creating a template for future use | Burak | #17 |
+| 5 | Writing this week's meeting notes and creating a template for future use | Burak | #17(https://github.com/bounswe/bounswe2026group7/issues/17)|
