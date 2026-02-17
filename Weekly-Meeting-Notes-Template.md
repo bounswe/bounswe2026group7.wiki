@@ -46,10 +46,10 @@
 ## 🚀 Actions Taken
 *In this section, list the tasks generated from this meeting. Ensure they are also created as GitHub Issues.*
 
-| Task Description | Assigned To | Priority | Deadline |
-| :--- | :--- | :--- | :--- |
-| [Task Name] | [Member Name] | [Low/Mid/High] | YYYY-MM-DD |
-| [Task Name] | [Member Name] | [Low/Mid/High] | YYYY-MM-DD |
+| Task Description | Assigned To | Priority | Deadline | Issue Link |
+| :--- | :--- | :--- | :--- | :--- |
+| [Task Name] | [Member Name] | [Low/Mid/High] | YYYY-MM-DD | ... |
+| [Task Name] | [Member Name] | [Low/Mid/High] | YYYY-MM-DD | ... |
 
 ---
 *Next Meeting Date: [YYYY-MM-DD]*
