@@ -1,4 +1,4 @@
-# 2. Term - Meeting Report #1
+# Meeting Report #1
 
 ## 📅 Meeting Information
 * **Topic:** TA Feedback Evaluation & Discussion on Elicitations Questions
