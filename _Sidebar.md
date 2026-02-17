@@ -20,6 +20,7 @@
 ---
 
 ### Weekly Meetings
+* [Weekly Meeting Notes Template](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-Notes-Template)
 * [Lab Meeting 1 (12.02.2026)](Lab-Meeting-1)
 * [Weekly Meeting 1 (16.02.2026)](Weekly-Meeting-1)
 
