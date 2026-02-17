@@ -44,8 +44,7 @@
 
 | # | Action | Assigned To | Issue Links |
 | :--- | :--- | :--- | :--- |
-| 1 | Finalize high-quality set of elicitation questions | All | #14 |
-| 2 | Update project wiki with finalized questions | Mehmet Bora | #14 |
-| 3 | Ensure all personal lab report pages are linked | Everyone | #209 |
-| 4 | Monitor “Scrumboard” for new task assignments | Everyone | - |
-| 5 | Writing this week's meeting notes and creating a template for future use | Burak | #17(https://github.com/bounswe/bounswe2026group7/issues/17)|
+| 1 | Finalize high-quality set of elicitation questions | All | #14(https://github.com/bounswe/bounswe2026group7/issues/14)|
+| 2 | Update project wiki with extended questions | Mehmet Bora | #14(https://github.com/bounswe/bounswe2026group7/issues/14) |
+| 3 | Monitor “Scrumboard” for new task assignments | Everyone | - |
+| 4 | Writing this week's meeting notes and creating a template for future use | Burak | #17(https://github.com/bounswe/bounswe2026group7/issues/17)|
