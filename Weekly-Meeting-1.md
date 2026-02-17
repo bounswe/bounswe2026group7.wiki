@@ -46,5 +46,5 @@
 | :--- | :--- | :--- | :--- |
 | 1 | Finalize high-quality set of elicitation questions | All | #14(https://github.com/bounswe/bounswe2026group7/issues/14)|
 | 2 | Update project wiki with extended questions | Mehmet Bora | #14(https://github.com/bounswe/bounswe2026group7/issues/14) |
-| 3 | Monitor “Scrumboard” for new task assignments | Everyone | - |
+| 3 | Monitor “Scrumboard” for new task assignments | Burak and Mehmet Bora | #13(https://github.com/bounswe/bounswe2026group7/issues/13) |
 | 4 | Writing this week's meeting notes and creating a template for future use | Burak | #17(https://github.com/bounswe/bounswe2026group7/issues/17)|
