@@ -1,7 +1,7 @@
 # 2. Term - Meeting Report #1
 
 ## 📅 Meeting Information
-* **Topic:** TA Feedback Evaluation & Project Infrastructure Setup
+* **Topic:** TA Feedback Evaluation & Discussion on Elicitations Questions
 * **Date:** 2026-02-16
 * **Time:** 21:00 - 22:30
 * **Location:** Online - Google Meets
