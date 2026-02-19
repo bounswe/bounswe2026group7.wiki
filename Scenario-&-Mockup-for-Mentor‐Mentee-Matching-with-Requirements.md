@@ -62,6 +62,6 @@ Mock-up
 ## Candidate "Accept/Reject" decision portal.
 <img width="195" height="396" alt="Screenshot 2026-02-19 at 2 47 54 PM" src="https://github.com/user-attachments/assets/021af7c0-6c9b-4492-8cb2-f470efaf8055" />
 
-## Mentee task dashboard featuring environment setup (e.g., Anaconda) and review submission.
+## Mentee task dashboard
 <img width="192" height="399" alt="Screenshot 2026-02-19 at 2 48 03 PM" src="https://github.com/user-attachments/assets/7d2c4ef4-e458-409d-865b-0bc1d8ecba1c" />
 
