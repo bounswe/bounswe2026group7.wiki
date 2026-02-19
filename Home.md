@@ -10,7 +10,7 @@ We are a group of enthusiastic students from the CMPE 354 software engineering c
 * [Muhammet Sami Çakmak](https://github.com/bounswe/bounswe2026group7/wiki/Muhammet-Sami-%C3%87akmak)
 * [Beratcan Doğan](https://github.com/bounswe/bounswe2026group7/wiki/Beratcan-Do%C4%9Fan)
 * [İbrahim Kayan](https://github.com/bounswe/bounswe2026group7/wiki/%C4%B0brahim-Kayan)
-* [Mehmet Bora Sarıoğlu](https://github.com/bounswe/bounswe2026group7/wiki/Mehmet-Bora-Sar%C4%B1o%C4%9Flu)
+* [Mehmet Bora Sarıoğlu](https://github.com/bounswe/bounswe2026group7/wiki/Mehmet-Bora-Sar%C4%B1o%C4%9Flu)(Communicator)
 * [Burak Ögüt](https://github.com/bounswe/bounswe2026group7/wiki/Burak-%C3%96g%C3%BCt)
 
 ## 🧪 What is the Project?
