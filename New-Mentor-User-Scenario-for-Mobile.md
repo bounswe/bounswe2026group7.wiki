@@ -61,4 +61,7 @@ This scenario describes the onboarding process for Zeynep, a retired professiona
 ## 2) Choosing user type and profession, interests
 <img width="375" height="672" alt="image" src="https://github.com/user-attachments/assets/b940ff5d-fb47-4a90-9f73-1f63be0ae16a" />.
 ## 3) Creating her profile page and biography
-<img width="375" height="672" alt="image" src="https://github.com/user-attachments/assets/97fa2109-3a4d-4ed7-bd33-0c58df4e5c8e" />
+<img width="375" height="672" alt="image" src="https://github.com/user-attachments/assets/97fa2109-3a4d-4ed7-bd33-0c58df4e5c8e" />.
+## 4) Mentor selecting available time slots for meetings
+<img width="375" height="672" alt="image" src="https://github.com/user-attachments/assets/e64cc898-b2ee-4afc-933c-4bd68d0089a0" />
+
