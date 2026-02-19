@@ -28,7 +28,7 @@ Following the lab directives, the table below outlines the specific tasks comple
 | **Amin Abu-Hilga** | [Insert Task] | [#Issue] |
 | **Övgü Su Afşar** | Created Scenario, and Requirements  |[#20](https://github.com/bounswe/bounswe2026group7/issues/20)   |
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
-| **Muhammet Sami Çakmak** | Developed Mentee New User Scenario and created Web Mock-ups. | [#19](https://github.com/bounswe/bounswe2026group7/issues/19) |
+| **Muhammet Sami Çakmak** | Developed Mentee New User Scenario and created Web Mock-ups in Draw.io. | [#19](https://github.com/bounswe/bounswe2026group7/issues/19) |
 | **Beratcan Doğan** | Developed a Mentee New User Scenario and created mock-up. | [#19](https://github.com/bounswe/bounswe2026group7/issues/19) |
 | **İbrahim Kayan** | [Insert Task] | [#Issue] |
 | **Mehmet Bora Sarıoğlu** | Created Scenario,Mockup and Requirements for Mentor-Mentee matching | [#20](https://github.com/bounswe/bounswe2026group7/issues/20) |
