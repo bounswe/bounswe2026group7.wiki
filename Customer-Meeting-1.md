@@ -20,7 +20,7 @@
 | Amin Abu-Hilga           | ✓            |
 | Övgü Su Afşar            | ✓            |
 | Halis Tunay Aslan        |              |
-| Muhammet Sami Çakmak     |              |
+| Muhammet Sami Çakmak     | ✓            |
 | Beratcan Doğan           | ✓            |
 | İbrahim Kayan            | ✓            |
 | Burak Öğüt               | ✓            |
