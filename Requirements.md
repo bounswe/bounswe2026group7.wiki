@@ -98,47 +98,48 @@ There shall be two types of users: Mentees and Mentors.
 
 **1.2.1.1** The system shall send push notifications for new matches.
 
-1.2.1.2 The system shall send push notifications for new messages.
+**1.2.1.2** The system shall send push notifications for new messages.
 
-1.2.1.3 The system shall send notifications for meeting reminders.
+**1.2.1.3** The system shall send notifications for meeting reminders.
 
-1.2.1.4 Notifications shall only be sent to relevant users.
+**1.2.1.4** Notifications shall only be sent to relevant users.
 
-1.2.2 Profiles
+**1.2.2 Profiles**
 
-1.2.2.1 User profiles shall include background, goals, skills, and interests.
+**1.2.2.1** User profiles shall include background, goals, skills, and interests.
 
-1.2.2.2 Profiles shall display mentoring preferences.
+**1.2.2.2** Profiles shall display mentoring preferences.
 
-1.2.2.3 Users shall be able to control profile visibility.
+**1.2.2.3** Users shall be able to control profile visibility.
 
-1.2.3 Sign-Up & Authentication
+**1.2.3 Sign-Up & Authentication**
 
-1.2.3.1 Users shall register with real name, email, and password.
+**1.2.3.1** Users shall register with real name, email, and password.
 
-1.2.3.2 Email addresses shall be unique.
+**1.2.3.2** Email addresses shall be unique.
 
-1.2.3.3 Passwords shall meet defined security criteria.
+**1.2.3.3** Passwords shall meet defined security criteria.
 
-1.2.3.4 Email addresses shall be verified before account activation.
+**1.2.3.4** Email addresses shall be verified before account activation.
 
-2. Non-Functional Requirements
-2.1 Availability
+**2. Non-Functional Requirements**
 
-2.1.1 The system shall be available 24/7 except during maintenance periods.
+**2.1 Availability**
 
-2.1.2 The system shall support web and mobile access.
+**2.1.1** The system shall be available 24/7 except during maintenance periods.
 
-2.2 Security
+**2.1.2** The system shall support web and mobile access.
 
-2.2.1 User passwords shall be stored as hashed in the database.
+**2.2 Security**
 
-2.2.2 Communication between users shall be encrypted.
+**2.2.1** User passwords shall be stored as hashed in the database.
 
-2.2.3 The system shall comply with GDPR and KVKK regulations.
+**2.2.2** Communication between users shall be encrypted.
 
-2.3 Performance
+**2.2.3** The system shall comply with GDPR and KVKK regulations.
 
-2.3.1 The system shall deliver notifications within 5 seconds of triggering events.
+**2.3 Performance**
 
-2.3.2 The system shall support concurrent mentor-mentee sessions without performance degradation.
+**2.3.1** The system shall deliver notifications within 5 seconds of triggering events.
+
+**2.3.2** The system shall support concurrent mentor-mentee sessions without performance degradation.
