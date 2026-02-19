@@ -1,71 +1,80 @@
-# Scenario: Abdülmecid Registers and Gets Matched with a Mentor
+# New Mentee User Scenario
 
-## Scenario Title
-Abdülmecid registers to the system and gets matched with a mentor.
+## User Profile
 
-## Primary Actor
-Abdülmecid Kaya – 2nd year Computer Engineering student
+Abdülmecid Kaya
+Undergraduate Student
+Male
+Studies Computer Engineering at a university
+Interested in Data Science and Artificial Intelligence
+Wants career guidance and industry mentorship
 
-## Stakeholders
-- Abdülmecid (Mentee)
-- Mentor (Industry Professional)
-- System Administrator
+---
 
-## Background
+## Goals
 
-Abdülmecid is a second-year Computer Engineering student who wants to pursue a career in data science. 
-He feels uncertain about which technical skills to focus on and wants guidance from someone working in the industry. 
-He hears about the Mentor–Mentee platform through his university department and decides to sign up.
+- Wants to sign up for the platform
+- Wants to complete his profile
+- Wants to find a mentor in Data Science
+- Wants to request mentorship
+- Wants to get matched with a suitable mentor
 
-## Preconditions
+---
+
+## Pre-Conditions
+
+- There are registered mentors in the system.
+- Mentors have completed their profiles.
+- Matching mechanism is active.
 - The platform is operational.
-- There are registered mentors in different industries.
-- The matching mechanism is active.
 
-## Trigger
-Abdülmecid visits the platform website to find a mentor.
+---
 
-## Main Flow
+## Scenario
 
-1. Abdülmecid opens the platform homepage.
-2. He clicks the “Sign Up” button.
-3. The system displays the registration form.
-4. Abdülmecid enters his name, university email, and creates a password.
-5. He selects “Mentee” as his role.
-6. He submits the form.
-7. The system validates his input and creates his account.
-8. Abdülmecid is redirected to the profile completion page.
-9. He fills in the following details:
-   - Major: Computer Engineering
-   - Career Interest: Data Science
-   - Skills: Python (Beginner), Statistics (Intermediate)
-   - Preferred Industry: Technology / AI
-   - Preferred Meeting Frequency: Once per month
-10. Abdülmecid submits his profile.
-11. The system analyzes his preferences and skills.
-12. The system generates a ranked list of mentors who:
-    - Work in data science or AI
-    - Indicated availability
-    - Match his preferred meeting frequency
-13. The system displays three recommended mentors.
-14. Abdülmecid reviews the mentor profiles.
-15. He selects Mehmet Demir, a Senior Data Scientist at a tech company.
-16. He clicks “Request Mentorship” and writes a short motivation message.
-17. The system confirms that his request has been successfully sent.
+Opens the website and clicks the "Sign Up" button.
 
-## Alternative Flows
+Signs up using his university email (authentication method to be decided), creates a password, and verifies his email address.
 
-A1 – Email Already Exists:
-If Abdülmecid’s email is already registered, the system informs him and suggests logging in.
+After verification, he is redirected to complete his profile.
 
-A2 – Incomplete Profile:
-If Abdülmecid attempts to proceed without completing required profile fields, the system highlights missing fields.
+Provides information about:
+- Major
+- Career interests
+- Technical skills
+- Preferred industry
+- Preferred meeting frequency
 
-A3 – No Suitable Mentor Found:
-If no mentor matches Abdülmecid’s criteria, the system informs him and suggests adjusting his preferences.
+Submits his profile information.
 
-## Postconditions
-- Abdülmecid has a registered mentee account.
-- His profile information is stored in the system.
-- A mentor recommendation list is generated.
-- A mentorship request is created in the system.
+The system analyzes his inputs and generates a list of recommended mentors based on matching criteria (industry, skills, availability).
+
+Reviews the recommended mentor profiles.
+
+Clicks on one mentor’s profile to see detailed information.
+
+Decides to request mentorship and writes a short motivation message.
+
+Sends the mentorship request.
+
+The system creates a match request record and notifies the selected mentor.
+
+The request is pending mentor approval.
+
+---
+
+## Criteria
+
+1.1.1.1 Mentees shall be able to create an account.
+1.1.1.2 Users shall provide real name, e-mail address, and password during registration.
+1.1.1.3 E-mail addresses shall be unique.
+1.1.1.4 E-mail addresses shall be verified.
+1.1.1.5 Passwords shall meet defined security criteria.
+1.1.2.1 Mentees shall be able to complete their profile after registration.
+1.1.2.2 Profile shall include career interests, skills, and preferences.
+1.1.3.1 The system shall generate mentor recommendations based on matching criteria.
+1.1.3.2 Matching shall consider at least industry, skills, and availability.
+1.1.4.1 Mentees shall be able to view mentor profiles.
+1.1.4.2 Mentees shall be able to send mentorship requests.
+1.1.4.3 The system shall notify mentors when a request is sent.
+1.1.4.4 Mentorship requests shall remain pending until accepted or rejected.
