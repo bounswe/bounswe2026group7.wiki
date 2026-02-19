@@ -31,6 +31,6 @@ Following the lab directives, the table below outlines the specific tasks comple
 | **Muhammet Sami Çakmak** | [Insert Task] | [#Issue] |
 | **Beratcan Doğan** | Developed a Mentee New User Scenario and created mock-up. | [#19](https://github.com/bounswe/bounswe2026group7/issues/19) |
 | **İbrahim Kayan** | [Insert Task] | [#Issue] |
-| **Mehmet Bora Sarıoğlu** | [Insert Task] | [#Issue] |
+| **Mehmet Bora Sarıoğlu** | Created Scenario,Mockup and Requirements for Mentor-Mentee matching | [#20](https://github.com/bounswe/bounswe2026group7/issues/20) |
 
 ---
