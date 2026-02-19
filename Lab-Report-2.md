@@ -4,7 +4,7 @@
 
 As part of this lab, we have specified requirements through user-centric scenarios and corresponding visual mock-ups. 
 
-* **Scenario 1 (Mentor Registration - Zeynep)**: [Scenario-Mentor-Registration-Zeynep](Scenario-Mentor-Registration-Zeynep)
+* **Scenario 1 (Mentor Registration - Zeynep)**: [Scenario-Mentor-Registration-Zeynep](https://github.com/bounswe/bounswe2026group7/wiki/New-Mentor-User-Scenario-for-Mobile)
 * **Scenario 2 (Student Discovery)**: [Link to Scenario 2]
 * **Scenario 3 (Meeting Coordination)**: [Link to Scenario 3]
 * **Scenario 4 (Resource Sharing)**: [Link to Scenario 4]
