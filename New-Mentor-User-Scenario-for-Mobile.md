@@ -1,5 +1,18 @@
 # Scenario: Mentor Registration and Profile Setup
 
+<table>
+  <tr>
+    <td width="300" valign="center">
+      <img src="https://via.placeholder.com/280x280.png?text=Mentor+Photo" width="280" alt="Zeynep Profile Photo">
+    </td>
+    <td valign="top">
+      <h1>Zeynep</h1>
+      <h3>About Me</h3>
+      <p>I am a 46-year-old <b>Professor of Sociology at Marmara University</b>, currently residing in <b>Beşiktaş, Istanbul</b>. With an extensive academic background and a deep interest in community dynamics, I joined the mentorship network to share my professional insights and life experiences with the next generation of students.</p>
+    </td>
+  </tr>
+</table>
+
 ## 📝 Description
 This scenario describes the onboarding process for Zeynep, a retired professional, who joins the platform as a mentor using her email address. The process focuses on capturing her professional background, personal interests, and schedule availability without complex verification steps.
 
