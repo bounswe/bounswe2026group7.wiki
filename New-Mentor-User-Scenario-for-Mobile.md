@@ -43,7 +43,6 @@ This scenario describes the onboarding process for Zeynep, a retired professiona
 * **Role-Based Registration**: The system shall allow users to register by selecting a specific role, such as "Mentor," using a unique email address and password. **(1.1.1, 1.2.3.1, 1.2.3.2)**
 * **Professional Profiling**: Mentors shall be able to select their primary professional field and provide current institutional/university affiliations. **(1.1.1.2.1, 1.2.2.1)**
 * **Interest Mapping**: The system shall provide a multi-select interface for mentors to categorize personal interests and hobbies for non-professional matching. **(1.2.2.1)**
-* **Preference Weighting**: Mentors shall be able to adjust the "weight" of matching factors (e.g., giving higher priority to hobbies over career field) using a slider or similar tool. **(1.1.1.2.2, 1.1.2.1)**
 * **Bio Management**: Mentors shall be able to write and store a textual biography to provide qualitative context to potential mentees. **(1.1.1.2.1, 1.2.2.1)**
 * **Availability Scheduling**: The system shall provide a calendar-based interface for mentors to select and publish specific weekly time slots for meetings. **(1.1.1.2.3, 1.1.4.1)**
 * **Public Profile Visibility**: Once the registration is complete, the system shall generate a public mentor profile viewable by eligible mentees. **(1.2.2.3)**
