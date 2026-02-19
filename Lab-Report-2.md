@@ -24,7 +24,7 @@ Following the lab directives, the table below outlines the specific tasks comple
 
 | Name | Task | Linked Issue |
 | :--- | :--- | :--- |
-| **Burak Öğüt** | Developed Mentor Registration Scenario (Zeynep) and created Mobile Mock-ups in Lucidchart. | [#14](https://github.com/bounswe/bounswe2026group7/issues/14) |
+| **Burak Öğüt** | Developed Mentor Registration Scenario (Zeynep), created Mobile Mock-ups in Lucidchart and created the lab 2 report page. | [#23,#22](https://github.com/bounswe/bounswe2026group7/issues/14) |
 | **Amin Abu-Hilga** | Developed Mentee New User Scenario (Abdulmecid) and created Web Mock-up (email validation) in Draw.io. Corrected and checked whether requirements in scenario are in req. page as well. | [#19](https://github.com/bounswe/bounswe2026group7/issues/19) |
 | **Övgü Su Afşar** | Created Scenario, and Requirements  |[#20](https://github.com/bounswe/bounswe2026group7/issues/20)   |
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
