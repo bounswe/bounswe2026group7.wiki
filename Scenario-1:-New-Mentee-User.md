@@ -1,92 +1,68 @@
-# New Mentee User Scenario
-
 ## User Profile
 
-Abdülmecid Kaya
-Undergraduate Student
-Male
-Studies Computer Engineering at a university
-Interested in Data Science and Artificial Intelligence
-Wants career guidance and industry mentorship
-
----
+**Abdülmecid Kaya** is a 2nd-year Computer Engineering student interested in building a career in data science. He is motivated, curious, and actively looking for industry guidance but feels uncertain about which technical skills and career steps to prioritize.
 
 ## Goals
 
-- Wants to sign up for the platform
-- Wants to complete his profile
-- Wants to find a mentor in Data Science
-- Wants to request mentorship
-- Wants to get matched with a suitable mentor
-
----
+* Find guidance from an experienced industry mentor.
+* Clarify which technical skills to focus on for a data science career.
+* Build professional connections and receive career direction.
+* Engage in regular mentorship meetings for long-term development.
 
 ## Pre-Conditions
 
-- There are registered mentors in the system.
-- Mentors have completed their profiles.
-- Matching mechanism is active.
-- The platform is operational.
+* The mentorship platform is operational.
+* Mentors from various industries are registered in the system.
+* The matching algorithm is active and capable of generating recommendations.
+* Abdülmecid has access to the platform website.
 
----
+## Main Flow
 
-## Scenario
+1. User opens the mentorship platform homepage.
+2. User clicks the “Sign Up” button.
+3. System displays the registration form.
+4. User enters name, university email, and password.
+5. User selects “Mentee” as the role.
+6. User submits the registration form.
+7. System validates the information and creates the account.
+8. System redirects user to the profile completion page.
+9. User fills in profile details:
 
-Opens the website and clicks the "Sign Up" button.
+   * Major: Computer Engineering
+   * Career Interest: Data Science
+   * Skills: Python (Beginner), Statistics (Intermediate)
+   * Preferred Industry: Technology / AI
+   * Preferred Meeting Frequency: Once per month
+10. User submits the completed profile.
+11. System analyzes user preferences and skills.
+12. System generates a ranked list of mentors who match:
 
-Signs up using his university email (authentication method to be decided), creates a password, and verifies his email address.
+* Data science / AI expertise
+* Availability
+* Preferred meeting frequency
 
-After verification, he is redirected to complete his profile.
-
-Provides information about:
-- Major
-- Career interests
-- Technical skills
-- Preferred industry
-- Preferred meeting frequency
-
-Submits his profile information.
-
-The system analyzes his inputs and generates a list of recommended mentors based on matching criteria (industry, skills, availability).
-
-Reviews the recommended mentor profiles.
-
-Clicks on one mentor’s profile to see detailed information.
-
-Decides to request mentorship and writes a short motivation message.
-
-Sends the mentorship request.
-
-The system creates a match request record and notifies the selected mentor.
-
-The request is pending mentor approval.
-
----
+13. System displays three recommended mentors.
+14. User reviews mentor profiles.
+15. User selects **Mehmet Demir**.
+16. User clicks “Request Mentorship” and writes a motivation message.
+17. System confirms the mentorship request has been sent successfully.
 
 ## Criteria
 
-1.1.1.1 Mentees shall be able to create an account.
+* FR-1.1 User shall be able to register as a mentee.
+* FR-1.2 System shall validate user credentials and create an account.
+* FR-1.3 User shall be able to complete a personal and professional profile.
+* FR-1.4 System shall analyze user preferences and skills.
+* FR-1.5 System shall generate mentor recommendations based on matching criteria.
+* FR-1.6 User shall be able to view mentor profiles.
+* FR-1.7 User shall be able to send a mentorship request.
+* FR-1.8 System shall notify the user that the request was successfully submitted.
 
-1.1.1.2 Users shall provide real name, e-mail address, and password during registration.
+## Mock-up
 
-1.1.1.3 E-mail addresses shall be unique.
-
-1.1.1.4 E-mail addresses shall be verified.
-
-1.1.1.5 Passwords shall meet defined security criteria.
-
-1.1.2.1 Mentees shall be able to complete their profile after registration.
-
-1.1.2.2 Profile shall include career interests, skills, and preferences.
-
-1.1.3.1 The system shall generate mentor recommendations based on matching criteria.
-
-1.1.3.2 Matching shall consider at least industry, skills, and availability.
-
-1.1.4.1 Mentees shall be able to view mentor profiles.
-
-1.1.4.2 Mentees shall be able to send mentorship requests.
-
-1.1.4.3 The system shall notify mentors when a request is sent.
-
-1.1.4.4 Mentorship requests shall remain pending until accepted or rejected.
+* Homepage with “Sign Up” button
+* Registration form (name, email, password, role)
+* Profile completion page (skills, interests, preferences)
+* Mentor recommendation list screen
+* Mentor profile detail page
+* Mentorship request form / confirmation screen
