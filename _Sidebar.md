@@ -33,4 +33,4 @@
 ---
 
 ### 🎦 Scenarios and Mock-ups
-* [New Mentee Scenario]()
+* [New Mentee Scenario](https://github.com/bounswe/bounswe2026group7/wiki/Scenario-1:-New-Mentee-User)
