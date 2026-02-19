@@ -62,7 +62,11 @@
 ## Mock-up
 
 * Homepage with “Sign Up” button
+<img width="1151" height="872" alt="page1 drawio" src="https://github.com/user-attachments/assets/69046aae-5f75-4b6e-b94f-864d9bf74139" />
+
 * Registration form (name, email, password, role)
+<img width="1151" height="871" alt="Page-2 drawio" src="https://github.com/user-attachments/assets/cf4a72d4-08ab-4659-8b96-4ea0aa69764a" />
+
 * Email Validation page
 <img width="531" height="321" alt="email_abdul_valid" src="https://github.com/user-attachments/assets/53d3e532-0263-48e1-8f48-acef0b97f8c5" />
 
