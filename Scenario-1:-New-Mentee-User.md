@@ -63,6 +63,10 @@
 
 * Homepage with “Sign Up” button
 * Registration form (name, email, password, role)
+* Email Validation page
+<img width="531" height="321" alt="email_abdul_valid" src="https://github.com/user-attachments/assets/53d3e532-0263-48e1-8f48-acef0b97f8c5" />
+
+
 * Profile completion page (skills, interests, preferences)
 * Mentor recommendation list screen
 * Mentor profile detail page
