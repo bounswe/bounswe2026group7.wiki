@@ -3,7 +3,7 @@
 <table>
   <tr>
     <td width="300" valign="center">
-      <img src="https://via.placeholder.com/280x280.png?text=Mentor+Photo" width="280" alt="Zeynep Profile Photo">
+      <img src="https://placehold.co/280x280/png?text=Zeynep+Profile" width="280" alt="Zeynep Profile Photo">
     </td>
     <td valign="top">
       <h1>Zeynep</h1>
