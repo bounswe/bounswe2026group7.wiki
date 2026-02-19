@@ -57,5 +57,6 @@ This scenario describes the onboarding process for Zeynep, a retired professiona
 ---
 ## 1) Register and Gmail Verification
 <img width="375" height="672" alt="image" src="https://github.com/user-attachments/assets/3a8f16c6-054b-4745-8908-bdcf181d587c" />
+
 ## 2) Choosing user type and profession, interests
 <img width="375" height="672" alt="image" src="https://github.com/user-attachments/assets/b940ff5d-fb47-4a90-9f73-1f63be0ae16a" />
