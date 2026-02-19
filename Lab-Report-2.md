@@ -5,7 +5,7 @@
 As part of this lab, we have specified requirements through user-centric scenarios and corresponding visual mock-ups. 
 
 * **Scenario 1 (Mentor Registration for Mobile - Zeynep)**: [Scenario-Mentor-Registration-Zeynep](https://github.com/bounswe/bounswe2026group7/wiki/New-Mentor-User-Scenario-for-Mobile)
-* **Scenario 2 (Mentee Registiration for Mobile)**: [Link to Scenario 2]
+* **Scenario 2 (Mentee Registiration for Mobile)**: [Mentor-Mentee Matching Scenario](https://github.com/bounswe/bounswe2026group7/wiki/Scenario-&-Mockup-for-Mentor%E2%80%90Mentee-Matching-with-Requirements)
 * **Scenario 3 (Mentee Registiration for Web)**: [New Mentee User Scenario](https://github.com/bounswe/bounswe2026group7/wiki/Scenario-1:-New-Mentee-User)
 
 ---
