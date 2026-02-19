@@ -4,10 +4,11 @@
 
 ## Goals
 
-* Find guidance from an experienced industry mentor.
-* Clarify which technical skills to focus on for a data science career.
-* Build professional connections and receive career direction.
-* Engage in regular mentorship meetings for long-term development.
+* Wants to sign up for the platform
+* Wants to complete his profile
+* Wants to find a mentor in Data Science
+* Wants to request mentorship
+* Wants to get matched with a suitable mentor
 
 ## Pre-Conditions
 
