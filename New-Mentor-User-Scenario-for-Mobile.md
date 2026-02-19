@@ -59,4 +59,6 @@ This scenario describes the onboarding process for Zeynep, a retired professiona
 <img width="375" height="672" alt="image" src="https://github.com/user-attachments/assets/3a8f16c6-054b-4745-8908-bdcf181d587c" />.
 
 ## 2) Choosing user type and profession, interests
-<img width="375" height="672" alt="image" src="https://github.com/user-attachments/assets/b940ff5d-fb47-4a90-9f73-1f63be0ae16a" />
+<img width="375" height="672" alt="image" src="https://github.com/user-attachments/assets/b940ff5d-fb47-4a90-9f73-1f63be0ae16a" />.
+## 3) Creating her profile page and biography
+<img width="375" height="672" alt="image" src="https://github.com/user-attachments/assets/97fa2109-3a4d-4ed7-bd33-0c58df4e5c8e" />
