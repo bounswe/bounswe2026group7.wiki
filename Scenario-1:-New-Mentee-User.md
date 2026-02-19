@@ -25,7 +25,7 @@
 4. User enters name, email, and password.
 5. User selects “Mentee” as the role.
 6. User submits the registration form.
-7. System validates the information by requiring user to confirm registration from its email and creates the account.
+7. System validates the information by requiring user to confirm registration by sending code to its email and creates the account.
 8. System redirects user to the profile completion page.
 9. User fills in profile details:
 
