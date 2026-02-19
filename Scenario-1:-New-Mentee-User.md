@@ -73,6 +73,8 @@
 
 * Profile completion page (skills, interests, preferences)
 <img width="702" height="422" alt="Başlıksız Diyagram-Sayfa -1 drawio" src="https://github.com/user-attachments/assets/072938a8-7cd0-4da4-87d2-3d3ea7111791" />
+<img width="701" height="422" alt="Başlıksız Diyagram-Sayfa-3 drawio" src="https://github.com/user-attachments/assets/dcb03558-82fb-4478-b710-9df2e80a54bb" />
+
 
 * Mentor recommendation list screen
 * Mentor profile detail page
