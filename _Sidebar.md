@@ -28,7 +28,7 @@
 ---
 
 ### Customer Meetings
-* [Customer Meeting 1](https://github.com/bounswe/bounswe2026group7/wiki/Customer-Meeting-1)
+* [Customer Meeting #1](https://github.com/bounswe/bounswe2026group7/wiki/Customer-Meeting-1)
 
 ---
 
