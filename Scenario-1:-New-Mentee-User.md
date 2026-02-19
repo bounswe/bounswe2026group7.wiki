@@ -1,6 +1,22 @@
 ## User Profile
+<table>
+  <thead>
+    <tr>
+      <th align="left">
+        <img src="https://github.com/user-attachments/assets/f0773bcf-8e70-4598-9ea0-090d6d85e129" alt="Abdülmecid Kaya" width="200px;">
+      </th>
+      <th align="left">
+        Abdülmecid Kaya <br>
+        2nd-year Computer Engineering Student <br>
+        Aspiring Data Scientist <br>
+        Motivated and curious learner <br>
+        Interested in industry guidance and mentorship <br>
+        Exploring which technical skills and career steps to prioritize
+      </th>
+    </tr>
+  </thead>
+</table>
 
-**Abdülmecid Kaya** is a 2nd-year Computer Engineering student interested in building a career in data science. He is motivated, curious, and actively looking for industry guidance but feels uncertain about which technical skills and career steps to prioritize.
 
 ## Goals
 
