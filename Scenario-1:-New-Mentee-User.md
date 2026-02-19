@@ -21,14 +21,14 @@
 1. User opens the mentorship platform homepage.
 2. User clicks the “Sign Up” button.
 3. System displays the registration form.
-4. User enters name, university email, and password.
+4. User enters name, email, and password.
 5. User selects “Mentee” as the role.
 6. User submits the registration form.
-7. System validates the information and creates the account.
+7. System validates the information by requiring user to confirm registration from its email and creates the account.
 8. System redirects user to the profile completion page.
 9. User fills in profile details:
 
-   * Major: Computer Engineering
+   * Major: Computer Engineering (optional)
    * Career Interest: Data Science
    * Skills: Python (Beginner), Statistics (Intermediate)
    * Preferred Industry: Technology / AI
