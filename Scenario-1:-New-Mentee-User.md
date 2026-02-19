@@ -68,7 +68,7 @@
 <img width="1151" height="871" alt="Page-2 drawio" src="https://github.com/user-attachments/assets/cf4a72d4-08ab-4659-8b96-4ea0aa69764a" />
 
 * Email Validation page
-<img width="531" height="321" alt="email_abdul_valid" src="https://github.com/user-attachments/assets/53d3e532-0263-48e1-8f48-acef0b97f8c5" />
+<img width="1021" height="601" alt="email_validation drawio2" src="https://github.com/user-attachments/assets/d62cf966-2fee-44fd-8ee3-c4be51a61e80" />
 
 
 * Profile completion page (skills, interests, preferences)
