@@ -29,3 +29,8 @@
 ### Project Requirements
 * [Elicitation Questions](https://github.com/bounswe/bounswe2026group7/wiki/Elicitation-Questions-for-Campus%E2%80%90Neighborhood-Mentorship-Network)
 * [Requirements](Requirements)
+
+---
+
+### 🎦 Scenarios and Mock-ups
+* [New Mentee Scenario]()
