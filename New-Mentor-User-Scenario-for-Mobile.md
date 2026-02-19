@@ -55,3 +55,6 @@ This scenario describes the onboarding process for Zeynep, a retired professiona
 *(Placeholder for the mock-up images showing the email registration and profile setup screens.)*
 
 ---
+<img width="375" height="672" alt="image" src="https://github.com/user-attachments/assets/3a8f16c6-054b-4745-8908-bdcf181d587c" />
+<img width="252" height="533" alt="image" src="https://github.com/user-attachments/assets/b940ff5d-fb47-4a90-9f73-1f63be0ae16a" />
+
