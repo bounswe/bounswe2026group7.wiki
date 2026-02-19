@@ -3,6 +3,8 @@
 <table>
   <tr>
     <td width="300" valign="center">
+![Uploading 31392971263.jpg…]()
+
       <img src="https://via.placeholder.com/280x280.png?text=Mentor+Photo" width="280" alt="Zeynep Profile Photo">
     </td>
     <td valign="top">
