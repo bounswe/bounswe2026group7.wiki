@@ -58,6 +58,8 @@ There shall be two types of users: Mentees and Mentors.
 
 **1.1.2.4** Mentors shall not be matched beyond their maximum mentee capacity.
 
+**1.1.2.5** The system shall notify the user that the request was successfully submitted.
+
 **1.1.3 Messaging & Communication**
 
 **1.1.3.1** The platform shall provide an in-app messaging system.
