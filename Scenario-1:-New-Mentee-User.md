@@ -50,14 +50,13 @@
 
 ## Criteria
 
-* FR-1.1 User shall be able to register as a mentee.
-* FR-1.2 System shall validate user credentials and create an account.
-* FR-1.3 User shall be able to complete a personal and professional profile.
-* FR-1.4 System shall analyze user preferences and skills.
-* FR-1.5 System shall generate mentor recommendations based on matching criteria.
-* FR-1.6 User shall be able to view mentor profiles.
-* FR-1.7 User shall be able to send a mentorship request.
-* FR-1.8 System shall notify the user that the request was successfully submitted.
+* 1.1.1.1.1 User shall be able to register as a mentee.
+* 1.2.2.1 System shall validate user credentials and create an account.
+* 1.1.1.1.2 User shall be able to complete a personal and professional profile.
+* 1.1.2.1 System shall generate mentor recommendations based on matching criteria.
+* 1.1.1.1.3 User shall be able to view mentor profiles.
+* 1.1.1.1.4 User shall be able to send a mentorship request.
+* 1.1.2.5 System shall notify the user that the request was successfully submitted.
 
 ## Mock-up
 
