@@ -7,7 +7,7 @@
 * **FR3: Experience Pairing**: The system should match mentors and mentees based on shared life experiences and personal backgrounds.
 * **FR4: Availability Display**: The system should provide a real-time view of a mentor’s available time slots.
 * **FR5: Appointment Booking**: The system shall allow mentees to reserve mentorship sessions directly through an integrated interface.
-* **FR6: User Account Creation**: The system shall enable users to create an account by selecting specific roles (e.g., Mentor, Mentee) and providing unique authentication credentials.
+* **FR6: User Account Creation**: The system shall enable users to create an account by selecting specific roles and providing unique authentication credentials.
 * **FR7: Weighted Matching Customization**: The system shall allow users to manually adjust the importance or "weight" of different matching parameters (academic, career, or interests) to influence the suggestion algorithm.
 * **FR8: Profile Content and Visibility**: The system shall allow users to maintain a personal profile including qualitative information (biographies) and control the public visibility of this profile to other users.
 
