@@ -31,10 +31,10 @@
 ---
 
 ## 💬 Discussion
-* **[Headers]:** : The TA’s feedback regarding requirement headers was discussed. It was noted that headers should be reformatted using thicker fonts or clearer nested numbering to improve readability.
-* **[Scenario 2]:** Feedback for Scenario 2 was reviewed. Although the user profile, mock-ups, and criteria were strong, the structure of the goals, pre-conditions, and main flow sections needs to be reorganized.
-* **[Scenario 3]:** Feedback for Scenario 3 was discussed. The mock-up section was found to be incomplete, with missing images for steps 11–17.
-* **[Sequence Diagram]:** The team discussed the importance of preparing a clear and consistent sequence diagram for the next lab, ensuring it aligns with the updated scenarios and follows UML standards.
+* **Headers:** : The TA’s feedback regarding requirement headers was discussed. It was noted that headers should be reformatted using thicker fonts or clearer nested numbering to improve readability.
+* **Scenario 2:** Feedback for Scenario 2 was reviewed. Although the user profile, mock-ups, and criteria were strong, the structure of the goals, pre-conditions, and main flow sections needs to be reorganized.
+* **Scenario 3:** Feedback for Scenario 3 was discussed. The mock-up section was found to be incomplete, with missing images for steps 11–17.
+* **Sequence Diagram:** The team discussed the importance of preparing a clear and consistent sequence diagram for the next lab, ensuring it aligns with the updated scenarios and follows UML standards.
 
 ---
 
