@@ -15,42 +15,40 @@ Is a Teaching Assistant for the Computer Vision course in Bogazici.
 Male
 
 # Goals
-Wants to help undergrad students who want to get into Computer Vision research or learn basic programming.
-He wants to mentor motivated undergraduate students who are already conducting computer vision research.
-He wants to mentor highschool students who are studying for their university entrance exam.
+
+* The user wants to help undergraduate students who are interested in getting into Computer Vision research or learning basic programming.
+* He aims to mentor motivated undergraduate students who are already conducting research in the field.
+* He wants to provide guidance to high school students preparing for their university entrance exams.
 
 # Pre-Conditions
-User is already registered to the system.
-User has already created his profile and filled out his schedule.
-User does not have any mentees prior to this scenario.
+
+* The user is already registered to the system.
+* The user has already created his profile and filled out his schedule.
+* The user does not have any mentees prior to the start of this scenario.
 
 # Main Flow
 
-User recieves a push notification that he has matched with a candiadate mentee.
-User initiates initial contact with his new possible mentee.
-User accepts becoming mentor for his candidate mentee and sets up a scheduled weekly meeting with him.
-User assigns weekly tasks to his mentee.
-User reviews the work of his mentee and gives feedback, giving the next weeks assigment.
+* The mentor receives a push notification indicating that a new candidate mentee match has been found.
+* The mentor navigates to the candidate's profile to review their goals, interests (such as Football, Oil Wrestling, and AI/ML), and academic background.
+* The mentor initiates contact with the candidate through the platform’s in-app messaging system to introduce himself.
+* The mentor uses the portal to accept the candidate as his new mentee.
+* The mentor selects a suitable date and time from a list of possible dates to schedule the first meeting.
+* The system sends a reminder notification to the mentor regarding the scheduled meeting with Ali Demir.
+* The mentor assigns the first weekly task.
+* The mentee uploads the required documentation or screen captures and sends their submission through the platform.
+* The mentor reviews the submitted work, provides feedback in the designated text area, and sends the review back to the mentee.
 
 # Criteria
 
-1.2.1.1 System shall notify the mentor when a new candidate mentee match is found. 
-
-1.1.1.2.5 Mentor shall be able to view the candidate mentee’s profile details (goals, background, interests).
-
-1.1.1.2.6 Mentor shall be able to accept or reject becoming a mentor for the candidate mentee.
-
-1.1.1.2.7 Mentor shall be able to initiate and maintain communication with the candidate mentee through the platform’s in-app messaging system.
-
-1.1.1.2.8 Mentor shall be able to schedule a recurring weekly meeting with the mentee.
-
-1.2.1.3 The system should send meeting confirmations and reminders to both mentor and mentee.
-
-1.1.1.2.9 Mentor shall be able to assign weekly tasks to the mentee.
-
-1.1.1.1.6 Mentee should be able to submit completed work through the platform.
-
-1.1.1.2.10 Mentor should be able to review submitted work and provide feedback.
+* **1.2.1.1** System shall notify the mentor when a new candidate mentee match is found.
+* **1.1.1.2.5** Mentor shall be able to view the candidate mentee’s profile details (goals, background, interests).
+* **1.1.1.2.6** Mentor shall be able to accept or reject becoming a mentor for the candidate mentee.
+* **1.1.1.2.7** Mentor shall be able to initiate and maintain communication with the candidate mentee through the platform’s in-app messaging system.
+* **1.1.1.2.8** Mentor shall be able to schedule a recurring weekly meeting with the mentee.
+* **1.2.1.3** The system should send meeting confirmations and reminders to both mentor and mentee.
+* **1.1.1.2.9** Mentor shall be able to assign weekly tasks to the mentee.
+* **1.1.1.1.6** Mentee should be able to submit completed work through the platform.
+* **1.1.1.2.10** Mentor should be able to review submitted work and provide feedback.
 
 You can check our requirements page [here](https://github.com/bounswe/bounswe2026group7/wiki/Requirements)
 
