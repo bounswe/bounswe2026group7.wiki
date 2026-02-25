@@ -60,8 +60,8 @@
 
 13. System displays three recommended mentors.
 14. User reviews mentor profiles.
-15. User selects **Mehmet Demir**.
-16. User clicks “Request Mentorship” and writes a motivation message.
+15. User selects **Ahmet Bulut**.
+16. User writes a motivation message and clicks “Request Mentorship”.
 17. System confirms the mentorship request has been sent successfully.
 
 ## Criteria
@@ -86,15 +86,18 @@
 <img width="1021" height="601" alt="email_validation drawio2" src="https://github.com/user-attachments/assets/d62cf966-2fee-44fd-8ee3-c4be51a61e80" />
 
 
-* Profile completion page (skills, interests, preferences)
+* User submits the completed profile.
 <img width="702" height="422" alt="Başlıksız Diyagram-Sayfa -1 drawio" src="https://github.com/user-attachments/assets/072938a8-7cd0-4da4-87d2-3d3ea7111791" />
 <img width="701" height="422" alt="Başlıksız Diyagram-Sayfa-3 drawio" src="https://github.com/user-attachments/assets/dcb03558-82fb-4478-b710-9df2e80a54bb" />
 
 
-* Mentor recommendation list screen
+* System analyzes user preferences and skills.
+
+* System generated a ranked list of mentors who match and displays three recommended mentors.
 <img width="701" height="421" alt="image" src="https://github.com/user-attachments/assets/5e056d4c-b5d7-4f84-b407-1e342de68d7d" />
 
+* User reviews mentor profiles.
+* User selects **Ahmet Bulut**.
 
-
-* Mentor profile detail page
 * Mentorship request form / confirmation screen
+* System confirms the mentorship request has been sent successfully
