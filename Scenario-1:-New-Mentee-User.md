@@ -92,5 +92,8 @@
 
 
 * Mentor recommendation list screen
+<img width="701" height="421" alt="Başlıksız Diyagram-Sayfa-4 drawio" src="https://github.com/user-attachments/assets/036a5c9e-4b83-47f0-b12a-ebd964243ec5" />
+
+
 * Mentor profile detail page
 * Mentorship request form / confirmation screen
