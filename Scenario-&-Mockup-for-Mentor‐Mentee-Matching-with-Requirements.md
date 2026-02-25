@@ -2,17 +2,15 @@
 
 <img width="273" height="354" alt="Screenshot 2026-02-19 at 3 57 08 PM" src="https://github.com/user-attachments/assets/59964b68-f570-4719-a517-eb24140f26c1" />
 
-Mehmet Yılmaz
+Name: Mehmet Yılmaz
 
-PhD Student at Bogazici Computer Engineering
+Role: PhD Student at Bogazici Computer Engineering
 
-He has extensive research experience in Computer Vision.
+Gender: Male
 
-Good at Python, PyTorch and has knowledge in other computer vision frameworks.
+Experience: He has extensive research experience in Computer Vision and is proficient in Python, PyTorch, and other CV frameworks.
 
-Is a Teaching Assistant for the Computer Vision course in Bogazici.
-
-Male
+Current Position: He serves as a Teaching Assistant for the Computer Vision course at Bogazici.
 
 # Goals
 
