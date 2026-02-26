@@ -39,6 +39,11 @@
 ---
 
 ### 🎦 Scenarios and Mock-ups
-* [New Mentee User Scenario](https://github.com/bounswe/bounswe2026group7/wiki/Scenario-1:-New-Mentee-User)
 * [New Mentor User Scenario for Mobile](https://github.com/bounswe/bounswe2026group7/wiki/New-Mentor-User-Scenario-for-Mobile)
 * [Mentor-Mentee Matching Scenario](https://github.com/bounswe/bounswe2026group7/wiki/Scenario-&-Mockup-for-Mentor%E2%80%90Mentee-Matching-with-Requirements)
+* [New Mentee User Scenario](https://github.com/bounswe/bounswe2026group7/wiki/Scenario-1:-New-Mentee-User)
+
+### Use Case Diagrams
+* [Use Case Diagram 1 (New Mentor User for Mobile Scenario](Weekly-Meeting-2)
+* [Use Case Diagram 2 (Mentor-Mentee Matching Scenario](Weekly-Meeting-2)
+* [Use Case Diagram 3 (New Mentee User Scenario)](Weekly-Meeting-2)
