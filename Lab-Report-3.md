@@ -23,7 +23,7 @@ Following the lab directives, the table below outlines the specific tasks comple
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
 | **Muhammet Sami Çakmak** | [Insert Task] | [#Issue] |
 | **Beratcan Doğan** | [Insert Task] | [#Issue] |
-| **İbrahim Kayan** | Created the Use Case Diagram for Mentor-Mentee Matching Scenario and opened the issue for lab 3 report.  [#35](https://github.com/bounswe/bounswe2026group7/issues/35), [#37](https://github.com/bounswe/bounswe2026group7/issues/37) |
+| **İbrahim Kayan** | Created the Use Case Diagram for Mentor-Mentee Matching Scenario and opened the issue for lab 3 report. | [#35](https://github.com/bounswe/bounswe2026group7/issues/35), [#37](https://github.com/bounswe/bounswe2026group7/issues/37) |
 | **Mehmet Bora Sarıoğlu** | [Insert Task] | [#Issue] |
 
 ---
