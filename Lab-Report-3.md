@@ -17,7 +17,7 @@ Following the lab directives, the table below outlines the specific tasks comple
 
 | Name | Task | Linked Issue |
 | :--- | :--- | :--- |
-| **Burak Öğüt** | Created the Use Case Diagram for Mentor-Mentee Matching Scenario and use case diagram part on the sidebar. | [#36(https://github.com/bounswe/bounswe2026group7/issues/36) #35(https://github.com/bounswe/bounswe2026group7/issues/35)] |
+| **Burak Öğüt** | Created the Use Case Diagram for Mentor-Mentee Matching Scenario and use case diagram part on the sidebar. | [#36](https://github.com/bounswe/bounswe2026group7/issues/36), [#35](https://github.com/bounswe/bounswe2026group7/issues/35) |
 | **Amin Abu-Hilga** | [Insert Task] | [#Issue] |
 | **Övgü Su Afşar** | [Insert Task] | [#Issue] |
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
