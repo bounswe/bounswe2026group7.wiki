@@ -7,7 +7,7 @@ In this lab, we developed Use Case Diagrams to model the interactions between ou
 
 * **Use Case Diagram 1 (New Mentor User Scenario For Mobile)**: [Link](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-1)
 * **Use Case Diagram 2 (Mentor-Mentee Matching Scenario)**: [Link](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-Diagram-2)
-* **Use Case Diagram 3**: [Insert Link]
+* **Use Case Diagram 3 (New Mentee User Scenario)**: [Link](https://github.com/bounswe/bounswe2026group7/wiki/New-Mentee-User-Scenario-Use-Case-Diagram)
 
 ---
 
