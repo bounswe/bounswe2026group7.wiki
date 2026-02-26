@@ -92,12 +92,20 @@
 
 
 * System analyzes user preferences and skills.
+<img width="1021" height="601" alt="analyzing_profiles drawio" src="https://github.com/user-attachments/assets/e17c30e4-59d6-40fa-a619-20fc5812ffbe" />
 
 * System generated a ranked list of mentors who match and displays three recommended mentors.
-<img width="701" height="421" alt="image" src="https://github.com/user-attachments/assets/5e056d4c-b5d7-4f84-b407-1e342de68d7d" />
+<img width="701" height="422" alt="image" src="https://github.com/user-attachments/assets/5e056d4c-b5d7-4f84-b407-1e342de68d7d" />
 
 * User reviews mentor profiles.
-* User selects **Ahmet Bulut**.
+<img width="1021" height="601" alt="profile_info_rev" src="https://github.com/user-attachments/assets/7aa28f34-cf5b-4d00-a6e7-21eda95b6e1f" />
 
-* Mentorship request form / confirmation screen
-* System confirms the mentorship request has been sent successfully
+* User selects **Ahmet Bulut** and is now at Mentorship request form and after filling clicks Request Mentoriship.
+<img width="1021" height="601" alt="request_mentorship drawio" src="https://github.com/user-attachments/assets/6fb00431-11e6-4770-bbd6-befc36caf216" />
+
+
+* Mentorship request result: pending / confirmation screen
+
+<img width="1021" height="601" alt="succ_request_pend drawio" src="https://github.com/user-attachments/assets/1ecea5a0-7cf3-4233-9e42-8aa9e804824e" />
+<img width="1021" height="601" alt="succ_request_accept drawio" src="https://github.com/user-attachments/assets/0a4355aa-3b2e-42c7-8f18-26a6e7f94bfe" />
+
