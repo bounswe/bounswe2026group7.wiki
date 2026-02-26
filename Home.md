@@ -1,8 +1,8 @@
-#  Campus-Neighborhood Mentorship Network 
+# 🌟 Campus-Neighborhood Mentorship Network 🌟
 
-## Who Are We?
+## 🤝 Who Are We?
 
-We are a group of enthusiastic students from the CMPE 354 software engineering course, committed to designing and implementing a platform that fosters intergenerational mentorship and community knowledge sharing. Our team members are:
+We are a group of enthusiastic students from the **CMPE 354 software engineering course**, committed to designing and implementing a platform that fosters intergenerational mentorship and community knowledge sharing. Our team members are:
 
 * [Amin Abu-Hilga](https://github.com/bounswe/bounswe2026group7/wiki/Amin-Abu-Hilga)
 * [Övgü Su Afşar](https://github.com/bounswe/bounswe2026group7/wiki/Ovg%C3%BC-Su-Af%C5%9Far)
@@ -17,25 +17,41 @@ We are a group of enthusiastic students from the CMPE 354 software engineering c
 
 Our project aims to connect students with neighborhood professionals and retirees for mentorship. The platform facilitates meaningful relationships through goal-setting tools, structured meeting scheduling, and a multi-dimensional matching algorithm based on shared interests, career fields, and life experiences. By utilizing the overlooked resources of neighborhood experts, we aim to bridge the campus-community divide.
 
-## 📜 Requirements Page
+## 📜 Requirements Documentation
 
-* Our [Elicitation Questions](https://github.com/bounswe/bounswe2026group7/wiki/Elicitation-Questions-for-Campus%E2%80%90Neighborhood-Mentorship-Network) page contains questions addressed to stakeholders about system requirements.
-* Check out our [Requirements Page](https://github.com/bounswe/bounswe2026group7/wiki/Requirements) for detailed functional and non-functional requirements.
+* **[Requirements Page](https://github.com/bounswe/bounswe2026group7/wiki/Requirements)**: Detailed functional and non-functional specifications.
+* **[Elicitation Questions](https://github.com/bounswe/bounswe2026group7/wiki/Elicitation-Questions-for-Campus%E2%80%90Neighborhood-Mentorship-Network)**: Questions addressed to stakeholders to shape the system.
+
+## 📊 Lab Reports
+
+* **Lab 1**: [Report (12/02/2026)](https://github.com/bounswe/bounswe2026group7/wiki/Lab-1-Report-12-02-2026)
+* **Lab 2**: [Report (19/02/2026)](https://github.com/bounswe/bounswe2026group7/wiki/Lab-Report-2)
+* **Lab 3**: [Report (26/02/2026)](https://github.com/bounswe/bounswe2026group7/wiki/Lab-Report-3)
 
 ## 📝 Meeting Notes
 
-Stay up-to-date with our project's progress by visiting our meeting notes where we share summaries, agendas, and decisions made during each session.
+### Weekly Progress
+* [Lab Meeting 1 (12.02.2026)](Lab-Meeting-1)
+* [Weekly Meeting 1 (16.02.2026)](Weekly-Meeting-1)
+* [Weekly Meeting 2 (24.02.2026)](Weekly-Meeting-2)
 
-### Weekly Progress Reports
-* [Lab 1 Report (12/02/2026)](https://github.com/bounswe/bounswe2026group7/wiki/Lab-1-Report-12-02-2026)
+### Customer Interaction
+* **[Customer Meeting #1](https://github.com/bounswe/bounswe2026group7/wiki/Customer-Meeting-1)**: Key insights from our first stakeholder meeting.
 
-### Meeting Notes
-* [Weekly Meeting 1 (12.02.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-1)
+## 🎦 Scenarios and Mock-ups
+
+* **[New Mentor User Scenario (Mobile)](https://github.com/bounswe/bounswe2026group7/wiki/New-Mentor-User-Scenario-for-Mobile)**: Onboarding flow for retired professionals.
+* **[Mentor-Mentee Matching Scenario](https://github.com/bounswe/bounswe2026group7/wiki/Scenario-&-Mockup-for-Mentor%E2%80%90Mentee-Matching-with-Requirements)**: Detailed logic for user pairing.
+* **[New Mentee User Scenario](https://github.com/bounswe/bounswe2026group7/wiki/New-Mentee-User)**: Registration and discovery for students.
+
+## 📐 Use Case Diagrams
+
+* **[Use Case Diagram 1](Use-Case-Diagram-1)**: New Mentor User flow.
+* **[Use Case Diagram 2](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-Diagram-2)**: Mentor-Mentee Matching logic.
+* **[Use Case Diagram 3](Use-Case-Diagram-3)**: New Mentee User flow.
+* **[Final Use Case Diagram](Weekly-Meeting-2)**: Consolidated system overview.
 
 ## 📋 Templates
-
-We have created templates to maintain consistency in our documentation:
-
-* [Meeting Notes Template](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-Notes-Template)
+* [Weekly Meeting Notes Template](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-Notes-Template)
 
 ---
