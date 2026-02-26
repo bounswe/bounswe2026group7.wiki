@@ -6,7 +6,7 @@ In this lab, we developed Use Case Diagrams to model the interactions between ou
 
 
 * **Use Case Diagram 1**: [Insert Link]
-* **Use Case Diagram 2 (Mentor-Mentee Matching)**: [Use-Case-Diagram](Use-Case-Diagram)
+* **Use Case Diagram 2 (Mentor-Mentee Matching Scenario)**: [Link](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-Diagram-2)
 * **Use Case Diagram 3**: [Insert Link]
 
 ---
@@ -17,7 +17,7 @@ Following the lab directives, the table below outlines the specific tasks comple
 
 | Name | Task | Linked Issue |
 | :--- | :--- | :--- |
-| **Burak Öğüt** | Created the expanded Use Case Diagram and defined relationships (includes/extends) for the matching workflow. | [#16](https://github.com/bounswe/bounswe2026group7/issues/16) |
+| **Burak Öğüt** | Created the Use Case Diagram for Mentor-Mentee Matching Scenario and use case diagram part on the sidebar. | [#36, #35](https://github.com/bounswe/bounswe2026group7/issues/16) |
 | **Amin Abu-Hilga** | [Insert Task] | [#Issue] |
 | **Övgü Su Afşar** | [Insert Task] | [#Issue] |
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
