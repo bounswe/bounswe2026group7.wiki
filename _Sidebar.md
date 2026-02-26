@@ -44,7 +44,7 @@
 * [New Mentee User Scenario](https://github.com/bounswe/bounswe2026group7/wiki/New-Mentee-User)
 
 ### Use Case Diagrams
-* [Use Case Diagram 1 (New Mentor User for Mobile Scenario](Weekly-Meeting-2)
-* [Use Case Diagram 2 (Mentor-Mentee Matching Scenario](Weekly-Meeting-2)
-* [Use Case Diagram 3 (New Mentee User Scenario)](Weekly-Meeting-2)
+* [Use Case Diagram 1 (New Mentor User for Mobile Scenario](Use Case Diagram 1)
+* [Use Case Diagram 2 (Mentor-Mentee Matching Scenario](Use Case Diagram 2)
+* [Use Case Diagram 3 (New Mentee User Scenario)](Use Case Diagram 3)
 * [Final Use Case Diagram](Weekly-Meeting-2)
