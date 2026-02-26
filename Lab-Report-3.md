@@ -23,7 +23,7 @@ Following the lab directives, the table below outlines the specific tasks comple
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
 | **Muhammet Sami Çakmak** | [Insert Task] | [#Issue] |
 | **Beratcan Doğan** | [Insert Task] | [#Issue] |
-| **İbrahim Kayan** | [Insert Task] | [#Issue] |
+| **İbrahim Kayan** | Created the Use Case Diagram for Mentor-Mentee Matching Scenario and opened the issue for lab 3 report.  [Insert Task] | [#Issue] |
 | **Mehmet Bora Sarıoğlu** | [Insert Task] | [#Issue] |
 
 ---
