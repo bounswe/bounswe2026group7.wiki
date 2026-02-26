@@ -19,7 +19,7 @@ Following the lab directives, the table below outlines the specific tasks comple
 | :--- | :--- | :--- |
 | **Burak Öğüt** | Created the Use Case Diagram for Mentor-Mentee Matching Scenario and use case diagram part on the sidebar. | [#36](https://github.com/bounswe/bounswe2026group7/issues/36), [#35](https://github.com/bounswe/bounswe2026group7/issues/35) |
 | **Amin Abu-Hilga** | Created the Use Case Diagram for New Mentor User for Mobile Scenario  | [#34](https://github.com/bounswe/bounswe2026group7/issues/34) |
-| **Övgü Su Afşar** | [Insert Task] | [#Issue] |
+| **Övgü Su Afşar** | Created the Use Case Diagram for New Mentee User Scenario with Bora. Created the issues for Lab 3 tasks. | [#33](https://github.com/bounswe/bounswe2026group7/issues/33), [#32](https://github.com/bounswe/bounswe2026group7/issues/32) |
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
 | **Muhammet Sami Çakmak** | Created the use Case Diagram for New Mentor User for Mobile Scenario, and editted lab 3 report. | [#34](https://github.com/bounswe/bounswe2026group7/issues/34), [#37](https://github.com/bounswe/bounswe2026group7/issues/37) |
 | **Beratcan Doğan** | Created the Use Case Diagram for New Mentor User for Mobile Scenario, and Scenario 2 was reviewed for consistency and completeness, and the identified issue was resolved and closed. | [#34](https://github.com/bounswe/bounswe2026group7/issues/34), [#35](https://github.com/bounswe/bounswe2026group7/issues/35) |
