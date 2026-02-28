@@ -124,6 +124,14 @@ There shall be two types of users: Mentees and Mentors.
 
 **1.2.3.4** Email addresses shall be verified before account activation.
 
+**1.2.3.5** Users shall be able to log in using their registered email address and password.
+
+**1.2.3.6** The system shall verify the user's credentials (email and password) during login.
+
+**1.2.3.7** The system shall display an error message when invalid credentials are provided.
+
+**1.2.3.8** Users shall be able to log out of the system.
+
 **2. Non-Functional Requirements**
 
 **2.1 Availability**
