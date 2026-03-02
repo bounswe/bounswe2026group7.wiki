@@ -2,7 +2,7 @@
 ## General
 | Date | Location | Time | Note Taker |
 |------|----------|------|------------|
-| 02/03/2026 | [Sirius Cafe](https://www.instagram.com/siriuscoffee.bogazici/) | 21:00 - 22:40 | Amin Abu-Hilga |
+| 02/03/2026 | [Sirius Cafe](https://www.instagram.com/siriuscoffee.bogazici/) | 21:00 - 22:40 | Mehmet Bora Sarıoğlu |
 
 ---
 ## Participants
@@ -16,7 +16,7 @@
 | **Team Member** | [Beratcan Doğan](https://github.com/bounswe/bounswe2026group7/wiki/Beratcan-Do%C4%9Fan) |
 | **Team Member** | [İbrahim Kayan](https://github.com/bounswe/bounswe2026group7/wiki/%C4%B0brahim-Kayan) |
 | **Team Member** | [Mehmet Bora Sarıoğlu](https://github.com/bounswe/bounswe2026group7/wiki/Mehmet-Bora-Sar%C4%B1o%C4%9Flu) |
-| **Note Taker** | Amin Abu-Hilga |
+| **Note Taker** | Mehmet Bora Sarıoğlu |
 ---
 ## Agenda
 - Shaping Product's goal, auditory and main concepts with stakeholder.
