@@ -35,7 +35,7 @@
 
 
 ### Stakeholder Meetings
-* [Stakeholder Meeting #1](https://github.com/bounswe/bounswe2026group7/wiki/#)
+* [Stakeholder Meeting #1](https://github.com/bounswe/bounswe2026group7/wiki/Stakeholder-Meeting-1)
 
 ---
 
