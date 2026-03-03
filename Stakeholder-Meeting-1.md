@@ -9,7 +9,7 @@
 
 | Role | Name |
 |------|------|
-| **Stakeholder** | Mert Kan Yılmaz |
+| **Stakeholder** | Mertkan Yılmaz |
 | **Team Member** | [Amin Abu-Hilga](https://github.com/bounswe/bounswe2026group7/wiki/Amin-Abu-Hilga) |
 | **Team Member** | [Övgü Su Afşar](https://github.com/bounswe/bounswe2026group7/wiki/Ovg%C3%BC-Su-Af%C5%9Far) |
 | **Team Member** | [Muhammet Sami Çakmak](https://github.com/bounswe/bounswe2026group7/wiki/Muhammet-Sami-%C3%87akmak) |
