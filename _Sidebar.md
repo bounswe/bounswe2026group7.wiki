@@ -57,4 +57,4 @@
 * [Final Use Case Diagram](https://github.com/bounswe/bounswe2026group7/wiki/Final-Use-Case-Diagram)
 
 ### Class Diagram
-* [Class Diagram](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-1)
+* [Class Diagram](https://github.com/bounswe/bounswe2026group7/wiki/Class-Diagram)
