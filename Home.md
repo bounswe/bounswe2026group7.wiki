@@ -48,7 +48,7 @@ Our project aims to connect students with neighborhood professionals and retiree
 
 * **[Use Case Diagram 1](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-1)**: New Mentor User flow.
 * **[Use Case Diagram 2](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-Diagram-2)**: Mentor-Mentee Matching logic.
-* **[Use Case Diagram 3](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-Diagram-3)**: New Mentee User flow.
+* **[Use Case Diagram 3](https://github.com/bounswe/bounswe2026group7/wiki/New-Mentee-User-Scenario-Use-Case-Diagram)**: New Mentee User flow.
 * **[Final Use Case Diagram](Weekly-Meeting-2)**: Consolidated system overview.
 
 ## 📋 Templates
