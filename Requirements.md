@@ -4,7 +4,7 @@
 
 **1.1.1 User Types**
 
-There shall be two types of users: Mentees and Mentors.
+There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.1.1 Mentees**
 
@@ -23,6 +23,16 @@ There shall be two types of users: Mentees and Mentors.
 **1.1.1.1.7** Mentees shall be able to view feedback given by their mentor.
 
 **1.1.1.1.8** Mentees shall be able to view scheduled meetings.
+
+**1.1.1.1.9** Mentees shall be limited to one active mentor at a time.
+
+**1.1.1.1.10** Mentees shall be able to search for mentors using a keyword-based search bar.
+
+**1.1.1.1.11** Mentees shall be able to rate their mentor on a scale of 1 to 5 stars after the mentorship relationship ends.
+
+**1.1.1.1.12** Mentees shall be able to cancel the relationship before the duration ends.
+
+**1.1.1.1.13** Mentees shall be able to report mentors by specifying a problem for admin investigation.
 
 **1.1.1.2 Mentors**
 
@@ -48,6 +58,20 @@ There shall be two types of users: Mentees and Mentors.
 
 **1.1.1.2.11** Mentors shall be able to manage multiple mentees simultaneously.
 
+**1.1.1.2.12** Mentors shall choose a mentorship duration from predefined options (e.g., 1 month, 3 months, 6 months).
+
+**1.1.1.2.13** Mentors shall be able to extend the mentorship duration if they wish to continue.
+
+**1.1.1.2.14** Mentors shall be able to end the mentorship earlier than the set duration once the defined goal is reached.
+
+**1.1.1.3 Admins**
+
+**1.1.1.3.1** Admin users shall be able to investigate cases reported by mentees.
+
+**1.1.1.3.2** Admin users shall be able to read and review reports.
+
+**1.1.1.3.3** Admin users shall be able to ban users from the system.
+
 **1.1.2 Matching System**
 
 **1.1.2.1** The system shall match mentors and mentees based on interests, goals, availability, and background.
@@ -59,6 +83,10 @@ There shall be two types of users: Mentees and Mentors.
 **1.1.2.4** Mentors shall not be matched beyond their maximum mentee capacity.
 
 **1.1.2.5** The system shall notify the user that the request was successfully submitted.
+
+**1.1.2.6** During the matching stage, the system shall hide the mentee's surname and profile photo from the mentor; only the first name shall be visible.
+
+**1.1.2.7** Mentees shall not be able to search for or find other mentees.
 
 **1.1.3 Messaging & Communication**
 
@@ -82,6 +110,8 @@ There shall be two types of users: Mentees and Mentors.
 
 **1.1.4.5** Mentees shall be able to request rescheduling of meetings.
 
+**1.1.4.6** The connection between mentor and mentee shall be terminated automatically when the set duration ends.
+
 **1.1.5 Task & Progress Management**
 
 **1.1.5.1** Mentors shall be able to assign tasks with deadlines.
@@ -93,6 +123,8 @@ There shall be two types of users: Mentees and Mentors.
 **1.1.5.4** The system shall maintain task history for each mentorship relationship.
 
 **1.1.5.5** The system shall track mentorship progress over time.
+
+**1.1.5.6** Mentors and mentees must define a goal together after matching and acceptance.
 
 **1.2 System Requirements**
 
@@ -147,6 +179,8 @@ There shall be two types of users: Mentees and Mentors.
 **2.2.2** Communication between users shall be encrypted.
 
 **2.2.3** The system shall comply with GDPR and KVKK regulations.
+
+**2.2.4** The system shall enforce temporary bans for mentees who trigger frequent relationship cancellations.
 
 **2.3 Performance**
 
