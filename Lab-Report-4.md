@@ -6,7 +6,7 @@ Following the lab directives, the table below outlines the specific tasks comple
 
 | Name | Task | Linked Issue |
 | :--- | :--- | :--- |
-| **Burak Öğüt** | [Insert Task] | [#Issue] |
+| **Burak Öğüt** | Contributed to class diagram design and made a introductory work on UML Sequence Diagram: Mentor Profile Management | [#49](https://github.com/bounswe/bounswe2026group7/issues/49), [#59](https://github.com/bounswe/bounswe2026group7/issues/59) |
 | **Amin Abu-Hilga** | [Insert Task]  | [#Issue] |
 | **Övgü Su Afşar** | [Insert Task] | [#Issue] |
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
