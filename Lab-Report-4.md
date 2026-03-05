@@ -10,7 +10,7 @@ Following the lab directives, the table below outlines the specific tasks comple
 | **Amin Abu-Hilga** | [Insert Task]  | [#Issue] |
 | **Övgü Su Afşar** | [Insert Task] | [#Issue] |
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
-| **Muhammet Sami Çakmak** | [Insert Task] | [#Issue] |
+| **Muhammet Sami Çakmak** |  | [#49](https://github.com/bounswe/bounswe2026group7/issues/49), [#54](https://github.com/bounswe/bounswe2026group7/issues/54) |
 | **Beratcan Doğan** | [Insert Task] | [#Issue] |
 | **İbrahim Kayan** | [Insert Task] | [#Issue] |
 | **Mehmet Bora Sarıoğlu** | [Insert Task] | [#Issue]|
