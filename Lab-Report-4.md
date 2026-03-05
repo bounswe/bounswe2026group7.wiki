@@ -7,7 +7,7 @@ Following the lab directives, the table below outlines the specific tasks comple
 | Name | Task | Linked Issue |
 | :--- | :--- | :--- |
 | **Burak Öğüt** | Contributed to class diagram design and made a introductory work on UML Sequence Diagram: Mentor Profile Management | [#49](https://github.com/bounswe/bounswe2026group7/issues/49), [#59](https://github.com/bounswe/bounswe2026group7/issues/59) |
-| **Amin Abu-Hilga** | Contributed to the discussion for the final design of the UML Diagrams.  | [#49](https://github.com/bounswe/bounswe2026group7/issues/49), [#56](https://github.com/bounswe/bounswe2026group7/issues/56) |
+| **Amin Abu-Hilga** | Contributed to the discussion for the final design of the Class Diagrams.  | [#49](https://github.com/bounswe/bounswe2026group7/issues/49), [#56](https://github.com/bounswe/bounswe2026group7/issues/56) |
 | **Övgü Su Afşar** |Organized the Class Diagram discussions, contributed to Class Diagram. Choice of which part of use diagram converted to sequence diagram. | [#49](https://github.com/bounswe/bounswe2026group7/issues/49),[#55](https://github.com/bounswe/bounswe2026group7/issues/55),[#58](https://github.com/bounswe/bounswe2026group7/issues/58) |
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
 | **Muhammet Sami Çakmak** | Started to creating Sequence Diagram for the User Registration Use-Case, and Discussed about Class Diagram. | [#49](https://github.com/bounswe/bounswe2026group7/issues/49), [#54](https://github.com/bounswe/bounswe2026group7/issues/54) |
