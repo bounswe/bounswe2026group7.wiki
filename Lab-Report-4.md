@@ -12,7 +12,7 @@ Following the lab directives, the table below outlines the specific tasks comple
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
 | **Muhammet Sami Çakmak** | Started to creating Sequence Diagram for the User Registration Use-Case, and Discussed about Class Diagram. | [#49](https://github.com/bounswe/bounswe2026group7/issues/49), [#54](https://github.com/bounswe/bounswe2026group7/issues/54) |
 | **Beratcan Doğan** | [Insert Task] | [#Issue] |
-| **İbrahim Kayan** | Contributed to the discussion for Class Diagram and started to creating Sequence Diagram for chosen use-case.   | [53](https://github.com/bounswe/bounswe2026group7/issues/53) |
+| **İbrahim Kayan** | Contributed to the discussion for Class Diagram and started to creating Sequence Diagram for chosen use-case.   | [#49](https://github.com/bounswe/bounswe2026group7/issues/49),[#53](https://github.com/bounswe/bounswe2026group7/issues/53) |
 | **Mehmet Bora Sarıoğlu** |Organized the Class Diagram discussions, organized choice of use cases for personal sequence diagrams. Contributed to the discussion for the final design of the project. | [#49](https://github.com/bounswe/bounswe2026group7/issues/49),[#57](https://github.com/bounswe/bounswe2026group7/issues/57),[#58](https://github.com/bounswe/bounswe2026group7/issues/58)|
 
 ---
