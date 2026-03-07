@@ -62,3 +62,4 @@
 * [Class Diagram](https://github.com/bounswe/bounswe2026group7/wiki/Class-Diagram)
 
 ### Sequence Diagrams
+* [ Sequence Diagram: Mentee Matching ](https://github.com/bounswe/bounswe2026group7/wiki/Sequence%E2%80%90Diagram%E2%80%90Mentee%E2%80%90Matching) 
