@@ -26,3 +26,5 @@ Auto Ban --> Bora
 
 ![Bora](https://github.com/user-attachments/assets/b3cb168b-24cc-4d7c-b648-6353876042fc)
 
+Mentor Profile Management --> Burak
+![Burak](https://github.com/user-attachments/assets/d49b646b-beed-4fc3-85bc-d36536ddc659)
