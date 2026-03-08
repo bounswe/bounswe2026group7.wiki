@@ -14,4 +14,4 @@
 | **Notification** | All notification triggers (new message, match found, meeting reminder, request submitted) |
 | **Report** | Report Mentor → Admin investigates |
 
-<img width="682" height="868" alt="class_diagram" src="https://github.com/user-attachments/assets/d2540696-5aa1-40ba-b8dd-5b126e754a24" />
+<img width="1129" height="2149" alt="final_class_diagram" src="https://github.com/user-attachments/assets/5cbcddf5-8a18-43da-a1b9-26e30893c053" />
