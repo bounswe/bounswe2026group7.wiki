@@ -70,4 +70,4 @@
 * [ Sequence Diagram: Cancelling Mentorship Relationship and Auto Ban](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram:-Cancelling-Mentorship-Relationship-and-Auto-Ban)
 * [ Sequence Diagram: Login-Logout](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram-Login-Logout)
 * [ Sequence Diagram: Reporting-User](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram:-Reporting-User)
-* [ Sequence Diagram: Mentor Profile Management](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram:-Mentır Profile Management)
+* [ Sequence Diagram: Mentor Profile Management](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram:-Mentor-Profile-Management)
