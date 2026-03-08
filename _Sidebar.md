@@ -64,3 +64,4 @@
 ### Sequence Diagrams
 * [ Sequence Diagram: Mentee Matching ](https://github.com/bounswe/bounswe2026group7/wiki/Mentee-Matching-Sequence-Diagram) 
 * [ Sequence Diagram: Mentor Matching ](https://github.com/bounswe/bounswe2026group7/wiki/Mentor-Matching-Sequence-Diagram)
+* [ Sequence Diagram: Mentorship Management](https://github.com/bounswe/bounswe2026group7/wiki/Mentorship-Management-Sequence-Diagram)
