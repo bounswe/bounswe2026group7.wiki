@@ -57,5 +57,5 @@ Following the lab directives, the table below outlines the specific tasks comple
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
 | **Muhammet Sami Çakmak** | [Insert Task] | [#Issue] |
 | **Beratcan Doğan** | [Insert Task] | [#Issue] |
-| **İbrahim Kayan** | Implemented Button 5 ("Random Global Citizen") using the Random User public API — opens a new tab displaying a user profile with their name, country, and photo. Updated config.js and handlers.js. Added Dockerfile with nginx:alpine. Opened PR to merge into feature/stub-app. | [68](https://github.com/bounswe/bounswe2026group7/pull/68) |
+| **İbrahim Kayan** | Implemented Button 5 ("Random Global Citizen") using the Random User public API — opens a new tab displaying a user profile with their name, country, and photo. Updated config.js and handlers.js and added Dockerfile. Opened PR to merge into feature/stub-app. | [#68](https://github.com/bounswe/bounswe2026group7/pull/68) |
 | **Mehmet Bora Sarıoğlu** | [Implemented personal button for the stub-app, organized role choosing for development, help write lab report] | [#70](https://github.com/bounswe/bounswe2026group7/pull/70) |
