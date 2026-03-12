@@ -58,4 +58,4 @@ Following the lab directives, the table below outlines the specific tasks comple
 | **Muhammet Sami Çakmak** | [Insert Task] | [#Issue] |
 | **Beratcan Doğan** | [Insert Task] | [#Issue] |
 | **İbrahim Kayan** | [Insert Task] | [#Issue] |
-| **Mehmet Bora Sarıoğlu** | [Insert Task] | [#Issue] |
+| **Mehmet Bora Sarıoğlu** | [Implemented personal button for the stub-app, organized role choosing for development, help write lab report] | [#70](https://github.com/bounswe/bounswe2026group7/pull/70) |
