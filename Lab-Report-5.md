@@ -1,7 +1,20 @@
 # Lab 5 Report
 
 ### Stub App Completion
-[Leave empty - to be filled in by the team]
+The stub application has been successfully completed as a collective and individual effort. 
+The app is a static web application built with HTML, JavaScript, and CSS, served via an 
+nginx Docker container. Each team member implemented a personal button that fetches data 
+from a public API and displays the result on a new tab. The following buttons were implemented:
+
+- Button 1 (Amin): Turkey Weather Portal — displays current weather data
+- Button 2 (Övgü Su): [her butonunun açıklaması]
+- Button 3 (Sami): [butonunun açıklaması]
+- Button 4 (Beratcan): Random Joke Generator — fetches and displays a random joke
+- Button 5 (İbrahim): Random User Profile — displays name, country, and photo
+- Button 6 (Burak): Random Dog Photo — displays a random dog image via Dog CEO API
+- Button 7 (Bora): [butonunun açıklaması]
+
+The final version was merged into the `feature/stub-app` branch via individual Pull Requests.
 
 ### Planning Situation
 [Leave empty - to be filled in by the team]
