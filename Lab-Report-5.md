@@ -53,7 +53,7 @@ Following the lab directives, the table below outlines the specific tasks comple
 | :--- | :--- | :--- |
 | **Burak Öğüt** | Implemented Button 6 ("Random Dog Photo API") using [Dog CEO public API](https://dog.ceo/dog-api/) — opens a new tab with a random dog photo. Updated `config.js`, `handlers.js`. Opened [PR #66](https://github.com/bounswe/bounswe2026group7/pull/66) to merge into `feature/stub-app`. | [#66](https://github.com/bounswe/bounswe2026group7/pull/66) |
 | **Amin Abu-Hilga** | [Insert Task] | [#Issue] |
-| **Övgü Su Afşar** | [Insert Task] | [#Issue] |
+| **Övgü Su Afşar** | [Implemented personal button for the stub-app, organized role choosing for development, help write lab report]  | [#69](https://github.com/bounswe/bounswe2026group7/pull/69) |
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
 | **Muhammet Sami Çakmak** | [Insert Task] | [#Issue] |
 | **Beratcan Doğan** | [Insert Task] | [#Issue] |
