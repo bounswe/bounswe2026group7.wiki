@@ -12,7 +12,7 @@ from a public API and displays the result on a new tab. The following buttons we
 - Button 4 (Beratcan): Random Joke Generator — fetches and displays a random joke
 - Button 5 (İbrahim): Random User Profile — displays name, country, and photo
 - Button 6 (Burak): Random Dog Photo — displays a random dog image via Dog CEO API
-- Button 7 (Bora): [butonunun açıklaması]
+- Button 7 (Bora): Monkey Information - fetches monkey and primate species data from the iNaturalist API.
 
 The final version was merged into the `feature/stub-app` branch via individual Pull Requests.
 
