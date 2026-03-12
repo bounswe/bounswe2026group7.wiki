@@ -51,7 +51,7 @@ Following the lab directives, the table below outlines the specific tasks comple
 
 | Name | Task | Linked Issue |
 | :--- | :--- | :--- |
-| **Burak Öğüt** | Implemented Button 6 ("Burak Ögüt") using [Dog CEO public API](https://dog.ceo/dog-api/) — opens a new tab with a random dog photo. Updated `config.js`, `handlers.js`. Added `Dockerfile` with nginx:alpine. Opened [PR #66](https://github.com/bounswe/bounswe2026group7/pull/66) to merge into `feature/stub-app`. | [#66](https://github.com/bounswe/bounswe2026group7/pull/66) |
+| **Burak Öğüt** | Implemented Button 6 ("Random Dog Photo API") using [Dog CEO public API](https://dog.ceo/dog-api/) — opens a new tab with a random dog photo. Updated `config.js`, `handlers.js`. Added `Dockerfile` with nginx:alpine. Opened [PR #66](https://github.com/bounswe/bounswe2026group7/pull/66) to merge into `feature/stub-app`. | [#66](https://github.com/bounswe/bounswe2026group7/pull/66) |
 | **Amin Abu-Hilga** | [Insert Task] | [#Issue] |
 | **Övgü Su Afşar** | [Insert Task] | [#Issue] |
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
