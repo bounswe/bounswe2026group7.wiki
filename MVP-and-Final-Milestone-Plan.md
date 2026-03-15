@@ -59,6 +59,7 @@
 
 * Mehmet Bora Sarıoğlu
 * İbrahim Kayan
+* Beratcan Doğan
 
 **Tasks:**
 
