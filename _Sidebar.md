@@ -76,5 +76,5 @@
 * [ Sequence Diagram: Mentor Profile Management](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram:-Mentor-Profile-Management)
 
 ### Final Milestone and MVP Plan
-* [ Final Milestone and MVP Plan]()
+* [ Final Milestone and MVP Plan](https://github.com/bounswe/bounswe2026group7/wiki/MVP-and-Final-Milestone-Plan)
 
