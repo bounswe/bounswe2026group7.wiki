@@ -10,8 +10,7 @@
 **Responsible:**
 
 * Muhammet Sami Çakmak
-* Burak Öğüt
-* Övgü Su Afşar
+* Amin Abu Hilga
 
 **Tasks:**
 
