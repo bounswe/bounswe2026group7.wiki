@@ -16,8 +16,6 @@ from a public API and displays the result on a new tab. The following buttons we
 
 The final version was merged into the `feature/stub-app` branch via individual Pull Requests.
 
-### Planning Situation
-[Leave empty - to be filled in by the team]
 
 ### Conventions
 To ensure long-term maintainability and high-velocity collaboration, our team adheres to modern industry standards for version control:
@@ -57,7 +55,7 @@ We have chosen **Option A: Specialized Sub-Teams** to maximize efficiency by mat
 | **Amin Abu-Hilga** | DevOps (Frontend Focus) |
 
 ### Implementation Plan
-* **Implementation Plan (MVP + Final Milestone):** [Insert Link Here]
+* **Implementation Plan (MVP + Final Milestone):** [https://github.com/bounswe/bounswe2026group7/wiki/MVP-and-Final-Milestone-Plan]
 
 ### Individual Contributions
 Following the lab directives, the table below outlines the specific tasks completed by each team member during the Git Workflow, Stub Application, and Team Planning session.
