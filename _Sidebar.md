@@ -74,3 +74,7 @@
 * [ Sequence Diagram: Login-Logout](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram-Login-Logout)
 * [ Sequence Diagram: Reporting-User](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram:-Reporting-User)
 * [ Sequence Diagram: Mentor Profile Management](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram:-Mentor-Profile-Management)
+
+### Final Milestone and MVP Plan
+* [ Final Milestone and MVP Plan]()
+
