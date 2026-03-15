@@ -8,7 +8,7 @@ from a public API and displays the result on a new tab. The following buttons we
 
 - Button 1 (Amin): Turkey Weather Portal — displays current weather data
 - Button 2 (Övgü Su): [her butonunun açıklaması]
-- Button 3 (Sami): [butonunun açıklaması]
+- Button 3 (Sami): Blog Post Preview - fetches and displays specific article data in a custom layout.
 - Button 4 (Beratcan): Random Joke Generator — fetches and displays a random joke
 - Button 5 (İbrahim): Random User Profile — displays name, country, and photo
 - Button 6 (Burak): Random Dog Photo — displays a random dog image via Dog CEO API
