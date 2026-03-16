@@ -28,3 +28,6 @@ Auto Ban --> Bora
 
 Mentor Profile Management --> Burak
 ![Burak](https://github.com/user-attachments/assets/d49b646b-beed-4fc3-85bc-d36536ddc659)
+
+Reporting User --> Övgü
+![Övgü] (https://github.com/user-attachments/assets/ec1c9389-cac3-46ce-acdf-2b44a78346fe)
