@@ -30,6 +30,7 @@
 * [Weekly Meeting 2 (24.02.2026)](Weekly-Meeting-2)
 * [Weekly Meeting 3 (04.03.2026)](Weekly-Meeting-3)
 * [Weekly Meeting 4 (11.03.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-4-11.03.2026)
+* [Weekly Meeting 5 (23.03.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-5-(22.03.2026))
 
 ---
 
