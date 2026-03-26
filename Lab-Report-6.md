@@ -14,5 +14,5 @@ Link to Test Plan & Coverage Wiki page : [Here is the page](https://github.com/b
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
 | **Muhammet Sami Çakmak** | Created six detailed frontend issues with clear acceptance criteria for mentor-mentee matching, dashboard, and calendar features. | [#Issue] |
 | **Beratcan Doğan**       | Designed the backend project roadmap. Created backend and DevOps issues for the MVP milestone. Wrote test plan and coverage wiki page. Brainstormed test plan ideas. | [#88](https://github.com/bounswe/bounswe2026group7/issues/88) |
-| **İbrahim Kayan**        | [Insert Task] | [#Issue] |
+| **İbrahim Kayan**        | Created backend issues for project roadmap. | [#Issue] |
 | **Mehmet Bora Sarıoğlu** | Designed the backend project roadmap. Created backend and DevOps issues for the MVP milestone. Brainstormed test plan ideas. | [#88](https://github.com/bounswe/bounswe2026group7/issues/88) |
