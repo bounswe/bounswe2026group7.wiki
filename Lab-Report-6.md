@@ -8,7 +8,7 @@ Link to Test Plan & Coverage Wiki page : [Here is the page](https://github.com/b
 
 | Name | Task | Linked Issue |
 | :--- | :--- | :--- |
-| **Burak Öğüt**        | [ Opened lab 6 report issue. Designed the mobile project roadmap.  Created figma project with mobile team and opened the issues for the MVP Milestone. ] | [#94](https://github.com/bounswe/bounswe2026group7/issues/94) |
+| **Burak Öğüt**        | Opened lab 6 report issue. Designed the mobile project roadmap.  Created figma project with mobile team and opened the issues for the MVP Milestone. | [#94](https://github.com/bounswe/bounswe2026group7/issues/94) |
 | **Amin Abu-Hilga**.   | [Insert Task] | [#Issue] |
 | **Övgü Su Afşar**     | [Insert Task] | [#Issue] |
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
