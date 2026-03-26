@@ -2,7 +2,7 @@
 
 ##Test Plan & Coverage
 
-Link to Test Plan & Coverage Wiki page : [INSERT LINK]
+Link to Test Plan & Coverage Wiki page : [Here is the page](https://github.com/bounswe/bounswe2026group7/wiki/Test-Plan-&-Coverage-Wiki-Page)
 
 ### Individual Contributions
 
