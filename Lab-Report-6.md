@@ -13,6 +13,6 @@ Link to Test Plan & Coverage Wiki page : [INSERT LINK]
 | **Övgü Su Afşar**     | [Insert Task] | [#Issue] |
 | **Halis Tunay Aslan** | [Insert Task] | [#Issue] |
 | **Muhammet Sami Çakmak** | [Insert Task] | [#Issue] |
-| **Beratcan Doğan**       | Designed the backend project roadmap. Created backend and DevOps issues for the MVP milestone #XX. Wrote test plan and coverage wiki page. Brainstormed test plan ideas. | [#88](https://github.com/bounswe/bounswe2026group7/issues/88) |
+| **Beratcan Doğan**       | Designed the backend project roadmap. Created backend and DevOps issues for the MVP milestone. Wrote test plan and coverage wiki page. Brainstormed test plan ideas. | [#88](https://github.com/bounswe/bounswe2026group7/issues/88) |
 | **İbrahim Kayan**        | [Insert Task] | [#Issue] |
-| **Mehmet Bora Sarıoğlu** | Designed the backend project roadmap. Created backend and DevOps issues for the MVP milestone #XX. Brainstormed test plan ideas. | [#88](https://github.com/bounswe/bounswe2026group7/issues/88) |
+| **Mehmet Bora Sarıoğlu** | Designed the backend project roadmap. Created backend and DevOps issues for the MVP milestone. Brainstormed test plan ideas. | [#88](https://github.com/bounswe/bounswe2026group7/issues/88) |
