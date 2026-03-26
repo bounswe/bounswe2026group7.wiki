@@ -17,8 +17,8 @@
 * Implement registration page with form validation
 * Implement login page and protected route structure
 * Implement logout functionality and JWT storage in localStorage
-* Create profile view and profile editing interfaces
-* Implement mentor profile page with interests, goals, and background fields
+* Create profile view and profile editing interfaces (own profile)
+* Implement mentor page view for mentees with interests, goals, and background fields (discovering profile)
 * Build mentor discovery interface with mentor card components
 * Implement mentee candidate list for mentors
 * Develop mentorship request interface (send request button and request form)
