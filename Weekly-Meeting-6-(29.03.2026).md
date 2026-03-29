@@ -48,11 +48,11 @@
 
 ## ⚖️ Decisions
 
-*Decision 1: Milestone tasks are to be completed and reviewed before the next weekly meeting.
+* Decision 1: Milestone tasks are to be completed and reviewed before the next weekly meeting.
 
-*Decision 2: Any unresolved blockers must be communicated asynchronously via the team channel before the next session.
+* Decision 2: Any unresolved blockers must be communicated asynchronously via the team channel before the next session.
 
-*Decision 3: Priority for the upcoming week is set on completing authentication and establishing the core API structure.
+* Decision 3: Priority for the upcoming week is set on completing authentication and establishing the core API structure.
 
 ---
 
