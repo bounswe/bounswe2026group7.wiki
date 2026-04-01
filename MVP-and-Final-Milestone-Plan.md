@@ -44,7 +44,6 @@
 * Create profile screen with editing capabilities
 * Implement avatar upload with ImagePicker
 * Build mentor discovery screen using FlatList
-* Implement mentee suggestion screen for mentors
 * Implement mentorship request sending functionality
 * Create incoming mentorship request screen with accept/reject actions
 * Implement active mentorship list screen
