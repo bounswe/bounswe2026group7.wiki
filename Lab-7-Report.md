@@ -17,7 +17,7 @@ The mentorship request is the narrative bridge connecting both scenarios: the me
 
 ### 2. Script Writing
 
-We wrote a detailed, timestamped script for the full 8-minute presentation. Each segment specifies the speaker, the actions performed on screen, and what the audience should observe. The script follows the format outlined in the lab instructions. The full script is included in the [MVP Demo Plan](MVP-Demo-Plan) wiki page.
+We wrote a detailed, timestamped script for the full 8-minute presentation. Each segment specifies the speaker, the actions performed on screen, and what the audience should observe. The script follows the format outlined in the lab instructions. The full script is included in the [MVP Demo Plan](https://github.com/bounswe/bounswe2026group7/wiki/MVP-Demo-Plan) wiki page.
 
 ### 3. Demo-Data Strategy
 
@@ -27,7 +27,7 @@ We designed a realistic data set to support both scenarios:
 - **Mentee accounts** at different stages (one with a pending request, one already in an active mentorship) to avoid creating data from scratch during the demo.
 - **Edge case data** including a mismatched request (for realistic rejection) and a mentor at full capacity (3/3) to demonstrate system validation.
 
-Full details are in the [MVP Demo Plan](MVP-Demo-Plan) wiki page.
+Full details are in the [MVP Demo Plan](https://github.com/bounswe/bounswe2026group7/wiki/MVP-Demo-Plan) wiki page.
 
 ### 4. Role Assignments
 
