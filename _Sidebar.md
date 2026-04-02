@@ -21,7 +21,7 @@
 * [Lab 4 Report (05/03/2026)](https://github.com/bounswe/bounswe2026group7/wiki/Lab-Report-4)
 * [Lab 5 Report (12/03/2026)](https://github.com/bounswe/bounswe2026group7/wiki/Lab-Report-5)
 * [Lab 6 Report (26/03/2026)](https://github.com/bounswe/bounswe2026group7/wiki/Lab-Report-6)
-
+* [Lab 7 Report (02/04/2026)](https://github.com/bounswe/bounswe2026group7/wiki/Lab-7-Report)
 ---
 
 ### Weekly Meetings
