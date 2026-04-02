@@ -1,8 +1,5 @@
 # Lab 7 Report
 
-**Date:** April 2, 2026  
-**Attendees:** Mehmet Bora Sarioglu, Ibrahim Kayan, Beratcan Dogan, Muhammet Sami Cakmak, Amin Abu-Hilga, Ovgu Su Afsar, Burak Ogut
-
 ## Objective
 
 Finalize the Milestone 1 (MVP) Demo plan, define user scenarios, write the demo script, prepare the demo-data strategy, assign roles, and rehearse the presentation flow.
@@ -102,7 +99,4 @@ We assigned specific responsibilities for the demo day:
 - Authored the MVP demo plan document with script and data strategy [#163](https://github.com/bounswe/bounswe2026group7/issues/163)
 - Compiled and finalized the lab 7 report [#164](https://github.com/bounswe/bounswe2026group7/issues/164)
 
-## Deliverables
 
-1. **This Lab 7 Report** (this page)
-2. **[MVP Demo Plan](MVP-Demo-Plan)** -- includes demo structure, user scenarios, full script, demo-data strategy, and role assignments (due April 3, 17:00)
