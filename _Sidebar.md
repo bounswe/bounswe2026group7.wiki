@@ -15,7 +15,7 @@
 ---
 
 ### Lab Reports
-* [Lab 1 Report (12/02/2026)](Lab-1-Report-12-02-2026)
+* [Lab 1 Report (12/02/2026)](https://github.com/bounswe/bounswe2026group7/wiki/Lab-1-Report-12-02-2026)
 * [Lab 2 Report (19/02/2026)](https://github.com/bounswe/bounswe2026group7/wiki/Lab-Report-2)
 * [Lab 3 Report (26/02/2026)](https://github.com/bounswe/bounswe2026group7/wiki/Lab-Report-3)
 * [Lab 4 Report (05/03/2026)](https://github.com/bounswe/bounswe2026group7/wiki/Lab-Report-4)
@@ -26,10 +26,10 @@
 
 ### Weekly Meetings
 * [Weekly Meeting Notes Template](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-Notes-Template)
-* [Lab Meeting 1 (12.02.2026)](Lab-Meeting-1)
-* [Weekly Meeting 1 (16.02.2026)](Weekly-Meeting-1)
-* [Weekly Meeting 2 (24.02.2026)](Weekly-Meeting-2)
-* [Weekly Meeting 3 (04.03.2026)](Weekly-Meeting-3)
+* [Lab Meeting 1 (12.02.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Lab-Meeting-1)
+* [Weekly Meeting 1 (16.02.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-1)
+* [Weekly Meeting 2 (24.02.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-2)
+* [Weekly Meeting 3 (04.03.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-3)
 * [Weekly Meeting 4 (11.03.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-4-11.03.2026)
 * [Weekly Meeting 5 (23.03.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-5-(22.03.2026))
 * [Weekly Meeting 6 (29.03.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-6-(29.03.2026))
@@ -49,7 +49,7 @@
 
 ### Project Requirements
 * [Elicitation Questions](https://github.com/bounswe/bounswe2026group7/wiki/Elicitation-Questions-for-Campus%E2%80%90Neighborhood-Mentorship-Network)
-* [Requirements](Requirements)
+* [Requirements](https://github.com/bounswe/bounswe2026group7/wiki/Requirements)
 
 ---
 
@@ -59,9 +59,9 @@
 * [New Mentee User Scenario](https://github.com/bounswe/bounswe2026group7/wiki/New-Mentee-User)
 
 ### Use Case Diagrams
-* [Use Case Diagram 1 (New Mentor User for Mobile Scenario](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-1)
-* [Use Case Diagram 2 (Mentor-Mentee Matching Scenario](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-Diagram-2)
-* [Use Case Diagram 3 (New Mentee User Scenario](https://github.com/bounswe/bounswe2026group7/wiki/New-Mentee-User-Scenario-Use-Case-Diagram)
+* [Use Case Diagram 1 (New Mentor User for Mobile Scenario)](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-1)
+* [Use Case Diagram 2 (Mentor-Mentee Matching Scenario)](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-Diagram-2)
+* [Use Case Diagram 3 (New Mentee User Scenario)](https://github.com/bounswe/bounswe2026group7/wiki/New-Mentee-User-Scenario-Use-Case-Diagram)
 * [Final Use Case Diagram](https://github.com/bounswe/bounswe2026group7/wiki/Final-Use-Case-Diagram)
 
 ### Class Diagram
