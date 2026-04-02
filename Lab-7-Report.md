@@ -11,12 +11,12 @@ Finalize the Milestone 1 (MVP) Demo plan, define user scenarios, write the demo 
 
 ### 1. Demo Structure & Scenario Design
 
-We defined two complementary demo scenarios designed to maximize feature coverage with minimal overlap:
+We defined two complementary demo scenarios with **zero functional overlap**, covering 14 distinct MVP features:
 
-- **Web Scenario (4 minutes) -- Mentor Perspective:** Demonstrates mentor profile management, availability scheduling, reviewing incoming mentorship requests, accepting/rejecting candidates, and viewing active mentorships.
-- **Mobile Scenario (4 minutes) -- Mentee Perspective:** Demonstrates the full mentee onboarding journey from registration through email verification, profile completion, mentor discovery, sending a mentorship request, and viewing mentorship status.
+- **Web Scenario (4 minutes) -- Mentor Perspective:** Demonstrates mentor profile editing, availability scheduling, incoming request list, candidate review with privacy controls, accepting and rejecting requests, active mentorship list, and capacity tracking.
+- **Mobile Scenario (4 minutes) -- Mentee Perspective:** Briefly shows the registration page, then demonstrates mentee profile viewing and editing, mentor discovery and browsing, mentor profile detail view, sending a mentorship request, and request status tracking via the "My Requests" page.
 
-This split ensures each major MVP feature is shown exactly once, and the mentorship request workflow is demonstrated end-to-end across both platforms (sent on mobile, received and acted upon on web).
+The mentorship request is the narrative bridge connecting both scenarios: the mentee sends it on mobile, and the mentor reviews and acts on it on web. Each scenario ends with its natural consequence -- active mentorship list on web, request status tracking on mobile.
 
 ### 2. Script Writing
 
@@ -26,9 +26,9 @@ We wrote a detailed, timestamped script for the full 8-minute presentation. Each
 
 We designed a realistic data set to support both scenarios:
 
-- **Mentor accounts** pre-populated with professional profiles, availability, and varying mentee capacities.
-- **Mentee accounts** at different stages (one with an active mentorship, one with a pending request) to avoid creating data from scratch during the demo.
-- **Edge case data** including a rejected request and a mentor at full capacity to demonstrate system validation.
+- **Mentor accounts** pre-populated with professional profiles, availability, and a fixed max mentee capacity of 3.
+- **Mentee accounts** at different stages (one with a pending request, one already in an active mentorship) to avoid creating data from scratch during the demo.
+- **Edge case data** including a mismatched request (for realistic rejection) and a mentor at full capacity (3/3) to demonstrate system validation.
 
 Full details are in the [MVP Demo Plan](MVP-Demo-Plan) wiki page.
 
@@ -38,13 +38,12 @@ We assigned specific responsibilities for the demo day:
 
 | Role | Assigned To |
 |------|-------------|
-| Web Demo Presenter & Narrator | Muhammet Sami Cakmak |
-| Web Demo Operator | Amin Abu-Hilga |
-| Mobile Demo Presenter & Narrator | Ovgu Su Afsar |
-| Mobile Demo Operator | Burak Ogut |
+| Web Demo Presenter & Narrator | Amin Abu-Hilga |
+| Web Demo Operator | Muhammet Sami Cakmak |
+| Mobile Demo Presenter & Narrator | Burak Ogut |
+| Mobile Demo Operator | Ovgu Su Afsar |
 | Backend & Architecture Q&A | Mehmet Bora Sarioglu, Ibrahim Kayan |
 | Infrastructure & Deployment Q&A | Beratcan Dogan |
-| Timekeeper | Halis Tunay Aslan |
 | Note-taker (customer feedback) | Ibrahim Kayan |
 
 ### 5. Deployment & Realistic Data
@@ -58,7 +57,6 @@ We assigned specific responsibilities for the demo day:
 |------------------|------------|
 | Internet connection is down | Pre-record a video walkthrough of both scenarios as a fallback. |
 | Backend is unresponsive | Have a local Docker Compose setup ready on a laptop as a backup environment. |
-| Email verification service fails | Have a pre-verified account ready to switch to and skip the verification step. |
 | Mobile emulator crashes | Use a second device or a pre-recorded screen capture of the mobile flow. |
 | Database is empty or corrupted | Maintain a SQL seed script that can repopulate demo data in under 30 seconds. |
 
