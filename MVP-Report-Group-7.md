@@ -1,9 +1,13 @@
 # MVP Report Template
 
-## 📝 Software Requirements Specification
-- [Link to SRS and related documents](#)
 
----
+## 📝 Software Requirements Specification
+
+The MVP scope and feature priorities were derived from structured elicitation with stakeholders and documented in the project requirements specification.
+
+- [Elicitation Questions:](https://github.com/bounswe/bounswe2026group7/wiki/Elicitation-Questions-for-Campus%E2%80%90Neighborhood-Mentorship-Network)
+
+- [Requirements:](https://github.com/bounswe/bounswe2026group7/wiki/Requirements)
 
 ## 🏗 Software Design (UML Diagrams)
 
