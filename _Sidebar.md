@@ -84,6 +84,6 @@
 * [MVP Demo Plan](https://github.com/bounswe/bounswe2026group7/wiki/MVP-Demo-Plan)
 
 ### MVP Report
-* [MVP Report](https://github.com/bounswe/bounswe2026group7/wiki/MVP-Demo-Plan)
+* [MVP Report]()
 
 
