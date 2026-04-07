@@ -2,8 +2,6 @@
 
 Sequence diagrams for the two core MVP flows, matching the demo scenarios.
 
-Closes #228
-
 ## SD-1: Mentee Discovers Mentors and Sends Request
 
 Full mentee flow: registration → email verification → login → profile setup → browse mentors → get ranked matches (scored) → view mentor profile → send mentorship request → track request status.
