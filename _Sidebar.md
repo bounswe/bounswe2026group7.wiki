@@ -82,6 +82,7 @@
 * [ Final Milestone and MVP Plan](https://github.com/bounswe/bounswe2026group7/wiki/MVP-and-Final-Milestone-Plan)
 * [ Test Plan & Coverage Wiki Page](https://github.com/bounswe/bounswe2026group7/wiki/Test-Plan-&-Coverage-Wiki-Page)
 * [MVP Demo Plan](https://github.com/bounswe/bounswe2026group7/wiki/MVP-Demo-Plan)
+* [Responsibility Assignment Matrix](https://github.com/bounswe/bounswe2026group7/wiki/Responsibility-Assignment-Matrix)
 
 ### MVP Report
 * [MVP Report]()
