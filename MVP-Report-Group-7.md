@@ -11,10 +11,10 @@
 * [Link to Class Diagram](https://github.com/bounswe/bounswe2026group7/wiki/Class-Diagram)
 
 ### Use Case Diagrams
-* [Link to Use Case Diagram 1](#)
-* [Link to Use Case Diagram 2](#)
-* ...
-* [Link to Use Case Diagram N](#)
+* [Use Case Diagram 1 (New Mentor User for Mobile Scenario)](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-1)
+* [Use Case Diagram 2 (Mentor-Mentee Matching Scenario)](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-Diagram-2)
+* [Use Case Diagram 3 (New Mentee User Scenario)](https://github.com/bounswe/bounswe2026group7/wiki/New-Mentee-User-Scenario-Use-Case-Diagram)
+* [Final Use Case Diagram](https://github.com/bounswe/bounswe2026group7/wiki/Final-Use-Case-Diagram)
 
 ### Sequence Diagrams
 * [ Sequence Diagram: Mentee Matching ](https://github.com/bounswe/bounswe2026group7/wiki/Mentee-Matching-Sequence-Diagram) 
