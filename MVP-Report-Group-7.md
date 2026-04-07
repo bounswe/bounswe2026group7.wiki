@@ -17,11 +17,14 @@
 * [Link to Use Case Diagram N](#)
 
 ### Sequence Diagrams
-* [Link to Sequence Diagram 1](#)
-* [Link to Sequence Diagram 2](#)
-* ...
-* [Link to Sequence Diagram N](#)
-
+* [ Sequence Diagram: Mentee Matching ](https://github.com/bounswe/bounswe2026group7/wiki/Mentee-Matching-Sequence-Diagram) 
+* [ Sequence Diagram: Mentor Matching ](https://github.com/bounswe/bounswe2026group7/wiki/Mentor-Matching-Sequence-Diagram)
+* [ Sequence Diagram: Mentorship Management](https://github.com/bounswe/bounswe2026group7/wiki/Mentorship-Management-Sequence-Diagram)
+* [ Sequence Diagram: Registration](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram-for-Registration)
+* [ Sequence Diagram: Cancelling Mentorship Relationship and Auto Ban](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram:-Cancelling-Mentorship-Relationship-and-Auto-Ban)
+* [ Sequence Diagram: Login-Logout](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram-Login-Logout)
+* [ Sequence Diagram: Reporting-User](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram:-Reporting-User)
+* [ Sequence Diagram: Mentor Profile Management](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram:-Mentor-Profile-Management)
 ---
 
 ## 🎨 Scenarios and Mockups
