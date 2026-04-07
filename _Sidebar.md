@@ -63,9 +63,11 @@
 * [Use Case Diagram 2 (Mentor-Mentee Matching Scenario)](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-Diagram-2)
 * [Use Case Diagram 3 (New Mentee User Scenario)](https://github.com/bounswe/bounswe2026group7/wiki/New-Mentee-User-Scenario-Use-Case-Diagram)
 * [Final Use Case Diagram](https://github.com/bounswe/bounswe2026group7/wiki/Final-Use-Case-Diagram)
+* [MVP Use Case Diagram](https://github.com/bounswe/bounswe2026group7/wiki/MVP-Use-Case-Diagram)
 
 ### Class Diagram
 * [Class Diagram](https://github.com/bounswe/bounswe2026group7/wiki/Class-Diagram)
+* [MVP Class Diagram](https://github.com/bounswe/bounswe2026group7/wiki/MVP-Class-Diagram)
 
 ### Sequence Diagrams
 * [ All Sequence Diagrams](https://github.com/bounswe/bounswe2026group7/wiki/All-Sequence-Diagrams)
@@ -77,6 +79,7 @@
 * [ Sequence Diagram: Login-Logout](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram-Login-Logout)
 * [ Sequence Diagram: Reporting-User](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram:-Reporting-User)
 * [ Sequence Diagram: Mentor Profile Management](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram:-Mentor-Profile-Management)
+* [MVP Sequence Diagrams](https://github.com/bounswe/bounswe2026group7/wiki/MVP-Sequence-Diagrams)
 
 ### Final Milestone and MVP Plan
 * [ Final Milestone and MVP Plan](https://github.com/bounswe/bounswe2026group7/wiki/MVP-and-Final-Milestone-Plan)
