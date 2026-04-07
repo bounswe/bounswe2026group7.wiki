@@ -36,7 +36,10 @@
 ---
 
 ## 📅 Project Plan, Communication Plan, Responsibility Assignment Matrix
-- [Link to related documents](#)
+
+- Project Plan: [MVP and Final Milestone Plan](https://github.com/bounswe/bounswe2026group7/wiki/MVP-and-Final-Milestone-Plan)
+- Communication Plan: [Weekly Meeting Notes Template](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-Notes-Template), [Lab Reports](https://github.com/bounswe/bounswe2026group7/wiki/Lab-Report-7), [Customer Meeting #1](https://github.com/bounswe/bounswe2026group7/wiki/Customer-Meeting-1), [Stakeholder Meeting #1](https://github.com/bounswe/bounswe2026group7/wiki/Stakeholder-Meeting-1)
+- Responsibility Assignment Matrix (RAM): [Responsibility Assignment Matrix](https://github.com/bounswe/bounswe2026group7/wiki/Responsibility-Assignment-Matrix)
 
 ---
 
