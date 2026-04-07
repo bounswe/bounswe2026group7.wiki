@@ -12,7 +12,7 @@ The MVP scope and feature priorities were derived from structured elicitation wi
 ## 🏗 Software Design (UML Diagrams)
 
 ### Class Diagram
-* [Link to Class Diagram](https://github.com/bounswe/bounswe2026group7/wiki/Class-Diagram)
+* [Class Diagram](https://github.com/bounswe/bounswe2026group7/wiki/MVP-Class-Diagram)
 
 ### Use Case Diagrams
 * [Use Case Diagram 1 (New Mentor User for Mobile Scenario)](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-1)
