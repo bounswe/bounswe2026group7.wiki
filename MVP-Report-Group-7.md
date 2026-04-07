@@ -43,14 +43,14 @@ Our MVP execution was guided by a milestone-based plan, supported by regular int
   [MVP and Final Milestone Plan](https://github.com/bounswe/bounswe2026group7/wiki/MVP-and-Final-Milestone-Plan)
 
 - **Communication Plan:** Team coordination was maintained via structured weekly meetings, and external alignment was handled through customer and stakeholder meetings.
-  [Weekly Meeting 1 (16.02.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-1)  
-  [Weekly Meeting 2 (24.02.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-2)  
-  [Weekly Meeting 3 (04.03.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-3)  
-  [Weekly Meeting 4 (11.03.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-4-11.03.2026)  
-  [Weekly Meeting 5 (23.03.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-5-(22.03.2026))  
-  [Weekly Meeting 6 (29.03.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-6-(29.03.2026))  
-  [Customer Meeting #1](https://github.com/bounswe/bounswe2026group7/wiki/Customer-Meeting-1)  
-  [Stakeholder Meeting #1](https://github.com/bounswe/bounswe2026group7/wiki/Stakeholder-Meeting-1)
+  * [Weekly Meeting 1 (16.02.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-1)  
+  * [Weekly Meeting 2 (24.02.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-2)  
+  * [Weekly Meeting 3 (04.03.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-3)  
+  * [Weekly Meeting 4 (11.03.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-4-11.03.2026)  
+  * [Weekly Meeting 5 (23.03.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-5-(22.03.2026))  
+  * [Weekly Meeting 6 (29.03.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-6-(29.03.2026))  
+  * [Customer Meeting #1](https://github.com/bounswe/bounswe2026group7/wiki/Customer-Meeting-1)  
+  * [Stakeholder Meeting #1](https://github.com/bounswe/bounswe2026group7/wiki/Stakeholder-Meeting-1)
 
 - **Responsibility Assignment Matrix (RAM):** We documented MVP work-package ownership and accountability using a RACI matrix.  
   [Responsibility Assignment Matrix](https://github.com/bounswe/bounswe2026group7/wiki/Responsibility-Assignment-Matrix)
