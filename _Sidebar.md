@@ -88,6 +88,6 @@
 * [Responsibility Assignment Matrix](https://github.com/bounswe/bounswe2026group7/wiki/Responsibility-Assignment-Matrix)
 
 ### MVP Report
-* [MVP Report]()
+* [MVP Report](https://github.com/bounswe/bounswe2026group7/wiki/MVP-Report-Group-7)
 
 
