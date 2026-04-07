@@ -62,3 +62,4 @@ Our MVP execution was guided by a milestone-based plan, supported by regular int
 
 ## 🚀 Pre-release Version of Software
 - [Software Release](https://github.com/bounswe/bounswe2026group7/releases)
+- [Mobil APK Release](https://github.com/bounswe/bounswe2026group7/releases/tag/v1.0.0-mvp)
