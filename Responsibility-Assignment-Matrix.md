@@ -12,7 +12,7 @@
 | Mobile (React Native) | I | I | **A/R** | R | I | C | I |
 | Backend (Spring Boot) | I | I | I | I | **A/R** | R | R |
 | DevOps / Infrastructure | C | I | C | I | R | **A/R** | C |
-| Testing & Coverage (MVP) | C | I | I | I | C | R | **A/R** |
+| Testing & Coverage (MVP) | A/R | A/R | A/R | A/R | A/R | A/R | A/R |
 | Demo Preparation & Execution | C | R | R | **A/R** | R | C | C |
 | Documentation / MVP Report & Wiki Coordination | C | **A/R** | R | R | C | I | C |
 
