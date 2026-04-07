@@ -8,7 +8,7 @@
 ## 🏗 Software Design (UML Diagrams)
 
 ### Class Diagram
-* [Link to Class Diagram](#)
+* [Link to Class Diagram](https://github.com/bounswe/bounswe2026group7/wiki/Class-Diagram)
 
 ### Use Case Diagrams
 * [Link to Use Case Diagram 1](#)
