@@ -13,86 +13,82 @@
 
 ## Demo Structure
 
-The demo is split into two back-to-back scenarios. Scenario 1 (web) shows the mentor reviewing and acting on requests, while Scenario 2 (mobile) shows the mentee sending a request and tracking its status.
+The demo is split into two back-to-back scenarios that form a **continuous workflow**. Scenario 1 (Web) follows the Mentee discovering a mentor and sending a request. Scenario 2 (Mobile) switches to the Mentor receiving that live request, reviewing it, and managing their mentorships.
 
 | # | Scenario | Platform | Perspective | Duration | Key Features Covered |
 |---|----------|----------|-------------|----------|----------------------|
-| 1 | Mentor Dashboard & Request Management | Web | Mentor | 4:00 | Mentor profile editing, availability scheduling, incoming request list, candidate review with privacy controls, accept request, reject request, active mentorship list, capacity tracking |
-| 2 | Mentee Profile & Mentor Discovery | Mobile | Mentee | 4:00 | Registration page (brief), mentee profile viewing and editing, mentor discovery browsing, mentor profile detail, sending mentorship request, request status tracking |
+| 1 | Mentee Profile & Mentor Discovery | Web | Mentee | 4:00 | Registration page (brief), mentee profile viewing and editing, mentor discovery browsing, mentor profile detail, sending mentorship request, request status tracking |
+| 2 | Mentor Dashboard & Request Management | Mobile | Mentor | 4:00 | Mentor profile editing, availability scheduling, incoming request list, candidate review with privacy controls, accept request, reject request, active mentorship list, capacity tracking |
 
-**Why this split?** The web scenario covers the mentor's management workflow and ends with the active mentorship list and capacity update. The mobile scenario covers the mentee's discovery journey and ends with request status tracking. Both scenarios start pre-authenticated to maximize time on core features. This follows the lab tip: *"Don't show 50 ways of logging into the system."*
+**Why this flow?** This order demonstrates the logical, chronological lifecycle of a mentorship request. Starting with the mentee allows us to generate a *live* request on the Web platform, which is then immediately processed by the mentor on the Mobile app, proving the real-time connectivity and full-stack integration of the system. Both scenarios start pre-authenticated to maximize time on core features.
 
 ---
 
 ## User Scenarios
 
-### Scenario 1: Mentor Dashboard & Request Management (Web)
-
-**Persona:** Dr. Ahmet Bulut -- 52-year-old retired Data Scientist, living in Besiktas, Istanbul. He has joined the platform to mentor university students in data science and machine learning. He has set a maximum capacity of 3 mentees and currently has 1 active mentee.
-
-**Story:** Dr. Bulut opens his dashboard and updates his mentor profile to refine his expertise tags. He then checks his availability calendar and adjusts his free slots for the upcoming week. He navigates to his incoming mentorship requests and finds two new candidates. He reviews their profiles -- noting that candidate surnames and photos are hidden for privacy -- accepts one whose goals align well with his expertise, and rejects another who is looking for a field he does not cover. Finally, he views his updated active mentorships list to confirm the new mentee has been added and his mentee count has correctly increased from 1 to 2 out of 3.
-
-**Features Demonstrated:**
-1. Mentor profile viewing and editing (bio, expertise, interests, max capacity)
-2. Availability calendar management
-3. Incoming mentorship request list
-4. Mentee candidate profile review with privacy controls (only first name visible at matching stage)
-5. Accept mentorship request
-6. Reject mentorship request
-7. Active mentorship list with updated state
-8. Capacity tracking (mentee count update after accept)
-
----
-
-### Scenario 2: Mentee Profile & Mentor Discovery (Mobile)
+### Scenario 1: Mentee Profile & Mentor Discovery (Web)
 
 **Persona:** Elif Yilmaz -- 2nd-year Computer Engineering student at Bogazici University. She is interested in data science and wants to find an experienced mentor to guide her career path.
 
-**Story:** Elif opens the mobile app and briefly views the registration page to showcase the sign-up form and role selection. She then continues as an already logged-in user and reviews her profile. She updates her career interests and skills to better reflect her current goals. She navigates to the mentor discovery screen, browses the list of available mentors, and views Dr. Ahmet Bulut's detailed profile including his bio, expertise, and availability. She sends him a mentorship request with a personalized motivation message. After sending, she navigates to her "My Requests" page to see the request listed as "Pending," demonstrating request status tracking.
-
+**Story:** Elif opens the web app and briefly views the registration page to showcase the sign-up form and role selection. She then continues as an already logged-in user and reviews her profile. She updates her career interests and skills to better reflect her current goals. She navigates to the mentor discovery screen, browses the list of available mentors, and views Dr. Ahmet Bulut's detailed profile including his bio, expertise, and availability. She sends him a mentorship request with a personalized motivation message. 
 **Features Demonstrated:**
 1. Registration page overview (form fields, role selection -- shown briefly)
 2. Mentee profile viewing and editing (major, skills, interests, career goals, meeting frequency preference)
 3. Mentor discovery screen (browsing available mentors)
 4. Mentor profile detail view (bio, expertise, interests, availability)
 5. Sending a mentorship request with a motivation message
-6. Request status tracking (My Requests page showing "Pending" status)
+
+---
+
+### Scenario 2: Mentor Dashboard & Request Management (Mobile)
+
+**Persona:** Dr. Ahmet Bulut -- 52-year-old retired Data Scientist, living in Besiktas, Istanbul. He has joined the platform to mentor university students in data science and machine learning. He has set a maximum capacity of 3 mentees and currently has 1 active mentee.
+
+**Story:** Dr. Bulut opens his mobile app. He updates his mentor profile to refine his expertise tags. He then checks his availability calendar and adjusts his free slots for the upcoming week. He navigates to his incoming mentorship requests and finds two candidates: a pre-existing request, and the **live request** just sent by Elif. He reviews their profiles -- noting that candidate surnames and photos are hidden for privacy -- accepts Elif whose goals align well with his expertise, and rejects the other candidate who is looking for a field he does not cover. Finally, he views his updated active mentorships list to confirm Elif has been added and his mentee count has correctly increased from 1 to 2 out of 3.
+
+**Features Demonstrated:**
+1. Mentor profile viewing and editing (bio, expertise, interests, max capacity)
+2. Availability calendar management
+3. Incoming mentorship request list
+4. Mentee candidate profile review with privacy controls (only first name visible at matching stage)
+5. Accept mentorship request (processing the live request from Scenario 1)
+6. Reject mentorship request
+7. Active mentorship list with updated state
+8. Capacity tracking (mentee count update after accept)
 
 ---
 
 ## Demo Script
 
-### Scenario 1: Mentor Dashboard & Request Management (Web) -- 4:00
+### Scenario 1: Mentee Profile & Mentor Discovery (Web) -- 4:00
 
-**Setup:** Browser is already open and authenticated as "Dr. Ahmet Bulut" (Mentor) on the deployed web application. A second browser tab is pre-loaded on the mentor's active mentorships page for quick navigation later.
+**Setup:** Browser is open on the deployed web application. A pre-authenticated session as "Elif Yilmaz" (Mentee) is ready to switch to after briefly showing the registration page.
 
 | Time | Speaker | Operator | Action & Narration |
 |------|---------|----------|--------------------|
-| **0:00 - 0:15** | Amin | Muhammet Sami | **Introduction.** Amin introduces the team and the project: "Campus-Neighborhood Mentorship Network -- a platform connecting students with experienced neighborhood professionals for structured mentorship." He explains that the first scenario demonstrates the mentor's experience on the web platform. The screen shows Dr. Bulut's dashboard, already authenticated. |
-| **0:15 - 0:50** | Amin | Muhammet Sami | **Mentor Profile Management.** Muhammet Sami navigates to the profile page. Amin narrates: "Dr. Bulut is a retired data scientist who mentors students. Let's update his profile." Muhammet Sami edits the bio field to add a new sentence, updates the expertise tags (adds "Deep Learning"), and saves. The updated profile is shown with a success confirmation. |
-| **0:50 - 1:25** | Amin | Muhammet Sami | **Availability Scheduling.** Muhammet Sami navigates to the availability management page. Amin narrates: "Mentors define their weekly availability so mentees know when they can meet." Muhammet Sami selects available time slots on the calendar interface for Tuesday and Thursday afternoons, then saves. The saved availability is displayed. |
-| **1:25 - 2:00** | Amin | Muhammet Sami | **Incoming Mentorship Requests.** Muhammet Sami navigates to the incoming requests page. Amin narrates: "Dr. Bulut has two new mentorship requests. Let's review them." The screen shows a list of two pending requests with candidate names and brief summaries. Amin points out that candidate surnames and photos are hidden at this stage for privacy, per our requirements. |
-| **2:00 - 2:40** | Amin | Muhammet Sami | **Review & Accept Candidate.** Muhammet Sami clicks on the first candidate, "Elif Y." (the mentee from Scenario 2). Amin narrates: "We can see Elif's goals, interests, skills, and academic background. Her interest in data science aligns perfectly with Dr. Bulut's expertise." Muhammet Sami clicks the "Accept" button. The system shows a confirmation message, and the request status changes to "ACTIVE". |
-| **2:40 - 3:15** | Amin | Muhammet Sami | **Review & Reject Candidate.** Muhammet Sami clicks on the second candidate, "Can D." Amin narrates: "This candidate is interested in graphic design, which is outside Dr. Bulut's field. Let's reject this request." Muhammet Sami clicks the "Reject" button. The status changes to "REJECTED" and the request is removed from the pending list. |
-| **3:15 - 3:45** | Amin | Muhammet Sami | **Active Mentorships & Capacity.** Muhammet Sami switches to the pre-loaded active mentorships tab and refreshes the page. Amin narrates: "Dr. Bulut now has 2 active mentees out of his maximum capacity of 3. The system correctly updated his mentee count after accepting Elif." The active mentorship list shows both relationships with their start dates and durations. |
-| **3:45 - 4:00** | Amin | Muhammet Sami | **Wrap-up & Transition.** Amin summarizes: "That covers the mentor experience on web -- profile management, availability, and the full request review workflow. Now let's see the mentee side on mobile." Muhammet Sami keeps the web app visible while the mobile demo prepares. |
+| **0:00 - 0:20** | Amin | Muhammet Sami | **Introduction & Registration.** Amin introduces the team, the project, and explains we will start with the mentee's journey on the Web. Muhammet briefly shows the registration screen (name, email, role selection) then switches to the authenticated Elif session. |
+| **0:20 - 1:05** | Amin | Muhammet Sami | **Mentee Profile Update.** Muhammet navigates to the profile page. Amin narrates: "Elif is a CS student looking to focus on Data Science." Muhammet updates the Career Interest to "Data Science", adds "Statistics" to skills, sets Meeting Frequency to "Twice per month", and saves. |
+| **1:05 - 1:45** | Amin | Muhammet Sami | **Mentor Discovery.** Muhammet navigates to the mentor discovery screen. Amin narrates: "Elif browses the platform to find the right mentor." Muhammet scrolls through a clean list of available mentors from different fields. |
+| **1:45 - 2:30** | Amin | Muhammet Sami | **Mentor Profile Detail.** Muhammet clicks on "Dr. Ahmet Bulut". The full profile is displayed. Amin narrates: "She reviews Dr. Bulut's professional background, expertise, and availability calendar to ensure he is a good fit." |
+| **2:30 - 3:15** | Amin | Muhammet Sami | **Send Mentorship Request.** Amin narrates: "Elif decides to reach out." Muhammet clicks "Request Mentorship," types: "I am passionate about data science and would love to learn from your industry experience," and clicks "Send." A success message appears. |
+| **3:15 - 3:45** | Amin | Muhammet Sami |  |
+| **3:45 - 4:00** | Amin | Muhammet Sami | **Wrap-up & Transition.** Amin summarizes: "Elif has sent her request. Now, let's switch over to the mentor's perspective on our mobile app to see how Dr. Bulut handles this incoming request in real-time." |
 
 ---
 
-### Scenario 2: Mentee Profile & Mentor Discovery (Mobile) -- 4:00
+### Scenario 2: Mentor Dashboard & Request Management (Mobile) -- 4:00
 
-**Setup:** The mobile app is running on a physical device (or emulator projected on screen). The app is on the registration screen. A pre-authenticated session as "Elif Yilmaz" (Mentee) is ready to switch to after briefly showing registration.
+**Setup:** The mobile app is running on a physical device (or emulator projected on screen). The app is pre-authenticated as "Dr. Ahmet Bulut" (Mentor).
 
 | Time | Speaker | Operator | Action & Narration |
 |------|---------|----------|--------------------|
-| **4:00 - 4:10** | Burak | Ovgu Su | **Introduction.** Burak introduces the mobile scenario: "Now we'll follow Elif, a student looking for a data science mentor, as she uses our mobile app." |
-| **4:10 - 4:20** | Burak | Ovgu Su | **Registration Page (brief).** The screen shows the registration page. Burak narrates: "Here's our registration screen -- users enter their name, email, password, and select their role as Mentor or Mentee." Ovgu Su briefly scrolls through the form fields to show the layout and role selection toggle, then switches to the pre-authenticated Elif session. |
-| **4:20 - 5:05** | Burak | Ovgu Su | **Mentee Profile View & Edit.** Ovgu Su navigates to the profile screen. Burak narrates: "Elif reviews her current profile and updates it to better reflect her goals." Ovgu Su updates the Career Interest field from "Software Engineering" to "Data Science," adds "Statistics (Intermediate)" to her skills, and changes Meeting Frequency to "Twice per month." Ovgu Su taps "Save." The updated profile is displayed with a success confirmation. |
-| **5:05 - 5:45** | Burak | Ovgu Su | **Mentor Discovery.** Ovgu Su navigates to the mentor discovery screen. Burak narrates: "The system shows Elif a list of available mentors from different fields -- data science, sociology, and software engineering." A list of mentor cards is displayed with names, fields, and expertise summaries. |
-| **5:45 - 6:25** | Burak | Ovgu Su | **Mentor Profile Detail.** Ovgu Su taps on "Dr. Ahmet Bulut" from the list. The full mentor profile is displayed with bio, expertise, interests, and availability. Burak narrates: "Elif can see Dr. Bulut's full profile -- his professional background, areas of expertise, interests, and when he's available for meetings. This helps mentees make an informed decision before requesting mentorship." |
-| **6:25 - 7:10** | Burak | Ovgu Su | **Send Mentorship Request.** Burak narrates: "Elif decides to send Dr. Bulut a mentorship request." Ovgu Su taps "Request Mentorship," types a motivation message: "I am passionate about data science and would love to learn from your industry experience," and taps "Send." A confirmation appears. Burak adds: "On the mentor's side, this request would appear in the incoming requests list we saw in the web demo -- completing the two-sided workflow." |
-| **7:10 - 7:45** | Burak | Ovgu Su | **Request Status Tracking.** Ovgu Su navigates to the "My Requests" page. Burak narrates: "After sending a request, Elif can track its status here. We can see her request to Dr. Bulut is listed as 'Pending.' Once the mentor accepts or rejects, the status updates accordingly." The screen shows the request list with Dr. Bulut's request marked as "PENDING." |
-| **7:45 - 8:00** | Burak | -- | **Closing.** Burak summarizes: "That completes our MVP demo. We've shown the full mentorship workflow end-to-end: a mentee discovers mentors and sends a request on mobile, while the mentor reviews, accepts, and manages relationships on web. Thank you!" |
+| **4:00 - 4:15** | Burak | Ovgu Su | **Introduction.** Burak introduces the mobile scenario: "We are now logged in as Dr. Bulut on the mobile app. Let's start by managing his profile and schedule before checking his messages." |
+| **4:15 - 4:55** | Burak | Ovgu Su | **Mentor Profile & Availability.** Ovgu navigates to the profile, adds "Deep Learning" to expertise tags, and saves. She then opens the availability calendar, selects Tuesday/Thursday afternoon slots, and saves. |
+| **4:55 - 5:40** | Burak | Ovgu Su | **Incoming Requests & Live Review.** Ovgu navigates to the incoming requests page. Burak narrates: "Dr. Bulut checks his pending requests. Notice the request from Elif Y. that we just submitted on the web platform is here instantly." Burak points out that candidate surnames and photos are hidden for privacy. |
+| **5:40 - 6:20** | Burak | Ovgu Su | **Accept Candidate.** Ovgu taps on Elif's profile. Burak narrates: "Dr. Bulut reviews Elif's goals and sees the perfect alignment with Data Science." Ovgu taps "Accept". The system shows a confirmation message. |
+| **6:20 - 7:00** | Burak | Ovgu Su | **Reject Candidate.** Ovgu taps on the second candidate, "Can D." Burak narrates: "This candidate is looking for Graphic Design, outside Dr. Bulut's scope." Ovgu taps "Reject". The request is removed from the pending list. |
+| **7:00 - 7:45** | Burak | Ovgu Su | **Active Mentorships & Capacity.** Ovgu navigates to the Active Mentorships list. Burak narrates: "Elif is now listed as an active mentee. At the top, we can see Dr. Bulut's capacity has dynamically updated from 1 to 2 out of 3." |
+| **7:45 - 8:00** | Burak | -- | **Closing.** Burak summarizes: "That concludes our demo. We successfully demonstrated a real-time, cross-platform journey from a mentee's initial search on the web to the mentor's acceptance and management on mobile. Thank you!" |
 
 ---
 
@@ -100,24 +96,18 @@ The demo is split into two back-to-back scenarios. Scenario 1 (web) shows the me
 
 ### User Accounts
 
-- **Dr. Ahmet Bulut (Mentor):** Retired data scientist. Bio filled with professional background. Expertise: Data Science, Machine Learning, Deep Learning. Interests: AI, Teaching, Chess. Max mentee capacity: 3. Current mentee count: 1. Has pre-set weekly availability (Tuesday and Thursday afternoons). Used for the web demo -- pre-authenticated.
-
-- **Zeynep Arslan (Mentor):** Professor of Sociology. Expertise: Social Research, Qualitative Methods. Interests: Literature, Hiking. Max mentee capacity: 3. Current mentee count: 0. Appears in the mentor discovery list on mobile to provide variety.
-
-- **Mehmet Yilmaz (Mentor):** Software engineer. Expertise: Backend Development, System Design. Interests: Open Source, Gaming. Max mentee capacity: 3. Current mentee count: 3 (at full capacity). Appears in mentor discovery list; demonstrates capacity handling.
-
-- **Elif Yilmaz (Mentee):** Pre-registered mentee. Profile pre-filled with Major: Computer Engineering, Career Interest: Software Engineering (updated to Data Science during demo), Skills: Python (Beginner). Sends a mentorship request to Dr. Bulut during the demo. Used for the mobile demo -- pre-authenticated.
-
-- **Abdulmecid Kaya (Mentee):** Pre-existing mentee with a completed profile. Has one ACTIVE mentorship with Dr. Bulut (started 2 weeks ago, 3-month duration). Appears in Dr. Bulut's active mentorship list on web.
-
-- **Can Demir (Mentee):** Pre-existing mentee interested in Graphic Design. Has a PENDING mentorship request to Dr. Bulut. Used as the rejected request in the web demo.
+- **Elif Yilmaz (Mentee):** Pre-registered mentee. Profile pre-filled with Major: Computer Engineering, Career Interest: Software Engineering (updated to Data Science during demo), Skills: Python (Beginner). Sends a mentorship request to Dr. Bulut live during the demo. Used for the web demo.
+- **Dr. Ahmet Bulut (Mentor):** Retired data scientist. Bio filled with professional background. Expertise: Data Science, Machine Learning. Interests: AI, Teaching, Chess. Max mentee capacity: 3. Current mentee count: 1. Used for the mobile demo.
+- **Zeynep Arslan (Mentor):** Professor of Sociology. Expertise: Social Research. Max mentee capacity: 3. Current mentee count: 0. Appears in the mentor discovery list to provide variety.
+- **Mehmet Yilmaz (Mentor):** Software engineer. Expertise: Backend Development. Max mentee capacity: 3. Current mentee count: 3 (at full capacity). Appears in mentor discovery list.
+- **Abdulmecid Kaya (Mentee):** Pre-existing mentee. Has one ACTIVE mentorship with Dr. Bulut. Appears in Dr. Bulut's active mentorship list on mobile.
+- **Can Demir (Mentee):** Pre-existing mentee interested in Graphic Design. Has a PENDING mentorship request to Dr. Bulut. Used as the rejected request in the mobile demo.
 
 ### Pre-Populated State
 
-- Dr. Bulut's dashboard has **2 pending mentorship requests** (from Elif and from Can Demir), pre-seeded so we can demonstrate accept/reject without delay.
-- Dr. Bulut has **1 active mentorship** with Abdulmecid Kaya, so accepting Elif brings his count from 1 to 2 (out of 3 max).
-- The mentor discovery list on mobile shows 3 mentors (Bulut, Arslan, Yilmaz) with different specializations.
-- **Note:** The two scenarios run as independent demonstrations on separate data states. The web demo uses pre-seeded requests for Dr. Bulut. The mobile demo sends a fresh request live and then shows request status tracking.
+- The mentor discovery list on web shows 3 mentors (Bulut, Arslan, Yilmaz) with different specializations.
+- Dr. Bulut's account is pre-seeded with **1 active mentorship** (Abdulmecid Kaya) and **1 pending request** (from Can Demir).
+- **The Live Element:** Elif's request is *not* pre-seeded. It is generated live during Scenario 1 on the Web and processed live during Scenario 2 on Mobile.
 
 ### Edge Case Data
 
@@ -145,24 +135,24 @@ The demo is split into two back-to-back scenarios. Scenario 1 (web) shows the me
 
 Feature coverage across scenarios:
 
-| # | MVP Feature | Web (Mentor) | Mobile (Mentee) |
+| # | MVP Feature | Web (Mentee) | Mobile (Mentor) |
 |---|-------------|:---:|:---:|
-| 1 | Registration Page (brief) | | X |
-| 2 | Mentor Profile View & Edit | X | |
-| 3 | Mentee Profile View & Edit | | X |
-| 4 | Availability Management | X | |
-| 5 | Mentor Discovery / Browsing | | X |
-| 6 | Mentor Profile Detail (mentee view) | | X |
-| 7 | Send Mentorship Request | | X |
-| 8 | Incoming Request List | X | |
-| 9 | Candidate Review + Privacy Controls | X | |
-| 10 | Accept Mentorship Request | X | |
-| 11 | Reject Mentorship Request | X | |
-| 12 | Active Mentorship List | X | |
-| 13 | Capacity Tracking (mentee count) | X | |
-| 14 | Request Status Tracking (My Requests) | | X |
+| 1 | Registration Page (brief) | X | |
+| 2 | Mentee Profile View & Edit | X | |
+| 3 | Mentor Discovery / Browsing | X | |
+| 4 | Mentor Profile Detail (mentee view) | X | |
+| 5 | Send Mentorship Request | X | |
+| 6 |  | X | |
+| 7 | Mentor Profile View & Edit | | X |
+| 8 | Availability Management | | X |
+| 9 | Incoming Request List | | X |
+| 10 | Candidate Review + Privacy Controls | | X |
+| 11 | Accept Mentorship Request | | X |
+| 12 | Reject Mentorship Request | | X |
+| 13 | Active Mentorship List | | X |
+| 14 | Capacity Tracking (mentee count) | | X |
 
-*Elif sends the mentorship request on mobile (#7), and Dr. Bulut reviews and accepts it on web (#8-11).*
+*Elif sends the mentorship request on web (#5), and Dr. Bulut reviews and accepts it on mobile (#9-11).*
 
 ---
 
@@ -183,8 +173,8 @@ Feature coverage across scenarios:
 1. Verify the deployed application is accessible via HTTPS public URL
 2. Run the seed script to populate demo data
 3. Warm up the backend with a health-check request
-4. Pre-authenticate Dr. Bulut's session in the browser
-5. Pre-authenticate Elif Yilmaz's session on the mobile app
+4. Pre-authenticate Elif Yilmaz's session in the browser (Web)
+5. Pre-authenticate Dr. Bulut's session on the mobile app (Mobile)
 6. Launch the mobile app and confirm it connects to the deployed backend
 7. Test the full flow once end-to-end on the deployed environment
 8. Confirm screen projection/sharing works for both web and mobile
