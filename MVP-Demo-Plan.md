@@ -28,9 +28,10 @@ The demo is split into two back-to-back scenarios that form a **continuous workf
 
 ### Scenario 1: Mentee Profile & Mentor Discovery (Web)
 
-**Persona:** Elif Yilmaz -- 2nd-year Computer Engineering student at Bogazici University. She is interested in data science and wants to find an experienced mentor to guide her career path.
+**Persona:**  Elif Yılmaz — 2nd-year Computer Engineering student at Boğaziçi University. She is interested in data science and wants to find an experienced mentor to guide her career path. 
 
-**Story:** Elif opens the web app and briefly views the registration page to showcase the sign-up form and role selection. She then continues as an already logged-in user and reviews her profile. She updates her career interests and skills to better reflect her current goals. She navigates to the mentor discovery screen, browses the list of available mentors, and views Dr. Ahmet Bulut's detailed profile including his bio, expertise, and availability. She sends him a mentorship request with a personalized motivation message. 
+**Story:** Elif opens the web app for the first time and registers a new account using a disposable email address. She verifies her email instantly, logs in, and fills out her mentee profile. She uses the AI matching feature to find her top 5 mentor matches, discovers Dr. Ahmet Bulut ranked #1, reviews his full profile including availability, sends a personalized request, and confirms it from the home page.
+
 **Features Demonstrated:**
 1. Registration page overview (form fields, role selection -- shown briefly)
 2. Mentee profile viewing and editing (major, skills, interests, career goals, meeting frequency preference)
@@ -66,13 +67,32 @@ The demo is split into two back-to-back scenarios that form a **continuous workf
 
 | Time | Speaker | Operator | Action & Narration |
 |------|---------|----------|--------------------|
-| **0:00 - 0:20** | Amin | Muhammet Sami | **Introduction & Registration.** Amin introduces the team, the project, and explains we will start with the mentee's journey on the Web. Muhammet briefly shows the registration screen (name, email, role selection) then switches to the authenticated Elif session. |
-| **0:20 - 1:05** | Amin | Muhammet Sami | **Mentee Profile Update.** Muhammet navigates to the profile page. Amin narrates: "Elif is a CS student looking to focus on Data Science." Muhammet updates the Career Interest to "Data Science", adds "Statistics" to skills, sets Meeting Frequency to "Twice per month", and saves. |
-| **1:05 - 1:45** | Amin | Muhammet Sami | **Mentor Discovery.** Muhammet navigates to the mentor discovery screen. Amin narrates: "Elif browses the platform to find the right mentor." Muhammet scrolls through a clean list of available mentors from different fields. |
-| **1:45 - 2:30** | Amin | Muhammet Sami | **Mentor Profile Detail.** Muhammet clicks on "Dr. Ahmet Bulut". The full profile is displayed. Amin narrates: "She reviews Dr. Bulut's professional background, expertise, and availability calendar to ensure he is a good fit." |
-| **2:30 - 3:15** | Amin | Muhammet Sami | **Send Mentorship Request.** Amin narrates: "Elif decides to reach out." Muhammet clicks "Request Mentorship," types: "I am passionate about data science and would love to learn from your industry experience," and clicks "Send." A success message appears. |
-| **3:15 - 3:45** | Amin | Muhammet Sami |  |
-| **3:45 - 4:00** | Amin | Muhammet Sami | **Wrap-up & Transition.** Amin summarizes: "Elif has sent her request. Now, let's switch over to the mentor's perspective on our mobile app to see how Dr. Bulut handles this incoming request in real-time." |
+| **0:00 - 0:15** | Amin | Muhammet Sami | **Introduction.** Amin speaks: "Finding the right mentor used to mean cold emails, LinkedIn messages  that go unanswered, and months of trial and error.  We built this platform to solve exactly that — intelligently connecting students with experienced professionals who are genuinely ready to help.  Let's follow Elif, a second-year CS student, from the very first moment she opens the platform." |
+| **0:15 - 0:55** | Amin | Muhammet Sami | **Live Registration.** Muhammet clicks "Register". Amin: "The registration is simple and role-aware.  Elif selects Mentee — the platform immediately  knows what experience to give her." Muhammet fills in name, copies email from temp-mail tab, sets password, selects Mentee, submits. Amin: "A  verification email lands instantly. One click —  she's in. No friction, no waiting." Muhammet clicks  the verification link in temp-mail. |
+| **0:55 - 1:15** | Amin | Muhammet Sami | **Login.** Muhammet logs in. Amin: "Her account is live. This is a real session, registered just now,  on our live production server." |
+| **1:15 - 1:55** | Amin | Muhammet Sami | **Profile Setup.**  Muhammet navigates to profile. Amin: "Before browsing mentors, Elif tells the platform  who she is and what she wants. Her background, her  goals, her interests, her skills. This is not just  a form — this data is what drives the matching  engine." Muhammet fills: Background → "2nd year Computer Engineering student at Boğaziçi University", Goals → "Transition into a data science career", Interests → "Data Science, Python,  Machine Learning", Skills → "Python, Statistics". Saves. Amin: "Profile saved. The platform now knows  exactly what kind of mentor Elif needs." |
+| **1:55 - 2:35** | Amin | Muhammet Sami | **AI matching.** Muhammet navigates to Explore. Amin: "She could scroll through the full list — but  that's the old way of doing things. Instead, she  lets the platform do the work." Muhammet clicks "Find my best matches". Amin: "Our matching  algorithm runs across every mentor on the platform  — comparing Elif's interests, skills, and goals  against each mentor's expertise, teaching  preferences, and mentee requirements. In seconds,  it returns her personal top 5 — ranked by  compatibility." Cards animate in with score rings. Amin: "Dr. Ahmet Bulut. Ranked number one. The system found him not because he appeared first in a  list — but because his profile is the closest  match to what Elif is looking for." |
+| **2:35 - 3:15** | Amin | Muhammet Sami | **Mentor Profile Detail.** Muhammet clicks Dr. Bulut's card. Amin: "One click opens his full profile. Elif  gets everything she needs to make a confident  decision — his professional background, areas of expertise, the kind of mentee he is looking for,  and his mentoring goals." Muhammet scrolls. Amin: "And here's something that's often overlooked in other platforms — his weekly availability. Elif can  see before she even sends a message whether their  schedules are compatible. No awkward back-and-forth  after connecting." Muhammet points to availability  section. Amin: "He has capacity. He's the right  fit. She's ready to reach out."|
+| **3:15 - 3:45** | Amin | Muhammet Sami | **Send Mentorship Request.** Muhammet clicks "Send Request". Amin: "The request isn't just a button  press — she can attach a personal message. This  matters. Mentors are more likely to respond when they see genuine motivation." Muhammet types: "I am  passionate about data science and would love to learn from your industry experience." Sends. Confirmation appears. Muhammet navigates to Home. Amin: "Her request is live and pending. The home  page reflects it immediately — she always knows the current status of her mentorship journey."" |
+| **3.45 - 4.00** | Amin | Muhammet Sami |**Transition.** Amin: "In under four minutes, Elif wentfrom a blank registration form to having a  mentorship request in an expert's inbox — with the  right expert, found automatically. Now let's switch  to the other side of that connection. Let's see  what Dr. Bulut sees on his mobile app — right now,  in real time."|
+
+Key Selling Points to Emphasize (for Q&A or if time allows)
+                                                                                
+  - "The matching is not keyword search — it's profile compatibility scoring."
+  The algorithm compares structured data on both sides: mentee interests/skills 
+  vs mentor expertise/preferred mentee profile.
+  - "Privacy is built into the design." At the request stage, mentors only see a
+   mentee's first name and goals — last name and photo are hidden until a       
+  mentorship is active.
+  - "Both sides of the relationship are first-class citizens." Mentors manage   
+  capacity, set availability, and control who they accept. It's not a one-sided 
+  directory.
+  - "This is a live production deployment." Everything happening in this demo is
+   on a real server, real database, real accounts — not a mockup or a staging   
+  environment.
+  - "The cross-platform moment." Elif's request sent on a web browser appearing 
+  instantly on Dr. Bulut's mobile app is the clearest proof of the real-time    
+  full-stack integration.
 
 ---
 
@@ -138,19 +158,20 @@ Feature coverage across scenarios:
 | # | MVP Feature | Web (Mentee) | Mobile (Mentor) |
 |---|-------------|:---:|:---:|
 | 1 | Registration Page (brief) | X | |
-| 2 | Mentee Profile View & Edit | X | |
-| 3 | Mentor Discovery / Browsing | X | |
-| 4 | Mentor Profile Detail (mentee view) | X | |
-| 5 | Send Mentorship Request | X | |
-| 6 |  | X | |
-| 7 | Mentor Profile View & Edit | | X |
-| 8 | Availability Management | | X |
-| 9 | Incoming Request List | | X |
-| 10 | Candidate Review + Privacy Controls | | X |
-| 11 | Accept Mentorship Request | | X |
-| 12 | Reject Mentorship Request | | X |
-| 13 | Active Mentorship List | | X |
-| 14 | Capacity Tracking (mentee count) | | X |
+| 2 | Email Verification | x | |
+| 3 | Mentee Profile View & Edit | X | |
+| 4 | Mentor Discovery / Browsing | X | |
+| 5 | Mentor Profile Detail (mentee view) | X | |
+| 6 | Send Mentorship Request | X | |
+| 7 | AI Matching & Compatibility Scoring | X | |
+| 8 | Mentor Profile View & Edit | | X |
+| 9 | Availability Management | | X |
+| 10 | Incoming Request List | | X |
+| 11 | Candidate Review + Privacy Controls | | X |
+| 12 | Accept Mentorship Request | | X |
+| 13 | Reject Mentorship Request | | X |
+| 14 | Active Mentorship List | | X |
+| 15 | Capacity Tracking (mentee count) | | X |
 
 *Elif sends the mentorship request on web (#5), and Dr. Bulut reviews and accepts it on mobile (#9-11).*
 
