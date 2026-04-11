@@ -477,3 +477,58 @@ Backend feature development (profile, matching, mentorship request, mentorship l
 - Organized and led weekly lab sessions and team meetings, planned follow-ups on lab feedback, and drafted the Lab 1, Lab 5, and Lab 7 reports (Issues #12, #63, #164) along with the MVP demo plan wiki page (Issue #163)
 - Contributed to requirements elicitation, scenario authoring, and requirements updates (Issues #9, #10, #14, #20, #24, #40, #48)
 
+## Övgü Su Afşar (Mobile)
+
+**Responsibilities:**
+Mobile application development with React Native / Expo, mobile UI implementation, role-based mobile flows for mentors and mentees, profile and discovery screens, mentorship request screens, mobile authentication UI, mobile CI fixes, and mobile MVP polishing.
+
+**Main Contributions:**
+- Initialized the mobile application structure with Expo Router, tab navigation, mobile asset structure, theme setup, and role-aware screen organization
+- Implemented the initial splash and onboarding flows for the mobile app
+- Built the mobile login and registration screens with form validation and backend API integration
+- Integrated secure token storage using Expo SecureStore for authenticated mobile sessions
+- Implemented role-aware mobile profile screens for mentees and mentors, including profile editing fields, interests/expertise chips, and avatar/profile image handling
+- Implemented mentor discovery screens for mentees and mentee suggestion screens for mentors
+- Implemented mobile mentorship request screens, including sent/pending requests, incoming mentor requests, active mentorship display, and navigation to candidate/profile views
+- Implemented mobile screens for availability scheduling, meetings/sessions, task tracking, notifications, messages, and active connection profiles
+- Added and refined mobile role-based UI behavior, including mentor/mentee labels, profile headers, request states, notification badge behavior, and splash/onboarding branding
+- Fixed mobile login screen style issues and CI-related lint/build problems
+- Helped stabilize mobile-backend integration by adapting screens to backend response formats and role-specific endpoints
+
+**Significant Issues:**
+
+*Code-Related (by impact):*
+1. [Issue #96](https://github.com/bounswe/bounswe2026group7/issues/96) — Implement profile screen with editing capabilities and avatar upload
+2. [Issue #97](https://github.com/bounswe/bounswe2026group7/issues/97) — Implement mentor discovery screen and mentee suggestion screen
+3. [Issue #99](https://github.com/bounswe/bounswe2026group7/issues/99) — Implement mentorship request screens and active mentorship list
+4. [Issue #95](https://github.com/bounswe/bounswe2026group7/issues/95) — Implement mobile registration and login screens with form validation
+5. [Issue #178](https://github.com/bounswe/bounswe2026group7/issues/178) — Mobile App Testing and CI Setup
+6. [Issue #155](https://github.com/bounswe/bounswe2026group7/issues/155) — Mobile MVP core feature implementation and UI/UX refinements
+
+*Non-Code-Related:*
+1. [Issue #57](https://github.com/bounswe/bounswe2026group7/issues/57) — Class Diagram
+2. [Issue #55](https://github.com/bounswe/bounswe2026group7/issues/55) — UML Sequence Diagram about Reporting User
+3. [Issue #51](https://github.com/bounswe/bounswe2026group7/issues/51) — Explaining members' contribution
+4. [Issue #24](https://github.com/bounswe/bounswe2026group7/issues/24) — Creating requirements covering scenarios
+5. [Issue #14](https://github.com/bounswe/bounswe2026group7/issues/14) — Fixing elicitation questions
+6. [Issue #5](https://github.com/bounswe/bounswe2026group7/issues/5) — Create an individual Wiki page for Ovgu Su Afsar
+
+**Pull Requests:**
+1. [PR #153](https://github.com/bounswe/bounswe2026group7/pull/153) — Mobile app initialized; added the initial Expo mobile app structure, navigation, core mobile screens, profile screen, discovery screens, request-related screens, and mobile CI workflow
+2. [PR #165](https://github.com/bounswe/bounswe2026group7/pull/165) — Fixed mobile login screen and CI issues; corrected login screen styles, onboarding lint issue, and mobile CI checks
+3. [PR #69](https://github.com/bounswe/bounswe2026group7/pull/69) — Feature/stub app Ovgu button; contributed to the early stub app implementation
+
+**Unit Tests / CI:**
+- Contributed to mobile CI setup through the mobile workflow introduced with the mobile app initialization and later fixes
+- Helped ensure mobile project health by addressing lint/style issues that blocked CI checks
+- Worked on mobile-side integration stability by testing core flows manually against backend endpoints during MVP development
+- Mobile CI-related contribution is tracked under [Issue #178](https://github.com/bounswe/bounswe2026group7/issues/178) and [PR #165](https://github.com/bounswe/bounswe2026group7/pull/165)
+
+**Additional Information:**
+- Established the first complete mobile MVP skeleton under `mobile-app/`, including navigation layout, assets, Expo configuration, and major app screens
+- Implemented mobile screens that support the core end-to-end MVP journey: onboarding, authentication, profile management, mentor discovery, request handling, active mentorship tracking, availability scheduling, notifications, and task/session views
+- Worked on role-specific UX so that mentor and mentee users see different profile, discovery, request, and active mentorship states
+- Improved mobile visual consistency by refining profile headers, role labels, splash/onboarding logo usage, and notification badge behavior
+- Helped align the mobile client with backend API changes such as role-specific profile update endpoints, paginated mentor responses, mentorship request endpoints, and notification/read-all behavior
+- Contributed to early project documentation and analysis work, including requirements, elicitation questions, wiki contribution explanations, class diagram work, and a sequence diagram for the report-user/admin investigation flow
+- Participated in mobile MVP refinement under [Issue #155](https://github.com/bounswe/bounswe2026group7/issues/155), especially by iterating on UI/UX gaps found during manual testing and demo preparation
