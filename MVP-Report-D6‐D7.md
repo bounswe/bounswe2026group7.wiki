@@ -245,15 +245,50 @@ Web frontend tests focus on two layers:
 
 ##### Mobile
 
-Mobile testing was performed manually on Android emulator and physical devices via Expo Go. No automated test suite exists for mobile at this milestone. End-to-end flows tested:
-- Login / register as mentor and mentee
-- Profile update (mentor and mentee)
-- Mentor discovery and pagination
-- Send mentorship request
-- Accept / reject request (mentor side)
-- Notifications (unread badge, mark as read, mark all read)
-- Availability scheduling
+Mobile testing was performed manually on Android emulator and physical devices via Expo Go.
 
+**Technologies Used:**
+- GitHub Actions (CI pipeline)
+- TypeScript Compiler (`tsc`)
+- ESLint
+- Expo Doctor
+- Android Emulator, physical device via Expo Go
+
+**CI Pipeline (`mobile-ci.yml`):**
+
+Runs automatically on every push and pull request to `dev` or `main` that includes changes under `mobile-app/**`. Steps:
+
+| Step | Tool | Purpose |
+|------|------|---------|
+| Expo doctor | `npx expo-doctor` | Validates Expo project config and dependency compatibility |
+| Type check | `npx tsc --noEmit` | Catches TypeScript type errors across all screens and components |
+| Lint | `npm run lint` | Enforces code style and catches common mistakes |
+| Unit tests | `npm run test:unit` | Runs unit test suite |
+| Integration tests | `npm run test:integration` | Runs integration test suite |
+
+Any failure in these steps blocks the build. This pipeline ensures type safety and code quality on every commit.
+
+**APK Build Pipeline (`mobile-build-apk.yml`):**
+
+A separate workflow runs `expo prebuild --platform android` followed by `./gradlew assembleDebug` to compile a release APK on every push to `dev` or `main`. The APK is uploaded as a build artifact and the latest stable version is published to GitHub Releases.
+
+**Manual End-to-End Testing:**
+
+Core user flows were also manually verified on Android emulator and physical device:
+
+| Flow | Result |
+|------|--------|
+| Register as mentor / mentee | ✅ |
+| Login and role-based navigation | ✅ |
+| Mentor profile update (all fields) | ✅ |
+| Mentee profile update (all fields) | ✅ |
+| Mentor discovery with pagination | ✅ |
+| Send mentorship request with message | ✅ |
+| Accept / reject request (mentor side) | ✅ |
+| Notifications: unread badge, mark as read, mark all read | ✅ |
+| Availability scheduling | ✅ |
+| Profile photo upload | ✅ |
+| Logout and session clearing | ✅ |
 ---
 
 #### D6.4.2 Test Execution Reports
