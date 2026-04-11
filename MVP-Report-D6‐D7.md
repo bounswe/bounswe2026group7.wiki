@@ -73,18 +73,78 @@ Backend API is documented via Swagger UI, accessible at `http://167.71.44.71:808
 ### D6.3 Requirements
 
 Requirements addressed in this milestone:
-- User authentication and authorization (registration, login, logout, JWT)
-- Role-based access (mentor / mentee distinction across all features)
-- Mentor profile management (field, bio, expertise, affiliation, mentoring goals, preferred mentee criteria, capacity, availability)
-- Mentee profile management (major, background, goals, career interest, skills, interests, meeting frequency preference, profile visibility)
-- Mentor discovery and search (explore page with filters and matching score)
-- Mentorship request lifecycle (send, receive, accept, reject)
-- Notification system (in-app notifications, unread count, mark as read)
-- Active mentorship tracking (dashboard view for both roles)
-- Availability scheduling
-- Cross-platform support (web + mobile with shared backend)
-- Production deployment (Dockerized, deployed to cloud server)
-- CI/CD (GitHub Actions for APK build and server deployment)
+**1.1.1 User Types**
+
+- **1.1.1.1.1** Mentees can create and edit their profile (major, background, goals, career interest, skills, interests, meeting frequency preference, profile visibility)
+- **1.1.1.1.2** Mentees can specify their goals, interests, and background information
+- **1.1.1.1.3** Mentees can view matched mentor profiles on the Explore page
+- **1.1.1.1.4** Mentees can send mentorship requests to mentors with a cover letter message
+- **1.1.1.1.9** Mentees are limited to one active mentor at a time (enforced at backend level)
+- **1.1.1.1.10** Mentees can search for mentors using the explore page with field/interest-based filtering
+- **1.1.1.2.1** Mentors can create and edit their profile (field, bio, expertise, affiliation, mentoring goals, preferred mentee criteria, mentorship duration, max mentee capacity)
+- **1.1.1.2.2** Mentors can define mentoring goals and preferred mentee criteria
+- **1.1.1.2.3** Mentors can define their availability schedule (slot-based weekly calendar on mobile)
+- **1.1.1.2.4** Mentors are notified when a mentee sends a mentorship request
+- **1.1.1.2.5** Mentors can view candidate mentee profiles (background, goals, interests) before accepting
+- **1.1.1.2.6** Mentors can accept or reject mentorship requests
+- **1.1.1.2.11** Mentors can manage multiple mentees simultaneously (up to their defined max capacity)
+- **1.1.1.2.12** Mentors can set a mentorship duration
+
+**1.1.2 Matching System**
+
+- **1.1.2.1** The system matches mentors and mentees based on interests, goals, availability overlap, and background
+- **1.1.2.2** Mentors are notified when a mentee sends a request
+- **1.1.2.3** Mentees are notified when a mentor accepts their request
+- **1.1.2.4** Mentors are not matched beyond their maximum mentee capacity
+- **1.1.2.5** The system notifies the user that the request was successfully submitted
+- **1.1.2.6** During the matching stage, the mentee's surname and profile photo are hidden from the mentor; only the first name is visible
+- **1.1.2.7** Mentees cannot search for or find other mentees
+
+**1.1.4 Scheduling**
+
+- **1.1.4.1** Mentors can define weekly availability (slot-based calendar on mobile)
+
+**1.2.1 Notifications**
+
+- **1.2.1.4** Notifications are only sent to relevant users
+
+**1.2.2 Profiles**
+
+- **1.2.2.1** User profiles include background, goals, skills, and interests
+- **1.2.2.2** Profiles display mentoring preferences
+- **1.2.2.3** Users can control profile visibility (public/private toggle for mentees)
+
+**1.2.3 Sign-Up & Authentication**
+
+- **1.2.3.1** Users register with real name, email, and password
+- **1.2.3.2** Email addresses are unique (enforced at backend)
+- **1.2.3.3** Passwords meet defined security criteria (validated by PasswordValidator)
+- **1.2.3.5** Users can log in using their registered email address and password
+- **1.2.3.6** The system verifies user credentials (email and password) during login
+- **1.2.3.7** The system displays an error message when invalid credentials are provided
+- **1.2.3.8** Users can log out of the system
+
+**2.1 Availability**
+
+- **2.1.2** The system supports both web and mobile access
+
+**2.2 Security**
+
+- **2.2.1** User passwords are stored as hashed in the database (BCrypt)
+
+**2.3 Performance**
+
+- **2.3.1** Notifications are delivered within seconds of triggering events (event-driven architecture via NotificationEventPublisher)
+
+**Requirements not yet addressed (planned for final milestone):**
+- 1.1.1.1.5–1.1.1.1.8, 1.1.1.1.11–1.1.1.1.13 — Messaging, task submission, feedback, meetings, rating, cancel, report
+- 1.1.1.2.7–1.1.1.2.10, 1.1.1.2.13–1.1.1.2.14 — Messaging, meetings, tasks, feedback, extend/end mentorship
+- 1.1.1.3 — Admin features
+- 1.1.3 — Messaging & Communication (UI exists on mobile, API not connected)
+- 1.1.4.2–1.1.4.6 — Recurring meetings, meeting notifications, rescheduling, auto-termination
+- 1.1.5 — Task & Progress Management
+- 1.2.1.1–1.2.1.3 — Push notifications (native)
+- 2.2.2–2.2.4 — Encryption, GDPR, temporary bans
 
 ---
 
