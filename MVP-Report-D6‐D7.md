@@ -344,15 +344,69 @@ The backend test infrastructure is production-ready for the MVP. All 341 backend
 
 ### D6.5 Planning and Team Process
 
-The team is organized into three subgroups: Backend, Frontend (Web), and Mobile. Work is coordinated through GitHub issues and pull requests, with all code requiring PR review before merging to `main`. The `dev` branch is used for integration, with feature branches branching off from `dev`.
+#### 1. Description of Team Organization and Management
 
-Communication is handled through the team's group messaging channel. Backend API changes are communicated to frontend and mobile teams so integration can be updated accordingly.
+Our team is organized into three functional sub-teams — Backend (Spring Boot), Frontend/Web (React), and Mobile (React Native / Expo) — with one member additionally owning DevOps and infrastructure. Members took on primary roles within their sub-team while staying aware of cross-team dependencies to avoid bottlenecks.
 
-For this milestone, the mobile-backend integration required close coordination — for example, the notification system required both a backend fix (adding publisher call to request creation) and mobile-side implementation (notifications screen, unread badge) to be delivered together. Similarly, profile update endpoints were changed from a generic endpoint to role-specific ones, requiring coordinated updates on both mobile and web sides.
+Work was broken down into GitHub Issues mapped to milestones (Pre-Release, MVP, Final). Issues were labeled by area (`backend`, `web`, `mobile`, `DevOps`, `documentation`) and assigned to team members. We held regular weekly online meetings to sync progress across sub-teams, resolve blockers, and assign upcoming tasks. Each meeting was documented on the project wiki with notes and action items.
 
-[Link to project plan / GitHub Projects screenshots]
+Before coding phases, we used Use Case, Sequence, and Class diagrams to align sub-teams on data structures and API contracts before implementation began. This was especially important for agreeing on request/response DTOs between backend and frontend/mobile teams.
 
----
+#### 2. Evaluation of Processes
+
+**2.1 Team Meetings**
+Weekly online meetings were held to synchronize sub-teams. Meetings covered progress review, architectural decisions (e.g. role-specific profile endpoints, pagination strategy, notification event model), and task distribution. All meetings were documented on the [project wiki](https://github.com/bounswe/bounswe2026group7/wiki).
+
+**2.2 Issue Tracking and Pull Requests**
+All work was tracked via GitHub Issues with labels and milestone assignments. Every PR was tied to an issue. PRs required review before merging to `main`. The `dev` branch was used for integration; feature branches were cut from `dev`.
+
+*Process change:* Early in the milestone, some backend API contract changes (pagination, role-split endpoints, enum formats) were not communicated in time, causing breakage on web and mobile. We tightened cross-team communication on API changes so frontend/mobile could adapt immediately.
+
+**2.3 DevOps and Environment Standardization**
+Production deployment was set up on a DigitalOcean droplet with Docker Compose. An `.env.example` file was maintained to keep environment variables synchronized across developers. GitHub Actions CI/CD pipelines were added for backend, web, and mobile to run tests and block merges on failure. Auto-deploy to production on push to `main` was added mid-milestone.
+
+#### 3. Evaluation of Tools
+
+**GitHub (Issues, Projects, PRs):** Central source of truth for all tasks. We used two project boards — a [Roadmap](https://github.com/orgs/bounswe/projects/162) for milestone-level planning and a [Kanban Board](https://github.com/orgs/bounswe/projects/148) for sprint-level task tracking. Labels and milestone tags on every issue maintained traceability.
+
+**Docker & Docker Compose:** Used for both local development and production deployment. A shared `docker-compose.yml` ensured all developers ran identical service configurations. `docker-compose.prod.yml` handled the production environment with externalized secrets.
+
+**Swagger / OpenAPI:** Backend API was documented with Swagger from the start, accessible at the production server. This allowed frontend and mobile developers to explore and test endpoints without reading backend source code, eliminating the need for manual Postman collections.
+
+**GitHub Actions (CI/CD):** Separate workflows for backend (`backend-ci.yml`), web (`web_ci.yml`), and mobile (`mobile-ci.yml`) run tests and builds on every push/PR. The backend CI also provisions a PostgreSQL service container for integration tests. A deployment workflow (`deploy.yml`) auto-deploys to production on push to `main`.
+
+**PlantUML:** Used for designing and iterating on UML diagrams (Use Case, Sequence, Class). Diagrams were committed to the repo and embedded in the wiki, serving as a shared reference during implementation.
+
+**WhatsApp:** Used for instant communication and urgent coordination — flagging breaking changes, unblocking teammates, and coordinating task handoffs when GitHub notifications were insufficient.
+
+#### 4. Links and Documentation
+
+- **Roadmap:** [GitHub Projects — Roadmap](https://github.com/orgs/bounswe/projects/162)
+- **Kanban Board:** [GitHub Projects — Board](https://github.com/orgs/bounswe/projects/148)
+- **Meeting Notes Archive:** [Wiki — Weekly Meetings](https://github.com/bounswe/bounswe2026group7/wiki)
+- **API Documentation:** [Swagger UI](http://167.71.44.71:8080/swagger-ui/index.html)
+
+*Project board screenshots below.*
+
+## Backend
+<img width="1601" height="712" alt="Backend-Roadmap-1" src="https://github.com/user-attachments/assets/b300c2b4-40de-4dfd-9f21-020dffb03783" />
+<img width="1601" height="712" alt="Backend-Roadmap-2" src="https://github.com/user-attachments/assets/4d8c8b9c-ade1-49c7-9b3f-1bda706d3294" />
+
+#### Web
+<img width="1412" height="359" alt="Web-Roadmap" src="https://github.com/user-attachments/assets/ba126497-9532-47ff-b70b-6575aa2b9c66" />
+
+#### DevOps
+
+<img width="1798" height="108" alt="DevOps-Roadmap" src="https://github.com/user-attachments/assets/d5c5feb7-378c-4b59-a420-d32ae32a23b6" />
+
+#### Mobile
+
+<img width="1804" height="267" alt="Mobile-Roadmap" src="https://github.com/user-attachments/assets/0f50dc6e-b702-4d83-980f-286234b30619" />
+
+
+
+#### Communication (wp group)
+<img width="655" height="63" alt="Screenshot from 2026-04-11 21-11-34" src="https://github.com/user-attachments/assets/a666a265-47b9-4c48-862d-bb4762e7c802" />
 
 ## D7. Individual Contributions
 
