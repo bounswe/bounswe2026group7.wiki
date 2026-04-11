@@ -212,9 +212,36 @@ Backend tests are organized with a three-layered strategy:
 *Validation Tests:*
 - [PasswordValidatorTest.java](backend/src/test/java/com/group7/backend/validation/PasswordValidatorTest.java) — 8 tests
 
-##### Web Frontend
+## Web Frontend
 
-[Web test plan and strategy — to be filled by web team]
+**Technologies Used:**
+- Vitest, React Testing Library (`@testing-library/react`), `@testing-library/user-event`, jsdom
+
+**Test Strategy:**
+
+Web frontend tests focus on two layers:
+
+| Layer | Purpose | Tools | Test Count |
+|-------|---------|-------|------------|
+| **Service / API Unit Tests** | Verify each `api.js` function calls the correct endpoint URL, HTTP method, headers, and request body; verify error handling and fallback behaviour | Vitest + `vi.fn()` fetch mocks | 24 tests / 2 files |
+| **Component Tests** | Render components with mocked API and auth context; assert correct UI states, user interactions, and conditional rendering | Vitest + React Testing Library | 26 tests / 3 files |
+
+**Total: 5 test files, 50 test methods**
+
+**CI/CD Integration:**
+- GitHub Actions workflow (`.github/workflows/web_ci.yml`) runs `npm ci`, `vitest run`, and `vite build` on every push/PR to `main` and `dev`
+- Test failures block the build step
+
+**Test Files:**
+
+*Service / API Unit Tests:*
+- [auth.test.js](frontend/src/services/__tests__/auth.test.js) — 19 tests: `registerUser`, `loginUser`, `forgotPassword`, `resetPassword`, `verifyEmail` (including special-character token encoding), `resendVerification`, `validateResetToken`, and `handleResponse` error fallbacks (`error` field, non-JSON body)
+- [api.test.js](frontend/src/services/__tests__/api.test.js) — 5 tests: `getMatchingMentors` (with and without keyword), `getAllMentors`, `getSentMentorshipRequests`, `createMentorshipRequest` — verifying correct endpoints (`/api/matching/mentors/all`, `/api/users/mentors/all`) and Authorization header
+
+*Component Tests:*
+- [RequestMentorshipModal.test.jsx](frontend/src/components/__tests__/RequestMentorshipModal.test.jsx) — 10 tests: visibility toggle, mentor name display, submit/loading/character-limit disabled states, trimmed message submission, Escape key and overlay click to close, error prop display, character counter
+- [HomePage.test.jsx](frontend/src/pages/__tests__/HomePage.test.jsx) — 8 tests: role-based rendering (MENTOR dashboard vs MENTEE find-mentor prompt), mentor stats row, pending request display, active mentee display, active mentor hero card, section exclusion per role
+- [ExplorePage.test.jsx](frontend/src/pages/__tests__/ExplorePage.test.jsx) — 8 tests: MENTOR view (Find Mentees, no Send Request), loading state, at-capacity button, already-sent button, active-mentor banner with disabled buttons, full send-request flow (modal open → submit → toast + UI update), keyword search filter, chip filter.
 
 ##### Mobile
 
@@ -573,3 +600,79 @@ Mobile application development with React Native / Expo, mobile UI implementatio
 
 #### Additional Information
 Beyond my core development and demo execution duties, I actively participated in our team's code review process by reviewing and merging my teammate's pull requests to ensure code quality and smooth integration. Furthermore, our team maintained high collaborative efficiency; for example, some of the PRs I opened to fix specific frontend bugs were ultimately closed without merging because my teammate proactively resolved those overlapping issues within their own parallel tasks. This close communication streamlined our workflow and prevented unnecessary merge conflicts.
+
+---
+
+
+## Amin Abu-Hilga (Web & DevOps)
+
+**Responsibilities:**
+Lead contributor of the React web frontend: architecture, all pages, routing, state management, and frontend-backend wiring. DevOps: production server provisioning (DigitalOcean droplet), Docker Compose deployment, domain configuration, and CD pipeline. Email delivery infrastructure (Resend API replacing MailHog for production). Keeping the frontend in sync with evolving backend API contracts (endpoint changes, DTO shape fixes).
+
+**Main Contributions:**
+- Built the full web application: Auth flow (login, register, email verification, forgot/reset password), Home dashboard (mentor & mentee views), Profile page (view + edit), Explore/Discover page, Availability page, User Profile viewer, Messaging UI, and Notifications bell
+- Connected every page to real REST endpoints — auth, profile (`PATCH /users/me/mentor|mentee`), mentorship requests, notifications, matching, availability (`GET|PUT /availability`, `/mentee-availability`), user lookup (`GET /users/:id`)
+- CI/CD pipeline: GitHub Actions workflow that auto-deploys to production droplet on every push to `main` via SSH + Docker Compose (`docker compose up --build -d`)
+- Frontend CI: Vitest test suite + GitHub Actions pipeline running on every push/PR to `main` and `dev`
+- Profile photo upload: replaced URL input with device file upload using `POST /api/users/me/photo` (multipart)
+- Notifications system: real-time NotificationBell in navbar polling the backend, with unread badge and dropdown
+- Mentor home dashboard: wired pending mentorship requests, active mentees, stats, and accept/reject flow to real endpoints
+- Production email: swapped MailHog with Resend API so verification and password-reset emails work in production
+
+**Significant Issues:**
+
+*Code-Related:*
+1. [Issue #213](https://github.com/bounswe/bounswe2026group7/issues/213): Production Deployment Setup — configured DigitalOcean droplet, set up Docker Compose for all services, registered domain `mymentornet.org`, wrote the GitHub Actions auto-deploy workflow with SSH secrets.
+2. [Issue #216](https://github.com/bounswe/bounswe2026group7/issues/216): Web Notification System — implemented NotificationBell component with real API polling, unread count badge, per-notification read marking, and wired mentor/mentee notifications end-to-end.
+3. [Issue #215](https://github.com/bounswe/bounswe2026group7/issues/215): Mentorship Request & View Backend Wiring — connected mentorship request sending, listing, accept/reject flow, and candidate mentee viewing to real backend endpoints.
+4. [Issue #205](https://github.com/bounswe/bounswe2026group7/issues/205): Connect Profile Page to Backend — added `getOwnProfile`, `updateOwnProfile`, `getUserById` to api.js; extended AuthContext; fully rewired ProfilePage and fixed DTO field mismatches.
+5. [Issue #226](https://github.com/bounswe/bounswe2026group7/issues/226): Setting profile image with new endpoint — replaced URL text input with device file upload using `POST /api/users/me/photo` multipart endpoint.
+6. [Issue #202](https://github.com/bounswe/bounswe2026group7/issues/202): User Logout Functionality — implemented logout via profile dropdown menu with token clearing and session cleanup.
+7. [Issue #198](https://github.com/bounswe/bounswe2026group7/issues/198): Set up production email service — replaced MailHog with Resend API so verification and password-reset emails work in production.
+8. [Issue #194](https://github.com/bounswe/bounswe2026group7/issues/194): Unit Tests for Mentorship Request Feature — wrote Vitest unit tests covering the mentorship request flow.
+9. [Issue #180](https://github.com/bounswe/bounswe2026group7/issues/180): Auth Services Unit Testing — wrote unit tests for all auth API functions including error handling and token encoding.
+10. [Issue #179](https://github.com/bounswe/bounswe2026group7/issues/179): Auth Endpoints Wiring — wired all auth endpoints (`verifyEmail`, `validateResetToken`, `forgotPassword`, `resendVerification`, `resetPassword`) to the web frontend.
+11. [Issue #161](https://github.com/bounswe/bounswe2026group7/issues/161): Change frontend Docker ports — updated Docker Compose frontend port configuration for production vs local dev.
+12. [Issue #148](https://github.com/bounswe/bounswe2026group7/issues/148): Frontend Testing and CI Setup — initialized Vitest test suite and set up GitHub Actions CI pipeline for the frontend.
+13. [Issue #119](https://github.com/bounswe/bounswe2026group7/issues/119): Environment Variable Management & Deployment Environments — set up `.env` management and deployment environment configuration.
+14. [Issue #118](https://github.com/bounswe/bounswe2026group7/issues/118): Mentor Discovery Interface — built the Explore page with mentor cards, search, interest chip filters, and request flow.
+15. [Issue #116](https://github.com/bounswe/bounswe2026group7/issues/116): Mentorship Request Interface — added Send Request button and modal form on mentor cards for mentees to send requests.
+16. [Issue #115](https://github.com/bounswe/bounswe2026group7/issues/115): Incoming Mentorship Requests List Page — built the mentor-side incoming requests list with accept/reject flow.
+17. [Issue #114](https://github.com/bounswe/bounswe2026group7/issues/114): Discover / View Other Profiles — implemented the UserProfilePage with `/profile/:id` route for viewing other users' profiles.
+18. [Issue #109](https://github.com/bounswe/bounswe2026group7/issues/109): CI/CD Pipeline with GitHub Actions — set up the initial GitHub Actions workflows for web CI and CD.
+19. [Issue #100](https://github.com/bounswe/bounswe2026group7/issues/100): Edit Own Profile — implemented the profile edit form with role-specific fields, validation, and backend save.
+20. [Issue #98](https://github.com/bounswe/bounswe2026group7/issues/98): Own Profile View Interface — implemented the profile view panel with privacy indicators.
+21. [Issue #93](https://github.com/bounswe/bounswe2026group7/issues/93): Build availability calendar UI — implemented the interactive weekly schedule UI for availability slot selection.
+22. [Issue #91](https://github.com/bounswe/bounswe2026group7/issues/91): Mentor dashboard — implemented the mentor home dashboard with mentoring preferences and request management.
+23. [Issue #87](https://github.com/bounswe/bounswe2026group7/issues/87): Infrastructure & Scaffolding — set up the initial React project structure, routing, and base component architecture.
+24. [Issue #85](https://github.com/bounswe/bounswe2026group7/issues/85): Frontend Auth & Session Management — implemented JWT-based auth context, protected routes, and session persistence.
+
+*Non-Code-Related:*
+1. [Issue #163](https://github.com/bounswe/bounswe2026group7/issues/163): MVP Demo Plan (Wiki Page) — authored the team wiki page documenting the full demo scenario, feature checklist, and presenter assignments.
+2. [Issue #162](https://github.com/bounswe/bounswe2026group7/issues/162): Lab 7 MVP Demo Planning — organized and contributed to the planning session for the MVP demo, coordinating across mobile, backend, and web subgroups.
+3. [Issue #164](https://github.com/bounswe/bounswe2026group7/issues/164): Lab 7 Report — contributed to the team lab report covering demo outcomes and individual contributions.
+
+**Pull Requests:**
+1. [PR #224](https://github.com/bounswe/bounswe2026group7/pull/224): `ci: auto-deploy to production droplet on push to main` — adds GitHub Actions SSH deploy workflow; requires `DEPLOY_HOST` and `DEPLOY_SSH_KEY` secrets. Closes #213.
+2. [PR #219](https://github.com/bounswe/bounswe2026group7/pull/219): `Web/notifications and mentorship requests` — NotificationBell, mentor home dashboard (pending requests, active mentees, stats, duration picker), mentee home improvements (AI best-match button, active mentor hero card), Explore page mentor/mentee candidate views.
+3. [PR #211](https://github.com/bounswe/bounswe2026group7/pull/211): `Profile system — backend connection` — three new api.js functions, AuthContext extended with profile data, ProfilePage fully wired, UserProfilePage added with `/profile/:id` route.
+4. [PR #181](https://github.com/bounswe/bounswe2026group7/pull/181): `Web/auth` — wired 5 missing auth endpoints (`verifyEmail`, `validateResetToken`, `forgotPassword`, `resendVerification`, `resetPassword`), added email verification and password reset pages.
+5. [PR #150](https://github.com/bounswe/bounswe2026group7/pull/150): `ci: add frontend CI pipeline with GitHub Actions` — `.github/workflows/web_ci.yml` running `npm ci`, `vitest`, and `vite build` on push/PR to `main` and `dev`. Closes #148.
+6. [PR #172](https://github.com/bounswe/bounswe2026group7/pull/172): `Web/availability page` — interactive weekly schedule UI with time slot selection; later fully connected to `/availability` and `/mentee-availability` endpoints in PR #235.
+7. [PR #235](https://github.com/bounswe/bounswe2026group7/pull/235): `fix(web): update endpoint integrations and UI fixes` — wired availability pages to real endpoints, split `updateOwnProfile` by role, added `getUserById` calls for profile photos, fixed day-of-week enum format (`MONDAY` etc.), handled Java LocalTime object format from API.
+8. [PR #227](https://github.com/bounswe/bounswe2026group7/pull/227): `feat(web): replace profile photo URL input with device file upload` — `POST/DELETE /api/users/me/photo` integration, hidden file input, immediate preview. Closes #226.
+9. [PR #225](https://github.com/bounswe/bounswe2026group7/pull/225): `fix(web): prevent logout on page refresh` — added `isLoading` guard to AuthContext so ProtectedRoute waits for localStorage restore before redirecting. Closes #200.
+
+**Unit Tests:**
+- [auth.test.js](frontend/src/services/__tests__/auth.test.js) — 19 tests covering all auth API functions including error handling and token encoding
+- [api.test.js](frontend/src/services/__tests__/api.test.js) — 5 tests for mentorship API functions, endpoint correctness, and auth headers
+- [RequestMentorshipModal.test.jsx](frontend/src/components/__tests__/RequestMentorshipModal.test.jsx) — 10 component tests
+- [HomePage.test.jsx](frontend/src/pages/__tests__/HomePage.test.jsx) — 8 tests for role-based dashboard rendering
+- [ExplorePage.test.jsx](frontend/src/pages/__tests__/ExplorePage.test.jsx) — 8 tests for mentor discovery, filtering, and request flow
+
+**Additional Information:**
+- Major part of the web application — 8+ pages, routing, auth state, API layer, and styling — was built and maintained, keeping pace with a rapidly changing backend
+- Set up and maintained the live demo environment (`mymentornet.org`) including SSL, Docker networking, port configuration, and the automated deploy pipeline — critical for the team to demo a live product rather than a localhost setup
+- Acted as the point of contact between backend and web, catching and fixing breaking API contract changes (paginated responses, role-split endpoints, enum format mismatches, Java LocalTime serialization) that would have blocked the demo
+- The backend used MailHog (a local mail trap) which doesn't deliver real emails; replaced it with the Resend API so that email verification and password reset work in production — unblocking user registration for the live demo
+
