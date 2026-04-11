@@ -464,19 +464,19 @@ Backend feature development, notification infrastructure, matching algorithm imp
 **Significant Issues (Top 3 per category):**
 
 Code-Related:
-- `[Issue #?]`: Implemented role-based navigation — mentor and mentee see different tabs (Requests vs Explore) and different profile/home screens based on JWT role stored in SecureStore
-- `[Issue #?]`: Fixed 403 errors on profile save by switching from generic `PATCH /users/me` to role-specific `PATCH /users/me/mentor` and `PATCH /users/me/mentee` endpoints
-- `[Issue #?]`: Fixed Android HTTP cleartext traffic restriction (`usesCleartextTraffic: true` in app.json) and SecureStore invalid key format (colon character not allowed in keys)
+- [Issue #155](https://github.com/bounswe/bounswe2026group7/issues/155): Implemented core mobile MVP features — role-based navigation (mentor/mentee see different tabs and dashboards), secure authentication with JWT + SecureStore, mentor discovery with pagination, notifications screen with unread badge, and Mentee Requests tab for mentor side
+- [Issue #155](https://github.com/bounswe/bounswe2026group7/issues/155): Connected all mobile screens to production backend (`http://167.71.44.71:8080/api`); fixed 403 errors on profile save by switching to role-specific endpoints (`PATCH /users/me/mentor`, `PATCH /users/me/mentee`); extended mentor and mentee profile forms with new fields
+- [Issue #155](https://github.com/bounswe/bounswe2026group7/issues/155): Set up GitHub Actions CI pipeline for automatic APK build (`mobile-build-apk.yml`); fixed TypeScript CI errors by removing deprecated tsconfig options and converting all `@/` path aliases to relative imports across 7 files
 
 Non-Code-Related:
-- `[Issue #?]`: Identified that backend was not sending notifications to mentors on mentorship request creation — relayed to backend team, who added the `notificationEventPublisher` call in `MentorshipRequestService`
-- `[Issue #?]`: Identified that the paginated response format from `/users/mentors` was breaking the mobile mentor list after backend pagination was added — fixed immediately with `res.data.content ?? res.data` pattern
+- [Issue #155](https://github.com/bounswe/bounswe2026group7/issues/155): Identified that backend was not sending notifications to mentors when a mentee sends a request — diagnosed the missing `notificationEventPublisher` call in `MentorshipRequestService` and relayed to backend team for fix (resolved in PR #221)
+- [Issue #155](https://github.com/bounswe/bounswe2026group7/issues/155): Identified that backend pagination change broke the mobile mentor listing — immediately diagnosed and fixed (`res.data.content ?? res.data`) and coordinated merge with team to keep dev branch stable
 
 **Pull Requests:**
-- `[PR #153]`: Initialize mobile app — React Native Expo project setup with MVP features (auth, splash, role-based dashboard, request management)
-- `[PR #165]`: Mobile backend integration — login/register, explore tab, API client setup
-- `[PR #?]`: feat(mobile): notifications screen, production server connection, unread badge on home
-- `[PR #?]`: feat(mobile): Mentee Requests tab, extended profile fields, pagination, GitHub Actions APK CI, layout and SecureStore fixes
+- [PR #153](https://github.com/bounswe/bounswe2026group7/pull/153): Initialize mobile app — React Native Expo project setup with MVP features (auth, splash screen, role-based dashboard, mentor constraints, request management)
+- [PR #165](https://github.com/bounswe/bounswe2026group7/pull/165): Fix mobile login screen and CI issues — login/register backend integration, explore tab fix, API client setup
+- [PR #232](https://github.com/bounswe/bounswe2026group7/pull/232): feat(mobile): notifications screen, production server connection, unread badge on home, Mentee Requests tab, extended profile fields, GitHub Actions APK CI, layout and SecureStore fixes
+- [PR #234](https://github.com/bounswe/bounswe2026group7/pull/234): fix(mobile): handle paginated response from /users/mentors
 
 **Tests:**
 - Manual end-to-end testing of all mobile flows (login, profile update, explore, send request, accept/reject, notifications, availability)
@@ -486,7 +486,6 @@ Non-Code-Related:
 - All mobile screens registered in `_layout.tsx` with `headerShown: false` to prevent double header rendering issue
 - APK successfully built via GitHub Actions and published as GitHub Release (`mvp-milestone`) for MVP submission
 - Identified and relayed to backend team: Expo Push API not integrated despite `deviceToken` field existing — native push notifications pending for final milestone
-
 
 ## Mehmet Bora Sarıoğlu (Backend)
 
