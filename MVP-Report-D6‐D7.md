@@ -413,3 +413,67 @@ Non-Code-Related:
 - All mobile screens registered in `_layout.tsx` with `headerShown: false` to prevent double header rendering issue
 - APK successfully built via GitHub Actions and published as GitHub Release (`mvp-milestone`) for MVP submission
 - Identified and relayed to backend team: Expo Push API not integrated despite `deviceToken` field existing — native push notifications pending for final milestone
+
+
+## Mehmet Bora Sarıoğlu (Backend)
+
+**Responsibilities:**
+Backend feature development (profile, matching, mentorship request, mentorship lifecycle, availability, file upload), security hardening, CI/CD setup, backend test suite, UML diagrams (initial + MVP), lab session organization, and lab feedback planning.
+
+**Main Contributions:**
+- Built the Profile CRUD layer: `GET/PATCH /api/users/me`, role-specific `PATCH /api/users/me/mentor` and `/api/users/me/mentee`, sealed `ProfileResponse` hierarchy, and `GlobalExceptionHandler` for structured errors
+- Implemented the mentee candidate viewing endpoint (`GET /api/matching/mentees`) with preference filtering, capacity checks, and privacy controls (first-name-only, no photo)
+- Implemented mentorship request creation and listing with duplicate prevention (partial unique index), capacity enforcement, and paginated sent/received lists
+- Implemented mentorship accept/reject and active relationship management (`/api/mentorship-requests/{id}/accept|reject`, `/api/mentorships`, shared goal endpoint) with atomic side effects
+- Implemented mentor availability storage and retrieval with overlap detection, bulk replace, and `@ValidTimeRange` bean validator
+- Implemented profile photo upload (`POST/DELETE /api/users/me/photo`) with magic-byte verification, 5MB limit, UUID filenames, and transactional `afterCommit` file deletion
+- Added pagination to user list and matching endpoints (`Page<T>` responses, size clamping) and unpaginated `/all` variants for backward compatibility
+- Security hardening: IDOR fix on `DELETE /api/users/{id}`, input validation on auth DTOs, CORS config, custom auth exceptions returning correct HTTP status codes
+- Set up the backend CI/CD pipeline (GitHub Actions → ghcr.io) with Postgres service container for integration tests
+- Produced the MVP UML diagrams (class, use case, sequence) aligned with the implemented backend
+
+**Significant Issues:**
+
+*Code-Related (by impact):*
+1. [Issue #105](https://github.com/bounswe/bounswe2026group7/issues/105) — Mentorship lifecycle: accept/reject, active relationship creation, shared goal (MVP scope; extend/end/cancel/ban/rating deferred to final milestone)
+2. [Issue #104](https://github.com/bounswe/bounswe2026group7/issues/104) — Mentorship request creation and listing with capacity and duplicate checks
+3. [Issue #101](https://github.com/bounswe/bounswe2026group7/issues/101) — Profile CRUD endpoints (foundation for matching, requests, and lifecycle) with role-based access and structured error handling
+
+*Non-Code-Related:*
+1. [Issue #228](https://github.com/bounswe/bounswe2026group7/issues/228) — MVP UML diagrams (class, use case, sequence)
+2. [Issue #164](https://github.com/bounswe/bounswe2026group7/issues/164) — Lab 7 report
+3. [Issue #76](https://github.com/bounswe/bounswe2026group7/issues/76) — Fix class diagram: complete method signatures and missing classes
+
+**Pull Requests:**
+1. [PR #147](https://github.com/bounswe/bounswe2026group7/pull/147) — Backend CI/CD pipeline (GitHub Actions → ghcr.io) with Postgres service container and initial auth test suite
+2. [PR #159](https://github.com/bounswe/bounswe2026group7/pull/159) — Profile CRUD endpoints, sealed `ProfileResponse`, `GlobalExceptionHandler`, mentee-to-mentee access restriction
+3. [PR #176](https://github.com/bounswe/bounswe2026group7/pull/176) — Mentee candidate viewing endpoint for mentors with privacy-safe DTO and keyword filtering
+4. [PR #177](https://github.com/bounswe/bounswe2026group7/pull/177) — Mentorship request creation and listing with duplicate and capacity enforcement
+5. [PR #183](https://github.com/bounswe/bounswe2026group7/pull/183) — Mentor availability storage and retrieval with overlap detection
+6. [PR #184](https://github.com/bounswe/bounswe2026group7/pull/184) — Correct HTTP status codes from auth endpoints via custom exceptions
+7. [PR #185](https://github.com/bounswe/bounswe2026group7/pull/185) — Mentorship accept/reject and active relationship management
+8. [PR #186](https://github.com/bounswe/bounswe2026group7/pull/186) — Security hardening (IDOR fix, input validation, CORS, Swagger cleanup)
+9. [PR #206](https://github.com/bounswe/bounswe2026group7/pull/206) — DTO inheritance refactor and role-specific profile endpoints
+10. [PR #209](https://github.com/bounswe/bounswe2026group7/pull/209) — Profile photo upload with `FileStorageService` and security validations
+11. [PR #223](https://github.com/bounswe/bounswe2026group7/pull/223) — Pagination on user list and matching endpoints
+12. [PR #231](https://github.com/bounswe/bounswe2026group7/pull/231) — Unpaginated `/all` endpoints for backward compatibility
+
+**Unit Tests:**
+- [ProfileControllerTest.java](backend/src/test/java/com/group7/backend/controller/ProfileControllerTest.java), [ProfileIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/ProfileIntegrationTest.java) — profile CRUD, role-specific endpoints, validation
+- [MatchingServiceTest.java](backend/src/test/java/com/group7/backend/service/MatchingServiceTest.java), [MatchingControllerTest.java](backend/src/test/java/com/group7/backend/controller/MatchingControllerTest.java), [MatchingIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/MatchingIntegrationTest.java) — mentee candidate viewing, preference filtering, privacy
+- [MentorshipRequestServiceTest.java](backend/src/test/java/com/group7/backend/service/MentorshipRequestServiceTest.java), [MentorshipRequestControllerTest.java](backend/src/test/java/com/group7/backend/controller/MentorshipRequestControllerTest.java), [MentorshipRequestIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/MentorshipRequestIntegrationTest.java) — request creation, duplicate/capacity enforcement
+- [MentorshipServiceTest.java](backend/src/test/java/com/group7/backend/service/MentorshipServiceTest.java), [MentorshipControllerTest.java](backend/src/test/java/com/group7/backend/controller/MentorshipControllerTest.java), [MentorshipIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/MentorshipIntegrationTest.java) — accept/reject side effects, shared goal
+- [AvailabilityServiceTest.java](backend/src/test/java/com/group7/backend/service/AvailabilityServiceTest.java), [AvailabilityControllerTest.java](backend/src/test/java/com/group7/backend/controller/AvailabilityControllerTest.java), [AvailabilityIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/AvailabilityIntegrationTest.java) — overlap detection, bulk replace
+- [FileStorageServiceTest.java](backend/src/test/java/com/group7/backend/service/FileStorageServiceTest.java), [PhotoUploadControllerTest.java](backend/src/test/java/com/group7/backend/controller/PhotoUploadControllerTest.java), [PhotoUploadIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/PhotoUploadIntegrationTest.java) — image validation, magic bytes, path traversal
+- [AuthServiceTest.java](backend/src/test/java/com/group7/backend/service/AuthServiceTest.java), [AuthControllerTest.java](backend/src/test/java/com/group7/backend/controller/AuthControllerTest.java), [AuthIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/AuthIntegrationTest.java) — initial auth coverage and custom exception HTTP status codes
+
+**Additional Information:**
+- Set up the backend CI/CD pipeline on GitHub Actions with a Postgres 16 service container; test failures block Docker build and deploy
+- Resolved merge conflicts on teammates' PRs during integration
+- Reviewed [PR #173](https://github.com/bounswe/bounswe2026group7/pull/173) (mentor matching algorithm) and [PR #214](https://github.com/bounswe/bounswe2026group7/pull/214) (production ready release), and merged teammates' PRs throughout the milestone to maintain integration pace
+- Created the initial project class diagram (Issue #57, #47) and produced the MVP class, use case, and sequence diagrams (Issue #228); added source `.puml` files under `diagrams/`
+- Addressed Lab 4 feedback on the class and sequence diagrams — completed method signatures, added missing classes, and fixed the cancel-relationship/auto-tempban sequence diagram (Issues #75, #76, #78)
+- Integrated all sequence diagrams into the wiki page (Issue #60) and enhanced the final use case diagram (Issues #38, #46)
+- Organized and led weekly lab sessions and team meetings, planned follow-ups on lab feedback, and drafted the Lab 1, Lab 5, and Lab 7 reports (Issues #12, #63, #164) along with the MVP demo plan wiki page (Issue #163)
+- Contributed to requirements elicitation, scenario authoring, and requirements updates (Issues #9, #10, #14, #20, #24, #40, #48)
+
