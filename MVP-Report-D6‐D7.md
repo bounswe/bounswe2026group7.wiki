@@ -315,7 +315,10 @@ Core user flows were also manually verified on Android emulator and physical dev
 - Most extensively tested modules: Profile (84 tests), Matching (72 tests), Auth (62 tests)
 
 *Web Frontend:*
-- [To be filled by web team]
+- 5 test files, 50 test methods covering auth API layer, mentorship API functions, and 3 key components (RequestMentorshipModal, HomePage, ExplorePage)
+- Auth layer fully covered: all 7 auth functions tested for correct endpoint, method, body, and error handling
+- Role-based rendering covered: MENTOR and MENTEE dashboard variants tested in isolation
+- Critical UI states covered: capacity enforcement, duplicate request prevention, active-mentor banner, send-request flow end-to-end
 
 *Mobile:*
 - Manual coverage of all core user flows for both mentor and mentee roles
