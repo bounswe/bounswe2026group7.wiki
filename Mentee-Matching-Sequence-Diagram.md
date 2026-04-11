@@ -1,1 +1,2 @@
-<img width="1700"  alt="mentee_uscase2" src="https://github.com/user-attachments/assets/ceb37107-faf2-4eed-a2c2-af4b7246c41a" />
+
+<img width="3338" height="1610" alt="Mentee-findMentor" src="https://github.com/user-attachments/assets/8cf2b903-10b5-4c0c-ae33-3fa07fdaa283" />
