@@ -300,6 +300,12 @@ Core user flows were also manually verified on Android emulator and physical dev
 Full report: [combined Surefire XML report](https://github.com/bounswe/bounswe2026group7/wiki/reports/backend-combined-test-report.xml).
  - Execution Time: **41.41s**.
 
+**Web App:**
+- Test Results Summary: Total **51**, Pass **51**, Fail **0**, Skip **0**.
+- Test Environment and Tools: Executed locally with Vitest (`npm test`) using jsdom, React Testing Library, and `@testing-library/user-event`; additionally validated in GitHub Actions via the [web-ci workflow](https://github.com/bounswe/bounswe2026group7/actions/workflows/web_ci.yml).
+- Full report: [HTML Report (Wiki)](https://github.com/bounswe/bounswe2026group7/wiki/Web%E2%80%90Frontend%E2%80%90Test%E2%80%90Report) | [JUnit XML](frontend/test-results/junit.xml)
+- Execution Time: **8.07s**
+
 **Mobile App:**
 - Mobile App: No automated test report — CI pipeline validates 
 TypeScript compilation, Expo config, and lint on every push. 
