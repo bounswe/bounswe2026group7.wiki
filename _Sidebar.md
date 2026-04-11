@@ -89,5 +89,6 @@
 
 ### MVP Report
 * [MVP Report](https://github.com/bounswe/bounswe2026group7/wiki/MVP-Report-Group-7)
+* [MVP Report D6-D7](https://github.com/bounswe/bounswe2026group7/wiki/MVP-Report-D6%E2%80%90D7)
 
 
