@@ -294,11 +294,11 @@ Core user flows were also manually verified on Android emulator and physical dev
 #### D6.4.2 Test Execution Reports
 
 **Backend API:**
-- XML Reports: [Surefire XML Reports](backend/target/surefire-reports/) (20 XML files, auto-generated via `mvn verify`)
-- Latest run: **341 tests passed, 0 errors, 0 failures, 0 skipped**
-
-**Web App:**
-- [Link to HTML Report] | [Link to XML]
+ - Test Results Summary: Total **391**, Pass **391**, Fail **0**, Skip **0**.                        
+ - Test Environment and Tools: Executed locally with Maven Surefire (`mvn verify`) using JUnit 5,    
+  Mockito, Spring Boot Test, and MockMvc against a PostgreSQL 16 service container for integration tests; additionally validated in GitHub Actions via the [backend-ci workflow](https://github.com/bounswe/bounswe2026group7/actions/workflows/backend-ci.yml). 
+Full report: [combined Surefire XML report](https://github.com/bounswe/bounswe2026group7/wiki/reports/backend-combined-test-report.xml).
+ - Execution Time: **41.41s**.
 
 **Mobile App:**
 - Mobile App: No automated test report — CI pipeline validates 
