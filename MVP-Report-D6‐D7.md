@@ -301,7 +301,9 @@ Core user flows were also manually verified on Android emulator and physical dev
 - [Link to HTML Report] | [Link to XML]
 
 **Mobile App:**
-- Manual testing — no automated report for this milestone
+- Mobile App: No automated test report — CI pipeline validates 
+TypeScript compilation, Expo config, and lint on every push. 
+Manual E2E results documented in D6.4.1.
 
 ---
 
