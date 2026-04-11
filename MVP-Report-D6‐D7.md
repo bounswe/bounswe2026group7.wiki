@@ -706,7 +706,6 @@ Lead contributor of the React web frontend: architecture, all pages, routing, st
 6. [PR #172](https://github.com/bounswe/bounswe2026group7/pull/172): `Web/availability page` — interactive weekly schedule UI with time slot selection; later fully connected to `/availability` and `/mentee-availability` endpoints in PR #235.
 7. [PR #235](https://github.com/bounswe/bounswe2026group7/pull/235): `fix(web): update endpoint integrations and UI fixes` — wired availability pages to real endpoints, split `updateOwnProfile` by role, added `getUserById` calls for profile photos, fixed day-of-week enum format (`MONDAY` etc.), handled Java LocalTime object format from API.
 8. [PR #227](https://github.com/bounswe/bounswe2026group7/pull/227): `feat(web): replace profile photo URL input with device file upload` — `POST/DELETE /api/users/me/photo` integration, hidden file input, immediate preview. Closes #226.
-9. [PR #225](https://github.com/bounswe/bounswe2026group7/pull/225): `fix(web): prevent logout on page refresh` — added `isLoading` guard to AuthContext so ProtectedRoute waits for localStorage restore before redirecting. Closes #200.
 
 **Unit Tests:**
 - [auth.test.js](frontend/src/services/__tests__/auth.test.js) — 19 tests covering all auth API functions including error handling and token encoding
