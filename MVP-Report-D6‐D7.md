@@ -151,8 +151,11 @@ Requirements addressed in this milestone:
 ### D6.4 Testing
 
 #### D6.4.1 Test Plan & Strategy
+The general test plan and coverage can be read through this [link](https://github.com/bounswe/bounswe2026group7/wiki/Test-Plan-&-Coverage-Wiki-Page)
 
-##### Backend
+Here are the individual implementations for each development group.
+
+## Backend
 
 Backend tests are organized with a three-layered strategy:
 
