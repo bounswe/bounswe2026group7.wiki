@@ -1,0 +1,267 @@
+# CMPE354 MVP Milestone Deliverables — D6 & D7
+
+---
+
+## D6. Milestone Review
+
+### D6.1 Project Status
+
+**Summary and decisions:**
+
+The MVP milestone covers the core mentorship platform features across three platforms: backend (Spring Boot), web frontend (React), and mobile application (React Native / Expo). The system is fully deployed on a production server with Docker, and the mobile app is distributed as an APK via GitHub Releases with automatic CI builds through GitHub Actions.
+
+Key architectural decisions made during this milestone:
+- Role-based access control implemented for mentor and mentee roles across all platforms
+- JWT-based authentication shared between web and mobile clients
+- Real-time cross-platform notification system (mentor receives notification when mentee sends a request)
+- Client-side pagination on mobile mentor listing; server-side pagination on backend endpoints
+- Mentor capacity management (maxMenteeCapacity) enforced at backend level
+
+**Summary of customer feedback and reflections:**
+
+Customer feedback was received during the MVP demo presentation. The instructor observed the full web and mobile demo without interruption, asking targeted questions at transition points.
+
+Positive feedback:
+- The Explore and matching features on the web were well-received; the instructor took notes during this section
+- The mobile application received strong overall praise ("Good design on app"), particularly the Mentor Profile & Availability and Mentorships & Messages sections
+
+Constructive feedback and questions:
+- *"How does the recommendation work, based on what?"* — The current matching algorithm (field/interest-based filtering) was explained. The instructor acknowledged it is sufficient for MVP but noted improvement is expected for the final milestone
+- *"Mentor track mentee improvement? Key events, milestones"* — The instructor emphasized the importance of the mentor being able to track the mentee's progress through milestones and objectives, not just duration
+- *"Duration of mentorship — addition to duration + meaningful milestones/objectives"* — Mentorship should be defined by both time and goal-based milestones
+- *"Mode switch on web: Integration of everything between web and app completed?"* — Integration status was discussed; some mobile screens (messages, file upload) are currently static/not API-connected
+- The cover letter text in mentorship request submission could be improved from a UX perspective
+
+Reflections:
+- The recommendation/matching algorithm is the highest priority improvement area for the final milestone
+- Mentor-mentee progress tracking (milestones, key events) needs to be designed and implemented
+- Mentor-mentor interaction is worth considering as a feature for the final milestone
+- Full API integration of messaging and file upload on mobile is pending
+
+---
+
+### D6.2 Deliverables
+
+| Deliverable | Status | Notes |
+|---|---|---|
+| User registration & login (web + mobile) | Completed | JWT auth, role selection |
+| Mentor profile setup & editing | Completed | Field, bio, expertise, capacity, availability |
+| Mentee profile setup & editing | Completed | Goals, skills, career interest, visibility |
+| Mentor explore page (web) | Completed | Filter by field, matching score |
+| Mentee explore / find mentor (mobile) | Completed | Paginated list, availability badge |
+| Send mentorship request | Completed | Cover letter, mentor receives notification |
+| Accept / reject mentorship request | Completed | Cross-platform, real-time |
+| Notifications system | Completed | Unread badge, mark-as-read, mark all read |
+| Active mentorships view | Completed | Mentor and mentee dashboards |
+| Availability scheduling (mobile) | Completed | Slot-based calendar |
+| Recommendation / matching algorithm | In Progress | Basic for MVP; improvement planned for final milestone |
+| Messaging & file upload (mobile) | In Progress | UI complete, API integration pending |
+| Mentor-mentee milestone tracking | Not Started | Planned for final milestone |
+| Mentor-mentor interaction | Not Started | Under consideration for final milestone |
+
+**Reflection:**
+The core mentorship lifecycle (register → find mentor → request → accept → active mentorship) is fully implemented and functional across web and mobile. Features highlighted as priorities by the instructor (matching algorithm, progress tracking) are identified for the next milestone.
+
+**UX Design notes:**
+The mobile application received positive feedback for its design. Role-based UI (mentor vs mentee see different tabs, dashboards, and profile fields) was well-executed. The web platform's explore and matching UI was noted as a strong feature.
+
+**API Documentation:**
+Backend API is documented via Swagger UI, accessible at `http://167.71.44.71:8080/swagger-ui/index.html`.
+
+---
+
+### D6.3 Requirements
+
+Requirements addressed in this milestone:
+- User authentication and authorization (registration, login, logout, JWT)
+- Role-based access (mentor / mentee distinction across all features)
+- Mentor profile management (field, bio, expertise, affiliation, mentoring goals, preferred mentee criteria, capacity, availability)
+- Mentee profile management (major, background, goals, career interest, skills, interests, meeting frequency preference, profile visibility)
+- Mentor discovery and search (explore page with filters and matching score)
+- Mentorship request lifecycle (send, receive, accept, reject)
+- Notification system (in-app notifications, unread count, mark as read)
+- Active mentorship tracking (dashboard view for both roles)
+- Availability scheduling
+- Cross-platform support (web + mobile with shared backend)
+- Production deployment (Dockerized, deployed to cloud server)
+- CI/CD (GitHub Actions for APK build and server deployment)
+
+---
+
+### D6.4 Testing
+
+#### D6.4.1 Test Plan & Strategy
+
+##### Backend
+
+Backend tests are organized with a three-layered strategy:
+
+**Technologies Used:**
+- JUnit 5 (Jupiter), Mockito 5.17, Spring Boot Test, AssertJ, MockMvc
+
+**Test Layers:**
+
+| Layer | Purpose | Annotation | Test Count |
+|-------|---------|------------|------------|
+| **Unit Tests (Service)** | Isolated business logic testing with mocked dependencies | `@ExtendWith(MockitoExtension.class)` | 122 tests / 9 classes |
+| **Controller Tests** | HTTP endpoint testing via MockMvc, including security filters | `@WebMvcTest` | 111 tests / 8 classes |
+| **Integration Tests** | End-to-end testing with a real database (PostgreSQL 16) | `@SpringBootTest` + `@ActiveProfiles("test")` | 120 tests / 9 classes |
+| **Validation Tests** | Input validation rule testing | `@ExtendWith(MockitoExtension.class)` | 8 tests / 1 class |
+
+**Total: 27 test classes, 341 test methods**
+
+**CI/CD Integration:**
+- GitHub Actions workflow (`backend-ci.yml`) runs `mvn --batch-mode verify` on every push/PR
+- A PostgreSQL 16 service container (port 5433) is automatically spun up for integration tests
+- If tests fail, Docker build and deploy steps are blocked
+
+**Test Files:**
+
+*Service (Unit) Tests:*
+- [AuthServiceTest.java](backend/src/test/java/com/group7/backend/service/AuthServiceTest.java) — 24 tests
+- [MatchingServiceTest.java](backend/src/test/java/com/group7/backend/service/MatchingServiceTest.java) — 42 tests
+- [MentorshipServiceTest.java](backend/src/test/java/com/group7/backend/service/MentorshipServiceTest.java) — 18 tests
+- [MentorshipRequestServiceTest.java](backend/src/test/java/com/group7/backend/service/MentorshipRequestServiceTest.java) — 13 tests
+- [AvailabilityServiceTest.java](backend/src/test/java/com/group7/backend/service/AvailabilityServiceTest.java) — 13 tests
+- [MenteeAvailabilityServiceTest.java](backend/src/test/java/com/group7/backend/service/MenteeAvailabilityServiceTest.java) — 5 tests
+- [FileStorageServiceTest.java](backend/src/test/java/com/group7/backend/service/FileStorageServiceTest.java) — 20 tests
+- [JwtServiceTest.java](backend/src/test/java/com/group7/backend/service/JwtServiceTest.java) — 7 tests
+- [NotificationServiceTest.java](backend/src/test/java/com/group7/backend/service/NotificationServiceTest.java) — 4 tests
+
+*Controller Tests:*
+- [AuthControllerTest.java](backend/src/test/java/com/group7/backend/controller/AuthControllerTest.java) — 18 tests
+- [ProfileControllerTest.java](backend/src/test/java/com/group7/backend/controller/ProfileControllerTest.java) — 33 tests
+- [MatchingControllerTest.java](backend/src/test/java/com/group7/backend/controller/MatchingControllerTest.java) — 15 tests
+- [AvailabilityControllerTest.java](backend/src/test/java/com/group7/backend/controller/AvailabilityControllerTest.java) — 13 tests
+- [MentorshipControllerTest.java](backend/src/test/java/com/group7/backend/controller/MentorshipControllerTest.java) — 11 tests
+- [MentorshipRequestControllerTest.java](backend/src/test/java/com/group7/backend/controller/MentorshipRequestControllerTest.java) — 10 tests
+- [PhotoUploadControllerTest.java](backend/src/test/java/com/group7/backend/controller/PhotoUploadControllerTest.java) — 6 tests
+- [MenteeAvailabilityControllerTest.java](backend/src/test/java/com/group7/backend/controller/MenteeAvailabilityControllerTest.java) — 5 tests
+
+*Integration Tests:*
+- [ProfileIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/ProfileIntegrationTest.java) — 51 tests
+- [AuthIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/AuthIntegrationTest.java) — 20 tests
+- [MatchingIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/MatchingIntegrationTest.java) — 15 tests
+- [AvailabilityIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/AvailabilityIntegrationTest.java) — 8 tests
+- [MentorshipIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/MentorshipIntegrationTest.java) — 8 tests
+- [MentorshipRequestIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/MentorshipRequestIntegrationTest.java) — 8 tests
+- [PhotoUploadIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/PhotoUploadIntegrationTest.java) — 5 tests
+- [NotificationIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/NotificationIntegrationTest.java) — 3 tests
+- [MenteeAvailabilityIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/MenteeAvailabilityIntegrationTest.java) — 2 tests
+
+*Validation Tests:*
+- [PasswordValidatorTest.java](backend/src/test/java/com/group7/backend/validation/PasswordValidatorTest.java) — 8 tests
+
+##### Web Frontend
+
+[Web test plan and strategy — to be filled by web team]
+
+##### Mobile
+
+Mobile testing was performed manually on Android emulator and physical devices via Expo Go. No automated test suite exists for mobile at this milestone. End-to-end flows tested:
+- Login / register as mentor and mentee
+- Profile update (mentor and mentee)
+- Mentor discovery and pagination
+- Send mentorship request
+- Accept / reject request (mentor side)
+- Notifications (unread badge, mark as read, mark all read)
+- Availability scheduling
+
+---
+
+#### D6.4.2 Test Execution Reports
+
+**Backend API:**
+- XML Reports: [Surefire XML Reports](backend/target/surefire-reports/) (20 XML files, auto-generated via `mvn verify`)
+- Latest run: **341 tests passed, 0 errors, 0 failures, 0 skipped**
+
+**Web App:**
+- [Link to HTML Report] | [Link to XML]
+
+**Mobile App:**
+- Manual testing — no automated report for this milestone
+
+---
+
+#### D6.4.3 Impact Analysis
+
+**Coverage:**
+
+*Backend:*
+- 9 backend modules fully covered by tests: Auth, Profile, Matching, Mentorship, MentorshipRequest, Availability, MenteeAvailability, Notification, PhotoUpload
+- Each module has a unit + controller + integration test trio
+- Most extensively tested modules: Profile (84 tests), Matching (72 tests), Auth (62 tests)
+
+*Web Frontend:*
+- [To be filled by web team]
+
+*Mobile:*
+- Manual coverage of all core user flows for both mentor and mentee roles
+
+**Bug Detection:**
+1. **Security vulnerability (PR #174):** Backend tests revealed that `POST /api/users/mentors` and `POST /api/users/mentees` endpoints allowed user creation without email verification or password hashing — endpoints were removed
+2. **JWT token bug (PR #157):** Integration tests detected that the JWT secret was not being read correctly from environment variables in the Docker environment — fixed
+3. **Profile save 403 error:** Manual mobile testing detected that `PATCH /users/me` was returning 403; fixed by switching to role-specific endpoints `PATCH /users/me/mentor` and `PATCH /users/me/mentee`
+4. **Mentor notification missing:** Manual integration testing detected that mentors were not receiving notifications when a mentee sent a request; fixed by adding `notificationEventPublisher` call in `MentorshipRequestService.createRequest()`
+
+**Readiness:**
+The backend test infrastructure is production-ready for the MVP. All 341 backend tests pass successfully and run automatically on every push/PR via CI/CD, with deployment blocked on test failure. Mobile core flows are manually verified. Automated mobile testing is planned for the final milestone.
+
+---
+
+### D6.5 Planning and Team Process
+
+The team is organized into three subgroups: Backend, Frontend (Web), and Mobile. Work is coordinated through GitHub issues and pull requests, with all code requiring PR review before merging to `main`. The `dev` branch is used for integration, with feature branches branching off from `dev`.
+
+Communication is handled through the team's group messaging channel. Backend API changes are communicated to frontend and mobile teams so integration can be updated accordingly.
+
+For this milestone, the mobile-backend integration required close coordination — for example, the notification system required both a backend fix (adding publisher call to request creation) and mobile-side implementation (notifications screen, unread badge) to be delivered together. Similarly, profile update endpoints were changed from a generic endpoint to role-specific ones, requiring coordinated updates on both mobile and web sides.
+
+[Link to project plan / GitHub Projects screenshots]
+
+---
+
+## D7. Individual Contributions
+
+### Burak Ögüt (2021400168) — Mobile
+
+**Responsibilities:**
+- Mobile application development (React Native / Expo)
+- Backend integration and API connectivity for all mobile screens
+- CI/CD pipeline for automated mobile APK build
+
+**Main Contributions:**
+- Initialized the React Native Expo project from scratch and implemented core MVP features including authentication, splash screen, role-based dashboard, mentor/mentee constraints, and request management
+- Integrated all screens with the production backend using Axios with JWT interceptor
+- Implemented notifications screen with unread badge, mark-as-read, pull-to-refresh, and real-time notification count on home screen
+- Replaced mentor Explore tab with Mentee Requests tab showing incoming pending requests with accept/reject flow
+- Extended mentor and mentee profile screens with role-specific fields and correct PATCH endpoints
+- Added client-side pagination (5 per page) to mentee mentor listing, then handled backend paginated response format
+- Set up GitHub Actions CI workflow for automatic APK build on push to dev/main
+- Fixed TypeScript CI errors by removing deprecated tsconfig options and converting all path aliases to relative imports across 7 files
+
+**Significant Issues (Top 3 per category):**
+
+Code-Related:
+- `[Issue #?]`: Implemented role-based navigation — mentor and mentee see different tabs (Requests vs Explore) and different profile/home screens based on JWT role stored in SecureStore
+- `[Issue #?]`: Fixed 403 errors on profile save by switching from generic `PATCH /users/me` to role-specific `PATCH /users/me/mentor` and `PATCH /users/me/mentee` endpoints
+- `[Issue #?]`: Fixed Android HTTP cleartext traffic restriction (`usesCleartextTraffic: true` in app.json) and SecureStore invalid key format (colon character not allowed in keys)
+
+Non-Code-Related:
+- `[Issue #?]`: Identified that backend was not sending notifications to mentors on mentorship request creation — relayed to backend team, who added the `notificationEventPublisher` call in `MentorshipRequestService`
+- `[Issue #?]`: Identified that the paginated response format from `/users/mentors` was breaking the mobile mentor list after backend pagination was added — fixed immediately with `res.data.content ?? res.data` pattern
+
+**Pull Requests:**
+- `[PR #153]`: Initialize mobile app — React Native Expo project setup with MVP features (auth, splash, role-based dashboard, request management)
+- `[PR #165]`: Mobile backend integration — login/register, explore tab, API client setup
+- `[PR #?]`: feat(mobile): notifications screen, production server connection, unread badge on home
+- `[PR #?]`: feat(mobile): Mentee Requests tab, extended profile fields, pagination, GitHub Actions APK CI, layout and SecureStore fixes
+
+**Tests:**
+- Manual end-to-end testing of all mobile flows (login, profile update, explore, send request, accept/reject, notifications, availability)
+
+**Additional Information:**
+- Coordinated with backend team to fix mentor notification on request creation
+- All mobile screens registered in `_layout.tsx` with `headerShown: false` to prevent double header rendering issue
+- APK successfully built via GitHub Actions and published as GitHub Release (`mvp-milestone`) for MVP submission
+- Identified and relayed to backend team: Expo Push API not integrated despite `deviceToken` field existing — native push notifications pending for final milestone
