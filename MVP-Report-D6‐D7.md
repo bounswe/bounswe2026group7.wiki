@@ -268,6 +268,49 @@ Backend development, authentication & security infrastructure, mentor matching a
 - Actively reviewed and approved numerous PRs across backend and web subgroups (e.g., PR #221, #223, #225, and others), ensuring code quality and consistency before merges
 - Addressed code review feedback on PR #173: fixed foreign key reference, resolved N+1 query issue with JOIN FETCH, improved stopword filtering, and corrected exception semantics
 
+## İbrahim Kayan (Backend)
+
+### Responsibilities
+Backend feature development, notification infrastructure, matching algorithm improvements, API documentation, DevOps/container setup, and contribution to project documentation and milestone reporting.
+
+### Main Contributions
+- Implemented the backend notification infrastructure with persistence, event-driven triggering, and user-facing notification APIs.
+- Extended the mentor matching algorithm with mentee-mentor availability overlap scoring to improve recommendation quality.
+- Added mentor in-app notification triggering on mentorship request creation.
+- Integrated Swagger/OpenAPI documentation with JWT authorization support in Swagger UI.
+- Improved development and deployment readiness through Docker Compose dev stack enhancements, health checks, MailHog integration, and environment-based configuration.
+- Implemented structured logging with request tracing (SLF4J + Logback) for better observability across environments.
+
+### Significant Issues
+
+#### Code-Related
+1. [Issue #207](https://github.com/bounswe/bounswe2026group7/issues/207): Enhanced the mentor matching algorithm by adding mentee-mentor availability overlap scoring to improve practical recommendation quality.
+2. [Issue #108](https://github.com/bounswe/bounswe2026group7/issues/108): Implemented the core notification triggering infrastructure, including notification domain and persistence setup and backend APIs for retrieval and read-state updates.
+3. [Issue #106](https://github.com/bounswe/bounswe2026group7/issues/106): Improved the Docker Compose-based development stack with service health checks, MailHog integration, persistent Postgres volume, and environment-driven configuration.
+
+#### Non-Code-Related
+1. [Issue #230](https://github.com/bounswe/bounswe2026group7/issues/230): Contributed to finalization and consolidation of the MVP milestone report on the project wiki.
+2. [Issue #163](https://github.com/bounswe/bounswe2026group7/issues/163): Contributed to MVP demo planning and structuring of presentation flow and deliverables.
+3. [Issue #83](https://github.com/bounswe/bounswe2026group7/issues/83): Improved the Mentorship Management sequence diagram by refining interaction flow and UML consistency.
+
+### Pull Requests
+1. [PR #221](https://github.com/bounswe/bounswe2026group7/pull/221): Notify mentor when mentee creates mentorship request; added REQUEST_RECEIVED notification flow and related service-level test updates.
+2. [PR #208](https://github.com/bounswe/bounswe2026group7/pull/208): Added availability overlap scoring to the matching algorithm; included availability management and related matching and authorization updates.
+3. [PR #195](https://github.com/bounswe/bounswe2026group7/pull/195): Added structured logging configuration with request tracing and profile-based logging strategy.
+4. [PR #191](https://github.com/bounswe/bounswe2026group7/pull/191): Implemented notification triggering infrastructure, notification persistence model, and notification APIs.
+5. [PR #154](https://github.com/bounswe/bounswe2026group7/pull/154): Improved Docker Compose dev stack with Postgres persistence, MailHog, health checks, and environment management.
+6. [PR #152](https://github.com/bounswe/bounswe2026group7/pull/152): Integrated Swagger/OpenAPI docs with JWT bearer auth support in Swagger UI.
+7. [PR #68](https://github.com/bounswe/bounswe2026group7/pull/68): Implemented assigned lab feature and Dockerization work for the stub app phase.
+
+### Additional Information
+- Expanded backend test coverage for notification flows (creation, retrieval, read-state transitions) while implementing the notification infrastructure in [PR #191](https://github.com/bounswe/bounswe2026group7/pull/191).
+- Added and updated matching and availability test scenarios in [PR #208](https://github.com/bounswe/bounswe2026group7/pull/208), including overlap-based ranking behavior and authorization-related edge cases.
+- Updated service-level tests in [PR #221](https://github.com/bounswe/bounswe2026group7/pull/221) to verify mentor notification publication on mentorship request creation and protect against regression in existing request flows.
+- Verified backend test-suite stability during PR integration and merge operations for [PR #176](https://github.com/bounswe/bounswe2026group7/pull/176) and [PR #177](https://github.com/bounswe/bounswe2026group7/pull/177), including conflict resolution validation.
+- Reviewed and merged multiple teammate PRs, including [PR #176](https://github.com/bounswe/bounswe2026group7/pull/176), [PR #177](https://github.com/bounswe/bounswe2026group7/pull/177), [PR #185](https://github.com/bounswe/bounswe2026group7/pull/185), [PR #186](https://github.com/bounswe/bounswe2026group7/pull/186), and [PR #212](https://github.com/bounswe/bounswe2026group7/pull/212), helping maintain MVP delivery pace and codebase consistency.
+- Resolved integration conflicts during merge workflows (notably while merging [PR #177](https://github.com/bounswe/bounswe2026group7/pull/177) after [PR #176](https://github.com/bounswe/bounswe2026group7/pull/176)), including clean GlobalExceptionHandler conflict resolution and correction of Spring Data repository method naming for mentee and mentor ID traversal.
+- Performed technical review checks before merge (requirements coverage, role and authorization behavior, regression risk, and test-suite status) to ensure production-safe backend integration.
+
 ### Burak Ögüt (2021400168) — Mobile
 
 **Responsibilities:**
