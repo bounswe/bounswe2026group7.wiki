@@ -243,7 +243,7 @@ Web frontend tests focus on two layers:
 - [HomePage.test.jsx](frontend/src/pages/__tests__/HomePage.test.jsx) — 8 tests: role-based rendering (MENTOR dashboard vs MENTEE find-mentor prompt), mentor stats row, pending request display, active mentee display, active mentor hero card, section exclusion per role
 - [ExplorePage.test.jsx](frontend/src/pages/__tests__/ExplorePage.test.jsx) — 8 tests: MENTOR view (Find Mentees, no Send Request), loading state, at-capacity button, already-sent button, active-mentor banner with disabled buttons, full send-request flow (modal open → submit → toast + UI update), keyword search filter, chip filter.
 
-##### Mobile
+## Mobile
 
 Mobile testing was performed manually on Android emulator and physical devices via Expo Go.
 
