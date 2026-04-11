@@ -223,6 +223,51 @@ For this milestone, the mobile-backend integration required close coordination �
 
 ## D7. Individual Contributions
 
+## Beratcan Doğan (Backend)
+
+**Responsibilities:**
+Backend development, authentication & security infrastructure, mentor matching algorithm, email services, production deployment configuration, DevOps (assisted LifelongWay with deployment setup), and PR reviews across backend/web PRs.
+
+**Main Contributions:**
+- Designed and implemented the JWT-based authentication and role management system (Mentor/Mentee)
+- Built the mentor matching algorithm with weighted scoring (interests, skills, major, goals, availability overlap)
+- Implemented email verification and password reset flows using Resend API
+- Prepared the backend for production deployment (Spring profiles, Docker Compose prod config, CORS, environment variables)
+- Fixed critical security vulnerabilities and Docker/JWT bugs
+
+**Significant Issues:**
+
+*Code-Related:*
+1. [Issue #86](https://github.com/bounswe/bounswe2026group7/issues/86): Implemented backend authentication & roles — JWT token generation/verification, user registration/login endpoints, Mentor/Mentee role assignment
+2. [Issue #102](https://github.com/bounswe/bounswe2026group7/issues/102): Built the mentor matching API — weighted scoring algorithm considering interests (+3), skills (+3), major match (+5/+3), goals (+2), availability overlap (max +12); includes keyword filtering and capacity checks
+3. [Issue #197](https://github.com/bounswe/bounswe2026group7/issues/197): Prepared backend configuration for production deployment — production Spring profile, Docker Compose prod setup, CORS restrictions, externalized credentials, disabled Swagger in prod
+
+*Non-Code-Related:*
+1. [Issue #34](https://github.com/bounswe/bounswe2026group7/issues/34): Created initial Use Case Diagram (Scenario 1) — analyzed the new mentee user scenario and produced a UML Use Case diagram for the wiki
+2. [Issue #52](https://github.com/bounswe/bounswe2026group7/issues/52): Created UML Sequence Diagram for the Login Use-Case — illustrated interactions between user, login interface, authentication service, and database
+3. [Issue #119](https://github.com/bounswe/bounswe2026group7/issues/119): Environment variable management & deployment environments — set up Spring profiles (dev/staging/prod), `.env.example` template, externalized secrets
+
+**Pull Requests:**
+1. [PR #173](https://github.com/bounswe/bounswe2026group7/pull/173): Mentor matching algorithm implementation — scoring system, keyword filtering, capacity management, privacy controls. Conflict resolved by mehmetborasarioglu (rebased onto latest dev, removed duplicate matching code)
+2. [PR #158](https://github.com/bounswe/bounswe2026group7/pull/158): Email verification system for new registered users — token-based verification flow with Resend API integration
+3. [PR #160](https://github.com/bounswe/bounswe2026group7/pull/160): Password reset feature — email-based token generation and secure credential recovery
+4. [PR #174](https://github.com/bounswe/bounswe2026group7/pull/174): Security fix — removed unsafe user creation endpoints (`POST /api/users/mentors`, `POST /api/users/mentees`) that bypassed email verification and password hashing. Conflict resolved by mehmetborasarioglu (rebased, removed duplicate V4 Flyway migration)
+5. [PR #199](https://github.com/bounswe/bounswe2026group7/pull/199): Production deployment configurations — `application-prod.properties`, `docker-compose.prod.yml`, `.env.production.example`, CORS fix
+6. [PR #157](https://github.com/bounswe/bounswe2026group7/pull/157): Docker JWT token bug fix
+7. [PR #214](https://github.com/bounswe/bounswe2026group7/pull/214): Production ready release — merged dev into main (210 commits)
+8. [PR #65](https://github.com/bounswe/bounswe2026group7/pull/65): Lab 5 stub app — Random Joke Generator button with Dockerfile
+
+**Unit Tests:**
+- [MatchingServiceTest.java](backend/src/test/java/com/group7/backend/service/MatchingServiceTest.java) — Unit tests for scoring algorithm, filtering logic, and edge cases
+- [MatchingControllerTest.java](backend/src/test/java/com/group7/backend/controller/MatchingControllerTest.java) — Controller tests for role validation and mentor-block logic
+- [MatchingIntegrationTest.java](backend/src/test/java/com/group7/backend/integration/MatchingIntegrationTest.java) — End-to-end integration tests for matching workflows
+
+**Additional Information:**
+- Collaborated with mehmetborasarioglu on the initial auth system through live coding sessions
+- Collaborated with LifelongWay (Amin) on environment variable management and deployment setup, assisted with DevOps configurations
+- Actively reviewed and approved numerous PRs across backend and web subgroups (e.g., PR #221, #223, #225, and others), ensuring code quality and consistency before merges
+- Addressed code review feedback on PR #173: fixed foreign key reference, resolved N+1 query issue with JOIN FETCH, improved stopword filtering, and corrected exception semantics
+
 ### Burak Ögüt (2021400168) — Mobile
 
 **Responsibilities:**
