@@ -532,3 +532,42 @@ Mobile application development with React Native / Expo, mobile UI implementatio
 - Helped align the mobile client with backend API changes such as role-specific profile update endpoints, paginated mentor responses, mentorship request endpoints, and notification/read-all behavior
 - Contributed to early project documentation and analysis work, including requirements, elicitation questions, wiki contribution explanations, class diagram work, and a sequence diagram for the report-user/admin investigation flow
 - Participated in mobile MVP refinement under [Issue #155](https://github.com/bounswe/bounswe2026group7/issues/155), especially by iterating on UI/UX gaps found during manual testing and demo preparation
+
+
+**Muhammet Sami Çakmak (Frontend)**
+
+#### Responsibilities:
+* As a member of the Frontend Web team, my primary responsibility was developing the React-based user interfaces.
+* My scope included implementing the profile management, mentor discovery interfaces, mentorship request workflows, and the centralized dashboard layouts.
+
+#### Main Contributions:
+* Built mentor discovery cards, mentee candidate lists, and the entire UI for sending, receiving, and managing mentorship requests.
+* Implemented robust authentication state management, resolving critical session loss issues upon page refresh and integrating secure manual logout functionality.
+* Refactored the data layer across the Explore and Mentorship Requests pages to seamlessly utilize and render actual backend profile data (background and interests).
+* Streamlined the user experience by consolidating Mentor Preferences directly into the main Profile page and resolved various UI/UX layout and routing inconsistencies across the application.
+* Delivered comprehensive unit test coverage for the frontend Mentorship Request flow to ensure UI reliability before the MVP release.
+
+#### Significant Issues
+
+**Code-Related:**
+* **[Issue #194](https://github.com/bounswe/bounswe2026group7/issues/194):** Implemented unit tests using Vitest for the mentorship request feature, covering API utility functions and UI components involved in the mentorship request flow.
+* **[Issue #116](https://github.com/bounswe/bounswe2026group7/issues/116):** Created reusable UI components that allow an authenticated mentee to send a mentorship request to a mentor via the backend API.
+* **[Issue #89](https://github.com/bounswe/bounswe2026group7/issues/89):** Built the detailed view (a dedicated page or a modal) that opens when a mentor clicks "View Details" on a specific request from their pending list. This interface will allow mentors to evaluate the candidate and respond.
+
+**Non-Code-Related:**
+* **[Issue #230](https://github.com/bounswe/bounswe2026group7/issues/230):** Contributed to prepare MVP Report page and create the MVP pre-release page.
+* **[Issue #54](https://github.com/bounswe/bounswe2026group7/issues/54):** Created Sequence Diagram for the User Registration Use-Case that has the Sign Up flow allowing Unaccounted Users to create accounts and select a role (Mentor or Mentee).
+* **[Issue #29](https://github.com/bounswe/bounswe2026group7/issues/29):** Contributed to complete the visual mock-ups for Scenario 3 to cover the entire user journey.
+
+#### Pull Requests:
+* **[PR #210](https://github.com/bounswe/bounswe2026group7/pull/210):** This PR addresses several UI/UX inconsistencies, fixes layout routing issues, and refactors the data layer to utilize actual profile data (background and interests) across the Explore and Mentorship Requests pages.
+* **[PR #204](https://github.com/bounswe/bounswe2026group7/pull/204):** This PR introduces a manual logout feature, allowing users to securely terminate their session via a new profile dropdown menu in the navigation bar.
+* **[PR #203](https://github.com/bounswe/bounswe2026group7/pull/203):** This PR resolves the issue where the user's session was lost upon refreshing the page (F5).
+* **[PR #201](https://github.com/bounswe/bounswe2026group7/pull/201):** This pull request introduces comprehensive unit test coverage for the Mentorship Request feature flow within the frontend module.
+* **[PR #189](https://github.com/bounswe/bounswe2026group7/pull/189):** Integrated the Mentor Preferences settings directly into the existing Profile page instead of creating a separate dashboard, providing a much smoother user experience. Additionally, resolved a minor UI inconsistency in the main layout.
+* **[PR #188](https://github.com/bounswe/bounswe2026group7/pull/188):** This PR implements the frontend UI for the mentorship request interface.
+    * Testing the UI interactions and validations of the Mentorship Request Modal component (e.g., character limit restrictions, submit button states, modal visibility, and payload formatting) - [Link to test file](https://github.com/bounswe/bounswe2026group7/blob/main/frontend/src/components/__tests__/RequestMentorshipModal.test.jsx)
+    * Testing the API utility functions responsible for mentorship requests (verifying endpoint targets, HTTP methods, authorization header inclusion, and payload stringification for methods like `createMentorshipRequest`) - [Link to test file](https://github.com/bounswe/bounswe2026group7/blob/main/frontend/src/services/__tests__/api.test.js)
+
+#### Additional Information
+Beyond my core development and demo execution duties, I actively participated in our team's code review process by reviewing and merging my teammate's pull requests to ensure code quality and smooth integration. Furthermore, our team maintained high collaborative efficiency; for example, some of the PRs I opened to fix specific frontend bugs were ultimately closed without merging because my teammate proactively resolved those overlapping issues within their own parallel tasks. This close communication streamlined our workflow and prevented unnecessary merge conflicts.
