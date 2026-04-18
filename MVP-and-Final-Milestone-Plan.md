@@ -124,17 +124,50 @@
 
 **Tasks:**
 
-* Implement real-time messaging interface
+**Mentorship Lifecycle**
+* Build active mentorship detail page as hub linking to all mentorship sub-features
+* Implement shared goal definition modal after mentor acceptance
+* Implement end mentorship and extend mentorship duration UI for mentors
+* Implement mentorship cancellation UI with confirmation dialog and ban feedback for mentees
+* Implement mentor rating modal after mentorship ends (1–5 stars + optional comment)
+
+**Messaging**
 * Create conversation list and chat UI components
 * Implement file upload and link preview in chat
-* Build calendar interface for meeting scheduling
-* Implement meeting creation and rescheduling UI
-* Create task assignment and task tracking interfaces
-* Build progress dashboard and charts
-* Implement mentorship cancellation UI with confirmation dialog
-* Create reporting interface for users
-* Implement notification center page and dropdown
-* Add advanced matching filters and comparison interface
+* Build mentor-to-mentor messaging UI entry point on mentor public profiles
+
+**Meetings & Scheduling**
+* Build calendar interface for visualizing availability and confirmed meetings
+* Implement meeting creation, confirmation, and rescheduling UI
+
+**Tasks, Milestones & Progress**
+* Create task assignment, submission, and tracking interfaces
+* Build progress dashboard and mentorship statistics charts
+* Implement milestones UI — create, view, update, and complete milestone stages within a mentorship
+* Implement reminder notification preference toggles in profile settings
+
+**Recommendation & Discovery**
+* Add advanced recommendation filters and mentor comparison interface
+* Update Explore page to display recommendation explanation cards, "Diverse Pick" badges, and distance labels
+* Add distance filter slider to Explore page
+
+**Blog & Content**
+* Build blog feed page with paginated posts, likes, and comments
+* Build blog post detail page with full content, like toggle, and comment submission
+* Build blog creation and editing interface for mentors
+* Display published blog posts tab on mentor public profile page
+
+**Profiles**
+* Add location field (city) to profile edit form and display it on public profiles and mentor cards
+
+**Notifications**
+* Implement full notifications page with pagination and mark-as-read
+* Add new notification type cards: REQUEST_SUBMITTED, TASK_DEADLINE_REMINDER, MILESTONE_REMINDER with correct icons and click navigation
+
+**Admin & Moderation**
+* Build admin panel — users table with ban/unban actions and reports table with status management
+* Create mentor reporting interface for mentees (report modal on mentor public profile)
+
 
 ---
 
@@ -169,16 +202,57 @@
 
 **Tasks:**
 
-* Implement WebSocket messaging system using Spring WebSocket + STOMP
-* Implement message persistence and chat history APIs
+
 * Implement meeting scheduling service and reminder scheduler
-* Implement task management APIs (assign, submit, review)
-* Implement mentorship cancellation logic and relationship archiving
-* Implement automatic temporary ban logic for repeated cancellations
-* Implement user reporting system and admin review queue
-* Implement push notification infrastructure via FCM
 * Implement advanced score-based matching algorithm
 * Implement performance optimizations and query improvements
+
+**Messaging**
+* Implement WebSocket messaging system (STOMP) with message persistence and paginated chat history endpoints
+* Extend messaging to allow mentor-to-mentor conversations without active mentorship requirement
+
+**Meetings**
+* Implement meeting scheduling entities and CRUD endpoints
+* Implement conflict detection and scheduled meeting reminder job
+
+**Tasks & Milestones**
+* Implement task management APIs — assign, submit, review, and feedback lifecycle
+* Implement milestone entity and CRUD endpoints with progress calculation
+* Implement task deadline and milestone reminder scheduled notifications with per-user opt-in preference
+
+**Mentorship Lifecycle**
+* Implement mentorship end, extend, and cancel endpoints with correct state transitions and notifications
+* Implement automatic termination scheduler for expired mentorships
+* Implement cancellation reason tracking and archiving of related data on termination
+* Implement automatic temporary ban logic with escalating durations for repeated cancellations
+* Implement post-mentorship mentor rating endpoint
+
+**Admin & Moderation**
+* Implement ADMIN role, admin-only authorization, and seed admin account
+* Implement user reporting system — report submission, admin review queue, and status management
+
+**Recommendation System**
+* Implement location fields on user profile and proximity scoring in recommendation algorithm
+* Implement advanced multi-factor recommendation algorithm with diversity logic and per-recommendation explanation
+
+**Blog & Content**
+* Implement blog post, comment, and like entities with full CRUD endpoints and mentor profile integration
+
+**Notifications & Analytics**
+* Implement push notification infrastructure via FCM
+* Implement analytics aggregation endpoints for mentor and mentee dashboard stats
+
+**Bug Fixes**
+* Fix race condition in mentor capacity check during request acceptance
+* Fix NullPointerException risk when JWT token lacks userId/role claims
+* Fix inconsistent timezone handling across timestamp-sensitive services
+* Fix match-found notification triggered on every mentor browse
+* Fix missing per-resource authorization check on availability GET endpoint
+
+**Quality & Performance**
+* Overhaul search with database-level filtering, indexing, and N+1 query fixes
+* Implement rate limiting middleware for public and authenticated endpoints
+* Build end-to-end integration test suite for cross-feature workflows
 
 ---
 
@@ -205,15 +279,16 @@
 
 ### Deliverables for Final Milestone
 
-* Real-time messaging system with WebSocket
-* Meeting scheduling with reminders
-* Task assignment and progress tracking system
-* Mentorship cancellation and relationship lifecycle management
-* Automatic temporary ban system
-* User reporting and moderation system
-* Push notification infrastructure using FCM
-* Advanced mentor/mentee matching algorithm
-* Production-ready deployment with monitoring and logging
-* Completed load testing and compliance checks
+* Real-time mentor-mentee and mentor-to-mentor messaging with WebSocket and file attachment support
+* Meeting scheduling with automated reminders and calendar view
+* Task assignment, submission, review, and feedback lifecycle
+* Milestone tracking with progress visualization and automated reminders
+* Mentorship lifecycle management — extend, end, cancel, auto-terminate, ban, and rate
+* Advanced recommendation algorithm with location proximity, diversity logic, and explanation cards
+* Blog system with creation, feed, likes, and comments integrated into mentor profiles
+* Admin panel with user management, ban enforcement, and report review
+* Full notification center with all notification types and FCM push delivery
+* Production deployment with monitoring, logging, load testing, and compliance
+
 
 ---
