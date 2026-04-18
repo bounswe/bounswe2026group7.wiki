@@ -12,7 +12,6 @@
 | Mehmet Bora Sarıoğlu | | |
 | Amin Abu-Hilga | | |
 | Övgü Su Afşar | | |
-| Halis Tunay Aslan | | |
 | Muhammet Sami Çakmak | | |
 | Beratcan Doğan | | |
 | İbrahim Kayan | | |
