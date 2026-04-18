@@ -4,7 +4,6 @@
 
 - [Use of Standards](https://github.com/bounswe/bounswe2026group7/wiki/Use-of-Standards)
 - [Project Retrospective](https://github.com/bounswe/bounswe2026group7/wiki/Project-Retrospective)
-- [Revised Plan — GitHub Issues & Project Board](https://github.com/bounswe/bounswe2026group7/issues?q=milestone%3A%22Final+Milestone%22)
 
 ## Individual Contributions
 
