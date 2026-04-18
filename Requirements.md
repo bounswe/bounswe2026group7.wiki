@@ -64,6 +64,8 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.1.2.14** Mentors shall be able to end the mentorship earlier than the set duration once the defined goal is reached.
 
+**1.1.1.2.15** Mentors shall be able to publish blog posts or articles to share their expertise and experiences.
+
 **1.1.1.3 Admins**
 
 **1.1.1.3.1** Admin users shall be able to investigate cases reported by mentees.
@@ -88,6 +90,8 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.2.7** Mentees shall not be able to search for or find other mentees.
 
+**1.1.2.8** The system shall support location-based matching so that mentors and mentees in proximity can be paired for face-to-face meetings.
+
 **1.1.3 Messaging & Communication**
 
 **1.1.3.1** The platform shall provide an in-app messaging system.
@@ -97,6 +101,8 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 **1.1.3.3** Users shall be able to maintain message history.
 
 **1.1.3.4** Users shall be able to attach documents or links in messages.
+
+**1.1.3.5** Mentors shall be able to message other mentors.
 
 **1.1.4 Scheduling**
 
@@ -122,9 +128,31 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.5.4** The system shall maintain task history for each mentorship relationship.
 
-**1.1.5.5** The system shall track mentorship progress over time.
+**1.1.5.5** The system shall track mentorship progress over time based on completed tasks, milestones, and assignment submissions.
 
 **1.1.5.6** Mentors and mentees must define a goal together after matching and acceptance.
+
+**1.1.5.7** The system shall support milestones within a mentorship that break down the overall goal into trackable stages.
+
+**1.1.5.8** The system shall offer to send reminder notifications to mentors and mentees about pending tasks and upcoming milestones.
+
+**1.1.6 Blog & Content**
+
+**1.1.6.1** Mentors shall be able to create, edit, and delete blog posts.
+
+**1.1.6.2** Blog posts shall be visible to all authenticated users.
+
+**1.1.6.3** Users shall be able to like and comment on blog posts.
+
+**1.1.6.4** Mentor profiles shall display a list of their published blog posts.
+
+**1.1.7 Recommendation System**
+
+**1.1.7.1** The system shall recommend mentors to mentees based on a combination of location proximity, shared goals, interests, and skills.
+
+**1.1.7.2** The system shall occasionally recommend mentors outside the mentee's primary goals based on shared interests or skills, to encourage diverse mentorship experiences.
+
+**1.1.7.3** The system shall provide an explanation for each recommendation, stating which factors (e.g. proximity, shared interest, similar field) contributed to the suggestion.
 
 **1.2 System Requirements**
 
@@ -138,6 +166,8 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.2.1.4** Notifications shall only be sent to relevant users.
 
+**1.2.1.5** The system shall send notifications for task deadlines and milestone reminders.
+
 **1.2.2 Profiles**
 
 **1.2.2.1** User profiles shall include background, goals, skills, and interests.
@@ -145,6 +175,10 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 **1.2.2.2** Profiles shall display mentoring preferences.
 
 **1.2.2.3** Users shall be able to control profile visibility.
+
+**1.2.2.4** Mentor profiles shall display their published blog posts.
+
+**1.2.2.5** User profiles shall include a location field to support location-based matching.
 
 **1.2.3 Sign-Up & Authentication**
 
@@ -187,3 +221,5 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 **2.3.1** The system shall deliver notifications within 5 seconds of triggering events.
 
 **2.3.2** The system shall support concurrent mentor-mentee sessions without performance degradation.
+
+**2.3.3** The recommendation system shall utilize data processing to analyze user profiles and generate relevant and diverse mentor suggestions.
