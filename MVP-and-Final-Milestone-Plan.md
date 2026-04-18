@@ -180,15 +180,53 @@
 
 **Tasks:**
 
-* Implement real-time chat screen using WebSocket
-* Implement push notifications using Firebase Cloud Messaging
-* Build meeting calendar screen and meeting details page
-* Implement task list and submission screen
-* Implement feedback display interface
-* Implement cancellation workflow UI
-* Implement report user functionality
-* Implement notification list screen
-* Add mentor filtering and comparison UI
+
+**Messaging**
+* Connect conversation list and chat screens to real messaging API
+* Implement file attachment sending and preview in chat
+* Build mentor-to-mentor conversation entry point from mentor public profile screen
+
+**Meetings & Scheduling**
+* Connect meetings screen to real meetings API
+* Implement meeting creation form and confirmation flow
+* Implement mentee rescheduling request flow
+* Integrate meeting reminder push notifications
+
+**Tasks & Milestones**
+* Connect task tracker screen to real task API
+* Implement task submission flow for mentees (text and file upload)
+* Implement mentor feedback and task review interface
+* Build milestones screen — create, view, and update milestone stages within a mentorship
+* Implement reminder notification handling for task deadlines and upcoming milestones
+
+**Mentorship Lifecycle**
+* Implement mentorship cancellation flow for mentees with confirmation and ban feedback
+* Implement end mentorship and extend duration actions for mentors
+* Implement post-mentorship mentor rating screen (1–5 stars + optional comment)
+* Implement shared goal definition prompt after mentor acceptance
+
+**Recommendation & Discovery**
+* Display recommendation explanation labels on mentor cards in explore screen
+* Add "Diverse Pick" badge to out-of-goal recommendations
+* Add distance display on mentor cards and distance filter in explore screen
+
+**Blog & Content**
+* Build blog feed screen with paginated posts, like toggle, and comment count
+* Build blog post detail screen with full content, like button, and comment list
+* Build blog creation and editing screen for mentors
+* Display mentor's published blog posts on their public profile screen
+
+**Profiles**
+* Add location field (city) to profile editing screen
+* Display location on public mentor profile screen and mentor cards
+
+**Notifications**
+* Integrate FCM push notifications for all notification types
+* Add new notification type handling: REQUEST_SUBMITTED, TASK_DEADLINE_REMINDER, MILESTONE_REMINDER with correct icons and tap navigation
+* Implement reminder notification opt-in preference in profile settings screen
+
+**Admin & Moderation**
+* Implement report mentor flow from mentor public profile screen
 
 ---
 
@@ -279,15 +317,15 @@
 
 ### Deliverables for Final Milestone
 
-* Real-time mentor-mentee and mentor-to-mentor messaging with WebSocket and file attachment support
+* Real-time mentor-mentee and mentor-to-mentor messaging with WebSocket and file attachment support across web and mobile
 * Meeting scheduling with automated reminders and calendar view
-* Task assignment, submission, review, and feedback lifecycle
+* Task assignment, submission, review, and feedback lifecycle connected to real API on web and mobile
 * Milestone tracking with progress visualization and automated reminders
 * Mentorship lifecycle management — extend, end, cancel, auto-terminate, ban, and rate
-* Advanced recommendation algorithm with location proximity, diversity logic, and explanation cards
-* Blog system with creation, feed, likes, and comments integrated into mentor profiles
-* Admin panel with user management, ban enforcement, and report review
-* Full notification center with all notification types and FCM push delivery
+* Advanced recommendation algorithm with location proximity, diversity logic, and explanation cards surfaced on web and mobile
+* Blog system with creation, feed, likes, and comments integrated into mentor profiles on web and mobile
+* Mentor reporting interface for mentees on web and mobile
+* Full notification center with all notification types and FCM push delivery on web and mobile
 * Production deployment with monitoring, logging, load testing, and compliance
 
 
