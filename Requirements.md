@@ -12,7 +12,7 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.1.1.2** Mentees shall be able to specify their goals, interests, and background information.
 
-**1.1.1.1.3** Mentees shall be able to view matched mentor profiles.
+**1.1.1.1.3** Mentees shall be able to view recommended mentor profiles.
 
 **1.1.1.1.4** Mentees shall be able to send mentorship requests to mentors.
 
@@ -42,7 +42,7 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.1.2.3** Mentors shall be able to define their availability schedule.
 
-**1.1.1.2.4** Mentors shall be notified when a candidate mentee match is found.
+**1.1.1.2.4** Mentors shall be notified when a candidate mentee recommendation is found.
 
 **1.1.1.2.5** Mentors shall be able to view candidate mentee profiles (background, goals, interests).
 
@@ -74,23 +74,23 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.1.3.3** Admin users shall be able to ban users from the system.
 
-**1.1.2 Matching System**
+**1.1.2 Recommendation System**
 
-**1.1.2.1** The system shall match mentors and mentees based on interests, goals, availability, and background.
+**1.1.2.1** The system shall recommend mentors to mentees based on interests, goals, availability, and background.
 
-**1.1.2.2** The system shall notify mentors when a potential mentee match is found.
+**1.1.2.2** The system shall notify mentors when a potential mentee recommendation is found.
 
-**1.1.2.3** The system shall notify mentees when a mentor accepts their request.
+**1.1.2.3** The system shall support location-based recommendations so that mentors and mentees in proximity can be paired for face-to-face meetings.
 
-**1.1.2.4** Mentors shall not be matched beyond their maximum mentee capacity.
+**1.1.2.4** The system shall occasionally recommend mentors outside the mentee's primary goals based on shared interests or skills, to encourage diverse mentorship experiences.
 
-**1.1.2.5** The system shall notify the user that the request was successfully submitted.
+**1.1.2.5** The system shall provide an explanation for each recommendation, stating which factors (e.g. proximity, shared interest, similar field) contributed to the suggestion.
 
-**1.1.2.6** During the matching stage, the system shall hide the mentee's surname and profile photo from the mentor; only the first name shall be visible.
+**1.1.2.6** During the recommendation stage, the system shall hide the mentee's surname and profile photo from the mentor; only the first name shall be visible.
 
 **1.1.2.7** Mentees shall not be able to search for or find other mentees.
 
-**1.1.2.8** The system shall support location-based matching so that mentors and mentees in proximity can be paired for face-to-face meetings.
+**1.1.2.8** Mentors shall not accept mentees beyond their maximum mentee capacity.
 
 **1.1.3 Messaging & Communication**
 
@@ -146,19 +146,11 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.6.4** Mentor profiles shall display a list of their published blog posts.
 
-**1.1.7 Recommendation System**
-
-**1.1.7.1** The system shall recommend mentors to mentees based on a combination of location proximity, shared goals, interests, and skills.
-
-**1.1.7.2** The system shall occasionally recommend mentors outside the mentee's primary goals based on shared interests or skills, to encourage diverse mentorship experiences.
-
-**1.1.7.3** The system shall provide an explanation for each recommendation, stating which factors (e.g. proximity, shared interest, similar field) contributed to the suggestion.
-
 **1.2 System Requirements**
 
 **1.2.1 Notifications**
 
-**1.2.1.1** The system shall send push notifications for new matches.
+**1.2.1.1** The system shall send push notifications for new recommendations.
 
 **1.2.1.2** The system shall send push notifications for new messages.
 
@@ -166,7 +158,11 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.2.1.4** Notifications shall only be sent to relevant users.
 
-**1.2.1.5** The system shall send notifications for task deadlines and milestone reminders.
+**1.2.1.5** The system shall notify mentees when a mentor accepts their request.
+
+**1.2.1.6** The system shall notify the user that a mentorship request was successfully submitted.
+
+**1.2.1.7** The system shall send notifications for task deadlines and milestone reminders.
 
 **1.2.2 Profiles**
 
@@ -178,7 +174,7 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.2.2.4** Mentor profiles shall display their published blog posts.
 
-**1.2.2.5** User profiles shall include a location field to support location-based matching.
+**1.2.2.5** User profiles shall include a location field to support location-based recommendations.
 
 **1.2.3 Sign-Up & Authentication**
 
