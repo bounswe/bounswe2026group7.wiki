@@ -1,4 +1,4 @@
-# Spring 2026 - Meeting Report #8
+# Meeting Report
 
 ## 📅 Meeting Information
 * **Topic:** Community tab discussion and blog content standards
