@@ -303,6 +303,37 @@ A new user (mentor or mentee) must be able to register, verify their email, log 
 | 8 | As a Mentor, navigate to the profile configuration screen; define mentoring goals, preferred mentee criteria, background, skills, interests, mentoring preferences, location, and set visibility; save | Mentor profile is successfully created/edited with all specified fields and preferences populated correctly | | |
 | 9 | Click the "Logout" button from the main navigation menu | User session is securely terminated; the user is redirected to the login or landing page | | |
 
+### Beratcan Doğan — Example Acceptance Test (Test 2)
+
+**Author:** Beratcan Doğan
+**Feature:** Mentorship Lifecycle & Blog
+**Name:** Mentor runs a complete mentorship lifecycle and publishes blog content
+**Id:** AT-02
+**Description:** Verifies that a mentor can run the full mentorship lifecycle (availability, request handling, scheduling, goal/task management, feedback, termination) and publish blog content visible to other users.
+
+**Prerequisite:**
+*   A verified mentor account with completed profile exists.
+*   The mentor is logged in.
+*   Seeded mentee candidate data is available in the system.
+
+#### Test Steps
+
+| # | Instruction | Expectation | Result | Note |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Open the mentor dashboard and define weekly availability slots. | The availability calendar accepts the entries and saves the mentor's weekly schedule successfully. | | |
+| 2 | Open the candidate mentee profile from the recommendation notification. | The mentor receives a candidate recommendation notification and the mentee's full profile is displayed. | | |
+| 3 | Accept the mentorship request and select a duration of 1, 3, or 6 months. | The request is accepted, the duration is recorded, and the mentee is notified of the acceptance. | | |
+| 4 | Schedule recurring weekly meetings with the mentee using concrete dates. | The recurring meetings are saved and a confirmation notification is sent to both parties. | | |
+| 5 | Define a shared goal jointly with the mentee and add milestones under it. | The shared goal and its milestones are saved and visible on both mentor and mentee mentorship pages. | | |
+| 6 | Assign a weekly task with a deadline, then review the mentee's submission and provide structured feedback. | The task is delivered to the mentee with the correct deadline, the submission is reviewed, and feedback is recorded against the task. | | |
+| 7 | Open the progress tracking view of the mentorship. | The system displays task history and progress over time across tasks and milestones with accurate completion indicators. | | |
+| 8 | End the mentorship early after marking the goal as reached. | The mentorship is closed, the final status is recorded, and both users are notified. | | |
+| 9 | Publish a new blog post from the mentor account, then edit it. | The blog post is published and visible to all authenticated users; edits are saved and reflected on the post. | | |
+| 10 | Switch to another authenticated user, like and comment on the post, then open the mentor's public profile. | The like count and comment appear on the post, and the mentor's public profile lists their published blog posts. | | |
+
+**Note:** Covers mentorship lifecycle (availability, requests, scheduling, goal/task/milestone management, feedback, progress, termination) and blog publishing/engagement on the mentor's public profile.
+
+
 ### Test 3
 
 **Author:** Övgü Su Afşar
@@ -311,7 +342,7 @@ A new user (mentor or mentee) must be able to register, verify their email, log 
 
 **Name**: User registration, login, logout, and profile management
 
-**ID**: AT-01
+**ID**: AT-03
 
 **Description**: Verifies that a new user can register with valid information, log in with the created account, update profile information according to the selected role, log out successfully, and receive an error when attempting to log in with incorrect credentials.
 
@@ -339,25 +370,57 @@ A new user (mentor or mentee) must be able to register, verify their email, log 
 | 9 | Attempt to log in again using the same correct credentials | Login is successful, confirming that the account remains active after logout | | Confirms account continuity after logout |
 | 10 | Attempt to log in using the correct email but an incorrect password | Login fails, and the system displays an invalid credentials error message | | Covers requirement 1.1.1.2.2; passwords should not be stored as plain text in the database |
 
+### Test 5
 
-### Test 4 — Mentor Discovery and Matching
+**Author:** İbrahim Kayan  
+**Feature:** Platform Moderation, Abuse Reporting, and Admin Oversight  
+**Name:** End-to-End Abuse Mitigation: Automated Detection, User Reporting, and Escalated Admin Resolution  
+**Id:** AT-05  
+**Description:** Verify the complete lifecycle of abuse mitigation. The test ensures that an abusive user is flagged by automated keyword filters, reported by community members, handled locally by Community Moderators (post removal, muting), and finally escalated to Platform Admins for a permanent ban.  
+**Requirements Covered:**  
+*   `1.1.11.2.3`, `1.1.11.2.5` (Automated filters detect prohibited words and flag suspicious activity)
+*   `1.1.12.1`, `1.1.12.2` (Users can report community posts and comments)
+*   `1.1.11.1.2`, `1.1.11.1.3`, `1.1.11.1.5` (Community Mods can remove posts/comments and mute users)
+*   `2.2.8` (System detects coordinated abuse and surfaces clusters to Admins)
+*   `1.1.1.3.1`, `1.1.1.3.2`, `1.1.1.3.3`, `1.1.11.3.4` (Admins investigate, review reports, ban users, and maintain ultimate authority)
 
-**Author: Beratcan Doğan (2021400132)**
+**Prerequisite:**  
+*   User **"Spammer A"** is registered.
+*   User **"Member B"** is registered and belongs to the "Tech Community".
+*   User **"Mod C"** is a Community Moderator for the "Tech Community".
+*   User **"Admin D"** is a Platform Administrator.
+*   The "Tech Community" has an automated moderation filter configured to block the word "HackTool".
 
-| Test Case | Feature | Name | Id | Description | Prerequisite | Instruction | Expectation | Result | Note |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | Mentorship Lifecycle & Blog | Mentor runs a complete mentorship lifecycle and publishes blog content | AT-02 | Verifies that a mentor can run the full mentorship lifecycle (availability, request handling, scheduling, goal/task management, feedback, termination) and publish blog content visible to other users. | A verified mentor account with completed profile exists, the mentor is logged in, and seeded mentee candidate data is available in the system. | Step 1: Open the mentor dashboard and define weekly availability slots. | The availability calendar accepts the entries and saves the mentor's weekly schedule successfully. |  |  |
-| 2 | Mentorship Lifecycle & Blog | Mentor runs a complete mentorship lifecycle and publishes blog content | AT-02 | Verifies that a mentor can run the full mentorship lifecycle (availability, request handling, scheduling, goal/task management, feedback, termination) and publish blog content visible to other users. | A verified mentor account with completed profile exists, the mentor is logged in, and seeded mentee candidate data is available in the system. | Step 2: Open the candidate mentee profile from the recommendation notification. | The mentor receives a candidate recommendation notification and the mentee's full profile is displayed. |  |  |
-| 3 | Mentorship Lifecycle & Blog | Mentor runs a complete mentorship lifecycle and publishes blog content | AT-02 | Verifies that a mentor can run the full mentorship lifecycle (availability, request handling, scheduling, goal/task management, feedback, termination) and publish blog content visible to other users. | A verified mentor account with completed profile exists, the mentor is logged in, and seeded mentee candidate data is available in the system. | Step 3: Accept the mentorship request and select a duration of 1, 3, or 6 months. | The request is accepted, the duration is recorded, and the mentee is notified of the acceptance. |  |  |
-| 4 | Mentorship Lifecycle & Blog | Mentor runs a complete mentorship lifecycle and publishes blog content | AT-02 | Verifies that a mentor can run the full mentorship lifecycle (availability, request handling, scheduling, goal/task management, feedback, termination) and publish blog content visible to other users. | A verified mentor account with completed profile exists, the mentor is logged in, and seeded mentee candidate data is available in the system. | Step 4: Schedule recurring weekly meetings with the mentee using concrete dates. | The recurring meetings are saved and a confirmation notification is sent to both parties. |  |  |
-| 5 | Mentorship Lifecycle & Blog | Mentor runs a complete mentorship lifecycle and publishes blog content | AT-02 | Verifies that a mentor can run the full mentorship lifecycle (availability, request handling, scheduling, goal/task management, feedback, termination) and publish blog content visible to other users. | A verified mentor account with completed profile exists, the mentor is logged in, and seeded mentee candidate data is available in the system. | Step 5: Define a shared goal jointly with the mentee and add milestones under it. | The shared goal and its milestones are saved and visible on both mentor and mentee mentorship pages. |  |  |
-| 6 | Mentorship Lifecycle & Blog | Mentor runs a complete mentorship lifecycle and publishes blog content | AT-02 | Verifies that a mentor can run the full mentorship lifecycle (availability, request handling, scheduling, goal/task management, feedback, termination) and publish blog content visible to other users. | A verified mentor account with completed profile exists, the mentor is logged in, and seeded mentee candidate data is available in the system. | Step 6: Assign a weekly task with a deadline, then review the mentee's submission and provide structured feedback. | The task is delivered to the mentee with the correct deadline, the submission is reviewed, and feedback is recorded against the task. |  |  |
-| 7 | Mentorship Lifecycle & Blog | Mentor runs a complete mentorship lifecycle and publishes blog content | AT-02 | Verifies that a mentor can run the full mentorship lifecycle (availability, request handling, scheduling, goal/task management, feedback, termination) and publish blog content visible to other users. | A verified mentor account with completed profile exists, the mentor is logged in, and seeded mentee candidate data is available in the system. | Step 7: Open the progress tracking view of the mentorship. | The system displays task history and progress over time across tasks and milestones with accurate completion indicators. |  |  |
-| 8 | Mentorship Lifecycle & Blog | Mentor runs a complete mentorship lifecycle and publishes blog content | AT-02 | Verifies that a mentor can run the full mentorship lifecycle (availability, request handling, scheduling, goal/task management, feedback, termination) and publish blog content visible to other users. | A verified mentor account with completed profile exists, the mentor is logged in, and seeded mentee candidate data is available in the system. | Step 8: End the mentorship early after marking the goal as reached. | The mentorship is closed, the final status is recorded, and both users are notified. |  |  |
-| 9 | Mentorship Lifecycle & Blog | Mentor runs a complete mentorship lifecycle and publishes blog content | AT-02 | Verifies that a mentor can run the full mentorship lifecycle (availability, request handling, scheduling, goal/task management, feedback, termination) and publish blog content visible to other users. | A verified mentor account with completed profile exists, the mentor is logged in, and seeded mentee candidate data is available in the system. | Step 9: Publish a new blog post from the mentor account, then edit it. | The blog post is published and visible to all authenticated users; edits are saved and reflected on the post. |  |  |
-| 10 | Mentorship Lifecycle & Blog | Mentor runs a complete mentorship lifecycle and publishes blog content | AT-02 | Verifies that a mentor can run the full mentorship lifecycle (availability, request handling, scheduling, goal/task management, feedback, termination) and publish blog content visible to other users. | A verified mentor account with completed profile exists, the mentor is logged in, and seeded mentee candidate data is available in the system. | Step 10: Switch to another authenticated user, like and comment on the post, then open the mentor's public profile. | The like count and comment appear on the post, and the mentor's public profile lists their published blog posts. |  | Covers mentorship lifecycle (availability, requests, scheduling, goal/task/milestone management, feedback, progress, termination) and blog publishing/engagement on the mentor's public profile. |
+#### Test Steps
 
-### Test 7 — Cross-Platform Real-Time Messaging, Scheduling Reminders, and Notifications
+| # | Instruction | Expectation | Result | Note |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Enter **Spammer A's** credentials on the Login Page and click "Login". | Spammer A is authenticated. | | |
+| 2 | Navigate to the "Tech Community" page and click "Create Post". | The post creation form appears. | | |
+| 3 | Enter the word "HackTool" in the post body and click "Submit". | The system accepts the post but automatically flags it. It does not appear on the public community feed. | | |
+| 4 | Navigate to an existing post from another user and write an offensive comment, then click "Post". | The comment is successfully posted and visible on the thread. | | |
+| 5 | Click the "Logout" button. | Spammer A is logged out. | | |
+| 6 | Enter **Member B's** credentials on the Login Page and click "Login". | Member B is authenticated. | | |
+| 7 | Navigate to the thread containing Spammer A's offensive comment. | The comment is visible. | | |
+| 8 | Click the "Report" button next to Spammer A's comment, select "Abusive", and click "Submit". | A success message confirms the report was sent. | | |
+| 9 | Click the "Logout" button. | Member B is logged out. | | |
+| 10 | Enter **Mod C's** credentials on the Login Page and click "Login". | Mod C is authenticated. | | |
+| 11 | Navigate to the "Community Moderation Queue". | The auto-flagged "HackTool" post and Member B's reported comment are both visible in the queue. | | |
+| 12 | Click "Remove" on the flagged post, and "Remove" on the reported comment. | Both items are permanently deleted from the community. | | |
+| 13 | Navigate to Spammer A's profile and click the "Mute User" button. | Spammer A is restricted from interacting in the Tech Community. | | |
+| 14 | *System Background Check:* Wait 5 seconds for the system to process the multiple moderation actions against Spammer A. | The system generates a "Coordinated Abuse Cluster" ticket and escalates it to the Platform Admin queue. | | |
+| 15 | Click the "Logout" button. | Mod C is logged out. | | |
+| 16 | Enter **Admin D's** credentials on the Login Page and click "Login". | Admin D is authenticated. | | |
+| 17 | Navigate to the "Platform Admin Dashboard" and click on the "Escalated Abuse" tab. | The system-generated ticket regarding Spammer A is visible. | | |
+| 18 | Click "Review Ticket" for Spammer A. | A complete audit trail (removed post, reported comment, mute action) is clearly displayed. | | |
+| 19 | Click the "Permanent Ban" button on Spammer A's profile and confirm. | A success message appears. Spammer A is banned. | | |
+| 20 | Click the "Logout" button. | Admin D is logged out. | | |
+| 21 | Attempt to log in again using **Spammer A's** credentials. | The login is blocked. The system displays: *"Account permanently banned by an Administrator."* | | |
+
+
+
+
+### Test 6 — Cross-Platform Real-Time Messaging, Scheduling Reminders, and Notifications
 **Author: Burak Ögüt (2021400168)**
 
 **Feature**: Messaging, Notifications, and Scheduling Reminders
@@ -395,48 +458,8 @@ A new user (mentor or mentee) must be able to register, verify their email, log 
 
 ---
 
-### Test 6 - Active Mentorship and Notifications
 
-**Author:** İbrahim Kayan  
-**Feature:** Active Mentorship and Notifications  
-**Name:** Capacity Constraint Enforcement and Successful Request Notification Flow  
-**Id:** AT-06  
-**Description:** Verify that a mentee is blocked from requesting a mentor whose capacity is full. Upon finding an available mentor, verify the request succeeds and triggers the appropriate real-time notifications (`REQUEST_RECEIVED` and `REQUEST_ACCEPTED`) for both parties.  
-**Requirements Covered:**  
-*   `1.1.1.1.4` (Mentees shall be able to send mentorship requests)
-*   `1.1.1.2.6` (Mentors shall be able to accept or reject requests)
-*   `1.1.2.8` (Mentors shall not accept mentees beyond their maximum capacity)
-*   `1.2.1.5` (System shall notify mentees when mentor accepts request)
-*   `2.3.1` (System shall deliver notifications within 5 seconds)
 
-**Prerequisite:**  
-*   User **"Mentee A"** is registered.
-*   User **"Mentor FULL"** is registered, has a max capacity of 1, and currently has 1 active mentee.
-*   User **"Mentor AVAIL"** is registered, has a max capacity of 3, and currently has 0 mentees.
-*   Both mentors are tagged with the "Software Engineering" expertise.
-*   All users have completely empty notification inboxes.
-
-#### Test Steps
-
-| # | Instruction | Expectation | Result | Note |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 | Navigate to the web application Login Page. | The login form is displayed. | | |
-| 2 | Enter the email and password for **Mentee A** and click the "Login" button. | Mentee A is authenticated and redirected to the Home dashboard. | | |
-| 3 | Click the "Explore Mentors" tab in the main navigation bar. | The mentor discovery page is displayed with a list of mentors. | | |
-| 4 | Type "Software Engineering" into the keyword search bar and press "Enter". | The list filters to show only mentors matching "Software Engineering" (including Mentor FULL and Mentor AVAIL). | | |
-| 5 | Click on the profile card for **Mentor FULL**. | The detailed profile page for Mentor FULL is displayed. | | |
-| 6 | Click the "Send Mentorship Request" button. | The system rejects the action. An error message pops up stating: *"Cannot send request, mentor capacity is full."* The request is NOT created. | | |
-| 7 | Click the "Back" button to return to the search results. | The filtered list of mentors is displayed again. | | |
-| 8 | Click on the profile card for **Mentor AVAIL**. | The detailed profile page for Mentor AVAIL is displayed. | | |
-| 9 | Click the "Send Mentorship Request" button. | The system accepts the action. A success message pops up stating: *"Mentorship request sent successfully."* | | |
-| 10 | Click the "Logout" button in the top right menu. | Mentee A is logged out and returned to the Login Page. | | |
-| 11 | Enter the email and password for **Mentor AVAIL** and click "Login". | Mentor AVAIL is authenticated and redirected to the Home dashboard. | | |
-| 12 | Click the "Notifications" (Bell) icon in the navigation bar. | A new unread notification of type `REQUEST_RECEIVED` is visible, stating Mentee A sent a request. | | |
-| 13 | Click the "Incoming Requests" tab in the navigation bar. | Mentee A's request is visible in the list with a "PENDING" status. | | |
-| 14 | Click the "Accept" button next to Mentee A's request. | The request status updates to "ACCEPTED". | | |
-| 15 | Click the "Logout" button. | Mentor AVAIL is logged out. | | |
-| 16 | Enter the email and password for **Mentee A** and click "Login". | Mentee A is authenticated and redirected to the Home dashboard. | | |
-| 17 | Click the "Notifications" (Bell) icon in the navigation bar. | A new unread notification of type `REQUEST_ACCEPTED` is visible, stating Mentor AVAIL has accepted the request. | | |
 
 
 **Note**:
