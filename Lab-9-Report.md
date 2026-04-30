@@ -190,7 +190,68 @@ _Write your data strategy._
 
 ## Example Acceptance Tests
 
-_Write your acceptance tests._
+### Test 6 — Mentorship Request Lifecycle
+**Author: Burak Ögüt (2021400168)**
+
+**Feature**: Mentorship Requests
+
+**Name**: Mentor and mentee complete request lifecycle
+
+**ID**: AT-05
+
+**Description**: Verifies request creation, sent/received listing, duplicate prevention, rejection, and acceptance of mentorship requests.
+
+**Prerequisite**: A mentee without an active mentor exists, a mentor with available capacity exists, and both users have verified accounts.
+
+| # | Instruction | Expectation | Result | Notes |
+|---|-------------|-------------|--------|-------|
+| 1 | Log in as the mentee on the mobile app | Home screen is displayed; mentee role is active | | |
+| 2 | Navigate to the Explore tab and select an available mentor; tap "Send Mentorship Request"; enter a cover letter and submit | Success message is displayed confirming the request was submitted; request appears in the mentee's "My Requests" list with status PENDING | | Req 1.1.1.1.4, 1.2.1.6 |
+| 3 | Attempt to send a second mentorship request to the same mentor | System blocks the duplicate request with an appropriate error message; no second request is created | | Business rule: one active request per mentor–mentee pair |
+| 4 | Log out and log in as the mentor | Mentor's Home dashboard is displayed | | |
+| 5 | Open the received requests list (Requests tab) | The pending request from the mentee appears in the list with mentee's first name visible but surname hidden | | Req 1.1.2.6, 1.1.1.2.4 |
+| 6 | Reject one pending request (if another pending request is available) by tapping Reject | The rejected request is removed from the pending list; the corresponding mentee receives a rejection notification; mentor mentee count is unchanged | | Req 1.1.1.2.6 |
+| 7 | Tap on the valid pending request from the mentee; review the profile; tap Accept and provide mentorship duration information | Acceptance is confirmed with a success message; the mentee is added to the mentor's active mentees list; mentor mentee count increases by 1 | | Req 1.1.1.2.6, 1.1.1.2.12, 1.2.1.5 |
+| 8 | Reopen the requests list and navigate to the mentee's active mentorships on the Home dashboard | The accepted request no longer appears in pending list; the mentee is listed as an active mentee; the mentee's app shows the mentorship as active | | Req 1.1.1.1.9: mentee limited to one active mentor |
+
+**Note**: Covers only request lifecycle and business rules around duplicate/capacity/request handling.
+
+---
+
+### Test 7 — Mentor Cross-Profile & Progress Review
+
+**Feature**: Mentor Profile Exploration, Inter-Mentor Communication, and Mentee Progress Tracking
+
+**Name**: Mentor views peer mentor profiles, communicates with another mentor, and reviews mentee progress
+
+**ID**: AT-06
+
+**Description**: Verifies that a logged-in mentor can browse and view other mentors' public profiles, initiate communication with a peer mentor, and monitor the ongoing progress of their active mentees including task completion status and milestones.
+
+**Prerequisite**:
+- A mentor account (Mentor A) with at least two active mentees exists and is verified
+- At least one other mentor account (Mentor B) with a complete public profile exists in the system
+- Mentee X (active under Mentor A) has at least one assigned task in "In Progress" or "Submitted" state
+- Both mentor accounts have verified credentials and are able to log in
+- Messaging between mentors is enabled (or marked N/A if out of scope for current milestone)
+
+| # | Instruction | Expectation | Result | Notes |
+|---|-------------|-------------|--------|-------|
+| 1 | Log in as Mentor A on the mobile app | Home dashboard is displayed showing Mentor A's active mentees and mentee count | | |
+| 2 | Navigate to the Explore tab | Explore tab loads and displays other mentor profiles (name, expertise, availability) — not mentee profiles | | Req 1.1.2.7: mentees not discoverable by other mentees; mentor view should differ |
+| 3 | Tap on Mentor B's profile card | Mentor B's public profile screen opens | | |
+| 4 | Review Mentor B's profile details (name, expertise, mentoring goals, availability, mentee capacity) | All fields are visible; full name including surname is shown (surname hiding applies only to mentee candidates, not peer mentors) | | Req 1.1.2.6 applies only to mentee candidates during request review |
+| 5 | From Mentor B's profile, tap "Send Message" and type: "Hi, I'd like to connect regarding a shared mentoring approach." then send | Message is sent successfully; confirmation is shown | | Req 1.1.3.5; mark N/A if inter-mentor messaging not yet deployed in this milestone |
+| 6 | Navigate to the Messages tab | Conversation thread with Mentor B is visible; sent message appears with correct timestamp | | Mark N/A if messaging is out of scope |
+| 7 | Navigate to the Home tab | Home dashboard shows the list of active mentees with names and mentee count (e.g., 2/5) | | Req 1.1.1.2.11 |
+| 8 | Tap on Mentee X's card | Mentee X's progress detail screen opens showing task list and milestone summary | | Req 1.1.5.1 |
+| 9 | Review the list of assigned tasks and their statuses | Tasks are listed with correct statuses: Not Started / In Progress / Submitted / Completed | | Req 1.1.5.2 |
+| 10 | Tap on a task with status "Submitted" and view the submitted content | Submission details (file or link) are displayed; "Approve" and "Request Revision" actions are available | | Req 1.1.5.3 |
+| 11 | Enter feedback: "Good effort. Please add input validation before the next submission." and tap Approve | Task status changes to "Completed"; feedback is saved and visible | | Req 1.1.5.3, 1.1.5.6 |
+| 12 | Return to Mentee X's progress screen | Milestone progress percentage has increased; completed task is listed with a completion timestamp; Mentee X has received a notification about the approval within 5 seconds | | Req 1.1.5.4, 2.3.1 |
+
+---
+
 
 ---
 
