@@ -276,35 +276,45 @@ To keep test runs deterministic and cheap, the bulk generators use a fixed `Fake
 | 7 | Attempt to log in using the *old* password | Login fails, and the system displays an "Invalid credentials" error message | | |
 | 8 | Attempt to log in using the *newly* set password | Login is successful, and the user is routed to their Home dashboard | | |
 
-### Test 5 — Mentorship Request Lifecycle
+---
+
+### Test 7 — Cross-Platform Real-Time Messaging, Scheduling Reminders, and Notifications
 **Author: Burak Ögüt (2021400168)**
 
-**Feature**: Mentorship Requests
+**Feature**: Messaging, Notifications, and Scheduling Reminders
 
-**Name**: Mentor and mentee complete request lifecycle
+**Name**: Cross-platform real-time messaging, scheduling reminders, and notifications operate consistently
 
-**ID**: AT-05
+**ID**: AT-06
 
-**Description**: Verifies request creation, sent/received listing, duplicate prevention, rejection, and acceptance of mentorship requests end-to-end across mobile and web. Covers all business rules: status transitions, capacity enforcement, duplicate blocking, surname hiding, and cross-platform notifications.
+**Description**: Verifies that the in-app messaging system, push notification delivery, and scheduling reminder subsystems operate correctly and consistently across web and mobile. Covers mentor–mentee messaging, mentor–mentor messaging, message history pagination, file/link attachments, push notifications for new messages and recommendations, meeting reminder notifications, notification targeting (only relevant users), and the 5-second delivery performance budget.
 
-**Prerequisite**: A mentee account without an active mentor exists and is verified. A mentor account with available capacity (current mentee count < maxMenteeCapacity) exists and is verified. A second pending request from a different mentee to the same mentor also exists (to test the rejection step). Both users can log in on mobile. The production server (`http://167.71.44.71:8080/api`) is reachable.
+**Prerequisite**:
+- Mentor A has an active mentorship with Mentee X; both accounts are verified and can log in on mobile and web
+- Mentor B exists with a complete public profile and is reachable for mentor–mentor messaging
+- A third user (Unrelated User) exists with no connection to Mentor A, Mentee X, or the events being triggered — used to verify notification targeting
+- A scheduled meeting between Mentor A and Mentee X is set up with a reminder configured (e.g., 5 minutes before the meeting time)
+- Expo push notification tokens are registered for Mentor A and Mentee X on their mobile devices
+- The backend messaging API is deployed and reachable at the production server
 
 | # | Instruction | Expectation | Result | Notes |
 |---|-------------|-------------|--------|-------|
-| 1 | Log in as the mentee on the mobile app using valid credentials | Home screen is displayed; navigation tabs are visible; mentee role is active with no active mentor shown | | |
-| 2 | Navigate to the Explore tab | Mentor list loads; each mentor card shows name, expertise area, and availability status; no other mentee profiles are visible | | |
-| 3 | Tap on a mentor marked as "Available" to open their profile | Mentor's full profile is displayed: name, bio, mentoring goals, skills, availability slots, and current mentee count | | |
-| 4 | Tap "Send Mentorship Request"; enter a cover letter: "I am looking for guidance in backend development and would appreciate your mentorship." and tap Send | Success message is displayed: request submitted; request appears in mentee's "My Requests" section on the Profile tab with status PENDING | | |
-| 5 | Navigate back to the same mentor's profile and attempt to send a second mentorship request | System blocks the duplicate request with an error message indicating a request already exists; no duplicate entry is created in the requests list | | |
-| 6 | Navigate to Profile → My Requests and verify the pending request details | The request is listed with status PENDING, the target mentor's name, and the submission timestamp; no duplicate entries appear | | |
-| 7 | Log out of the mentee account; log in as the mentor on the mobile app | Mentor's Home dashboard is displayed; navigation tabs are visible | | |
-| 8 | Navigate to the Requests tab and open the received pending requests list | The pending request from the mentee is visible; the mentee's first name is shown but the surname is hidden (e.g., "Elif Y." not "Elif Yılmaz"); the cover letter is accessible | | |
-| 9 | Tap on a different pending request (from a second mentee) and tap Reject | The rejection is confirmed with a success message; the request is removed from the pending list; the second mentee receives a notification | | |
-| 10 | Verify the mentor's mentee count on the Home dashboard | Mentee count is unchanged after rejection (e.g., still 2/5) | | |
-| 11 | Tap on the original mentee's pending request; review their goals and background; tap Accept; enter mentorship duration (e.g., 3 months) and confirm | Acceptance is confirmed with a success message; the mentee appears in the mentor's active mentees list on the Home dashboard | | |
-| 12 | Check the mentor's Home dashboard mentee count | Mentee count has increased by 1 (e.g., from 2/5 to 3/5) | | |
-| 13 | Log out as mentor; log back in as the mentee | Mentee's Profile tab is visible | | |
-| 14 | Check the mentee's My Requests section and the Home or dashboard | The request status is updated to ACCEPTED; a notification is visible: "Your mentorship request was accepted"; no additional requests can be sent to other mentors (one active mentor limit enforced) | | |
+| 1 | Log in as Mentee X on the mobile app; remain on the Home screen | Mentee X receives a push notification: "A new mentor recommendation is available for you" | | |
+| 2 | Log in as Mentor A on the mobile app; navigate to the Messages tab; start a new conversation with Mentee X and send: "Welcome! Let's start with your goals." | Message is sent; conversation thread with Mentee X appears in the Messages tab with the correct timestamp | | |
+| 3 | On Mentee X's device, verify push notification delivery | Mentee X receives a push notification: "New message from Mentor A" within 5 seconds of the message being sent | | |
+| 4 | Mentee X opens the notification and views the conversation | The conversation thread opens; Mentor A's message is visible; Mentee X can type and send a reply | | |
+| 5 | Mentee X replies: "Hello! My goal is to improve my backend development skills." and sends | Message appears in the thread; Mentor A receives a push notification: "New message from Mentee X" within 5 seconds | | |
+| 6 | Mentee X attaches a document (PDF or image) to a new message and sends | The attachment is uploaded and displayed in the conversation; Mentor A can open or preview the attachment | | |
+| 7 | Mentee X sends a message containing a URL link | The link is displayed as tappable in the conversation thread; tapping it opens the URL in an in-app browser or the device browser | | |
+| 8 | Scroll up in the conversation thread to load older messages | Older messages load correctly (paginated); the interface does not crash or show duplicates; a loading indicator is shown while fetching | | |
+| 9 | Log in as Mentor A on the web platform and open the same conversation thread with Mentee X | All messages including the attachment and the link sent on mobile are visible on web; timestamps and read status are consistent across platforms | | |
+| 10 | Log in as Mentor A on mobile; navigate to Mentor B's public profile; tap "Send Message" and send: "Hi, I'd like to discuss a shared mentoring strategy." | Message is sent; conversation thread with Mentor B appears in Mentor A's Messages tab | | |
+| 11 | Log in as Mentor B on mobile and check for the push notification | Mentor B receives a push notification: "New message from Mentor A" within 5 seconds | | |
+| 12 | Log in as Unrelated User on mobile and verify their notification inbox | Unrelated User has received no notifications related to the messages or recommendations triggered in previous steps | | |
+| 13 | Wait until the scheduled meeting reminder time is reached (or simulate it); check Mentor A's and Mentee X's devices | Both Mentor A and Mentee X receive a push notification reminding them of the upcoming meeting (e.g., "Your meeting starts in 5 minutes"); Unrelated User receives no such notification | | |
+| 14 | Verify all push notifications were delivered within 5 seconds of their triggering events (steps 3, 5, 11, 13) | Each notification timestamp is within 5 seconds of the event that triggered it; no notifications were delayed beyond the performance budget | | |
+
+---
 
 ### Test 6 - Active Mentorship and Notifications
 
