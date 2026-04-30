@@ -252,68 +252,56 @@ To keep test runs deterministic and cheap, the bulk generators use a fixed `Fake
 
 ## Example Acceptance Tests
 
-### Test 1 — User Registration, Login, Logout, and Profile Management
-**Author:** Övgü Su Afşar
+# AT-01: New user onboards, configures profile, and authenticates securely
 
-**Feature**: Authentication & Profile Management
-
-**Name**: User registration, login, logout, and profile management
-
-**ID**: AT-01
-
-**Description**: Verifies that a new user can register with valid information, log in with the created account, update profile information according to the selected role, log out successfully, and receive an error when attempting to log in with incorrect credentials.
-
-**Prerequisite**: The application is running, and the user does not already have an account with the same email address.
-
-**Test Data**:
-- Name: Ayşe Demir
-- Email: ayse.demir@test.com
-- Password: ValidPass123
-- Role: Mentee
-- Interests: Data Science, Career Planning
-- Background: Industrial Engineering student
-- Location: Istanbul
-
-| # | Instruction | Expectation | Result | Notes |
-|---|-------------|-------------|--------|-------|
-| 1 | Navigate to the registration page | The registration screen is displayed with fields for name, email, password, role, and profile-related information | | |
-| 2 | Enter a real name, unique email, valid password, role, interests, goals, background, and location | The system accepts all valid input values without validation errors | | |
-| 3 | Submit the registration form | The user account is created successfully, and the system stores the new user with a unique email address | | |
-| 4 | Navigate to the login page and log in using the registered email and password | Login is successful, and the user is redirected to the authenticated area of the application | | |
-| 5 | Open the profile page | The profile screen is displayed with the current user information | | |
-| 6 | Edit profile fields such as bio, goals, skills, interests, visibility, and location | The system allows the user to modify the editable profile fields | | |
-| 7 | Save the updated profile information | The profile changes are stored successfully and remain visible after refresh or revisit | | |
-| 8 | Log out from the application | The current session is terminated successfully, and the user is redirected out of the authenticated area | | |
-| 9 | Attempt to log in again using the same correct credentials | Login is successful, confirming that the account remains active after logout | | |
-| 10 | Attempt to log in using the correct email but an incorrect password | Login fails, and the system displays an invalid credentials error message | | Passwords should not be stored as plain text in the database |
-
-
-
-### Test 2 — Password Recovery
 **Author:** Muhammet Sami Çakmak
 
-**Feature**: Authentication & Security
+## Covers
 
-**Name**: User resets forgotten password via email
+- User registration with real name, email, and password
+- Email-uniqueness enforcement
+- Password strength criteria
+- Email verification before account activation
+- Login with email and password
+- Credential verification on login
+- Error displayed when invalid credentials are submitted
+- Logout
+- Password reset / forgot-password recovery flow
+- Mentee profile creation and editing
+- Mentee specifies goals, interests, and background information
+- Mentor profile creation and editing
+- Mentor defines mentoring goals and preferred mentee criteria
+- Profile fields populated: background, goals, skills, interests
+- Profile mentoring preferences
+- Profile visibility control
+- Profile location field
 
-**ID**: AT-02
+## Covered requirement meaning
 
-**Description**: Verifies the process of requesting a password reset link, receiving the email, enforcing password strength rules, and successfully setting and logging in with a new password.
+A new user (mentor or mentee) must be able to register, verify their email, log in, recover access through the password-reset flow, configure their full role-appropriate profile (including location and visibility), and log out securely.
 
-**Prerequisite**: A registered user exists in the system with a valid email address. The user is currently logged out.
+## Requirement IDs covered
+
+1.1.1.1.1, 1.1.1.1.2, 1.1.1.2.1, 1.1.1.2.2, 1.2.2.1, 1.2.2.2, 1.2.2.3, 1.2.2.5, 1.2.3.1, 1.2.3.2, 1.2.3.3, 1.2.3.4, 1.2.3.5, 1.2.3.6, 1.2.3.7, 1.2.3.8
+
+**Total: 16 requirements**
+
+---
+
+### Test 1 — User Onboarding & Authentication
+**Prerequisite**: The system is running, and the user has access to a valid, unregistered email address.
 
 | # | Instruction | Expectation | Result | Notes |
 |---|-------------|-------------|--------|-------|
-| 1 | Navigate to the Login page and click the "Forgot Password?" link | The Password Recovery screen is displayed, prompting the user for their registered email address | | |
-| 2 | Enter an unregistered or invalid email address and submit | The system displays an appropriate error message (e.g., "No account found with this email" or invalid format warning) | | |
-| 3 | Enter the valid, registered email address and submit | A success message is displayed indicating that a password reset link has been sent to the provided email | | |
-| 4 | Open the corresponding email inbox, locate the password recovery email, and click the reset link | The user is redirected to the "Set New Password" screen, showing input fields for a new password and password confirmation | | |
-| 5 | Enter a new password that does not meet the system's security requirements (e.g., too short, missing numbers) and submit | The system blocks the update and displays a validation error detailing the specific password requirements | | |
-| 6 | Enter a valid new password, ensure it matches the confirmation field exactly, and submit | A success message confirms the password update, and the user is redirected back to the Login page | | |
-| 7 | Attempt to log in using the *old* password | Login fails, and the system displays an "Invalid credentials" error message | | |
-| 8 | Attempt to log in using the *newly* set password | Login is successful, and the user is routed to their Home dashboard | | |
-
----
+| 1 | Attempt to register a new account using a real name, a new email, and a password that meets the system's strength criteria | Account is created in a pending state; a verification email is sent to the user | | |
+| 2 | Attempt to register a second account using the exact same email address | Registration is blocked; the system enforces email uniqueness and displays an error | | |
+| 3 | Attempt to register with a password that fails the strength criteria (e.g., too short, missing numbers) | Registration is blocked; the system displays a password strength criteria error | | |
+| 4 | Click the verification link in the received email, navigate to the login page, and enter the valid credentials | Login is successful (credential verification passes); user is directed to the initial profile configuration | | |
+| 5 | Attempt to log in using an incorrect password for the verified account | Login fails; the system displays an "Invalid credentials" error message | | |
+| 6 | Navigate to the "Forgot Password" flow, request a reset link, set a new valid password via email, and log in | Password reset is successful; user can log in with the new password | | |
+| 7 | As a Mentee, navigate to the profile configuration screen; fill out background information, goals, interests, location, and set profile visibility; save | Mentee profile is successfully created/edited with all specified fields populated correctly | | |
+| 8 | As a Mentor, navigate to the profile configuration screen; define mentoring goals, preferred mentee criteria, background, skills, interests, mentoring preferences, location, and set visibility; save | Mentor profile is successfully created/edited with all specified fields and preferences populated correctly | | |
+| 9 | Click the "Logout" button from the main navigation menu | User session is securely terminated; the user is redirected to the login or landing page | | |
 
 
 ### Test 4 — Mentor Discovery and Matching
@@ -428,18 +416,14 @@ To keep test runs deterministic and cheap, the bulk generators use a fixed `Fake
 
 | Name | Task | Linked Issue |
 |------|------|--------------|
-| Mehmet Bora Sarıoğlu | Wrote the Requirements Review section by auditing every wiki requirement against the code, classifying each as DONE / PARTIAL / MISSING, and adding the        
-  scoping-meeting note for the Blog, Community, and Profile-content clusters; designed the seven Example Acceptance Tests so every one of the 167 wiki
-  requirements maps to exactly one scenario, assigned scenarios by work area, and authored AT-04 (Community Lifecycle Management) as a 64-step test covering 47  
-  community requirements; reviewed the Data Strategy section for tooling fit (Faker tr_TR, ESCO, Stack Exchange dump, NetworkX, Claude Haiku); and reviewed the
-  Acceptance Testing Strategy section for consistency with the team's three-layer testing model. | #310|
+| Mehmet Bora Sarıoğlu | _to be filled_ | _to be filled_ |
 | | _to be filled_ | _to be filled_ |
 | Amin Abu-Hilga | _to be filled_ | _to be filled_ |
 | | _to be filled_ | _to be filled_ |
 | Övgü Su Afşar |Scenario 1 — User Registration, Login, Logout, and Profile Management**. This contribution includes defining the test purpose, selecting the covered requirements, specifying preconditions and test data, and writing the step-by-step acceptance test case in the required format.| - |
 | | _to be filled_ | _to be filled_ |
-| Muhammet Sami Çakmak | Authored AT-02 (Password Recovery) — an 8-step acceptance test covering email validation, token usage, password strength enforcement, and successful login workflows. | — |
-| | Contributed to the Acceptance Testing Strategy section, defining the E2E testing approach using Playwright and outlining the core acceptance criteria. | — |
+| Muhammet Sami Çakmak | Authored AT-01 (User Onboarding & Authentication) — a 9-step acceptance test covering registration, email uniqueness, password recovery, login/logout workflows, and role-specific profile configuration (covering 16 requirements). | — |
+| | Contributed to the Acceptance Testing Strategy section, defining the test structure, E2E testing approach using Playwright, and core acceptance criteria. | — |
 | Beratcan Doğan | Wrote Acceptance Test AT-04 (Mentor Discovery and Matching), covering the mentee discovery flow: browsing mentors, keyword search, filtering, matching, ranked results, and profile viewing. | _to be filled_ |
 | | _to be filled_ | _to be filled_ |
 | İbrahim Kayan | _to be filled_ | _to be filled_ |
