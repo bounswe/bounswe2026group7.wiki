@@ -367,7 +367,7 @@ To keep test runs deterministic and cheap, the bulk generators use a fixed `Fake
 | | _to be filled_ | _to be filled_ |
 | Amin Abu-Hilga | _to be filled_ | _to be filled_ |
 | | _to be filled_ | _to be filled_ |
-| Övgü Su Afşar | _to be filled_ | _to be filled_ |
+| Övgü Su Afşar |Scenario 1 — User Registration, Login, Logout, and Profile Management**. This contribution includes defining the test purpose, selecting the covered requirements, specifying preconditions and test data, and writing the step-by-step acceptance test case in the required format.| - |
 | | _to be filled_ | _to be filled_ |
 | Muhammet Sami Çakmak | Authored AT-02 (Password Recovery) — an 8-step acceptance test covering email validation, token usage, password strength enforcement, and successful login workflows. | — |
 | | Contributed to the Acceptance Testing Strategy section, defining the E2E testing approach using Playwright and outlining the core acceptance criteria. | — |
