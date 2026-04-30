@@ -217,7 +217,9 @@ Acceptance Testing Strategy
 
 ## Data Strategy
 
-_Write your data strategy._
+Our data strategy is based on synthetic and scenario-based test data. Since our system includes personal profile information, we will not use real user data; instead, we will generate realistic mentor and mentee profiles for testing. We will use the existing seed infrastructure in our repository, especially scripts/seed_mentors.py, to populate the system with diverse mentor profiles that vary in expertise, interests, mentoring goals, and capacity. This will allow us to test mentor discovery, matching quality, filtering, and mentorship request flows under realistic conditions.
+
+In addition to bulk synthetic data, we will create a small number of hand-crafted test accounts for specific acceptance scenarios, such as a verified mentor, a verified mentee, an unverified user, a mentor at full capacity, and a mentee with an active mentorship. We will also create realistic recurring weekly availability entries to test scheduling-related features. To validate the quality of the test data, we will manually review whether profiles, capacities, interests, and schedules reflect realistic usage patterns, and we will check whether the matching and request results produced by the system are meaningful from a user perspective.
 
 ---
 
