@@ -428,7 +428,11 @@ To keep test runs deterministic and cheap, the bulk generators use a fixed `Fake
 
 | Name | Task | Linked Issue |
 |------|------|--------------|
-| Mehmet Bora Sarıoğlu | _to be filled_ | _to be filled_ |
+| Mehmet Bora Sarıoğlu | Wrote the Requirements Review section by auditing every wiki requirement against the code, classifying each as DONE / PARTIAL / MISSING, and adding the        
+  scoping-meeting note for the Blog, Community, and Profile-content clusters; designed the seven Example Acceptance Tests so every one of the 167 wiki
+  requirements maps to exactly one scenario, assigned scenarios by work area, and authored AT-04 (Community Lifecycle Management) as a 64-step test covering 47  
+  community requirements; reviewed the Data Strategy section for tooling fit (Faker tr_TR, ESCO, Stack Exchange dump, NetworkX, Claude Haiku); and reviewed the
+  Acceptance Testing Strategy section for consistency with the team's three-layer testing model. | #310|
 | | _to be filled_ | _to be filled_ |
 | Amin Abu-Hilga | _to be filled_ | _to be filled_ |
 | | _to be filled_ | _to be filled_ |
