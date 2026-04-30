@@ -616,6 +616,48 @@ The following must hold before the teswlt begins. Each prerequisite is exact and
 | 13 | Wait until the scheduled meeting reminder time is reached (or simulate it); check Mentor A's and Mentee X's devices | Both Mentor A and Mentee X receive a push notification reminding them of the upcoming meeting (e.g., "Your meeting starts in 5 minutes"); Unrelated User receives no such notification | | |
 | 14 | Verify all push notifications were delivered within 5 seconds of their triggering events (steps 3, 5, 11, 13) | Each notification timestamp is within 5 seconds of the event that triggered it; no notifications were delayed beyond the performance budget | | |
 
+### Amin Abu-Hilga - Example Acceptance Test
+
+*Author:* Amin Abu-Hilga  
+*Feature:* Non-functional Posture — Public Community API, Security Defenses, and Performance Under Load  
+*Name:* Comprehensive Non-Functional System Validation  
+*Id:* AT-07  
+*Description:* The system must satisfy its non-functional guarantees — defensive security (encryption, hashing, anti-abuse heuristics, regulatory compliance), the public Community API contract with rate limiting, and platform performance under concurrent and high-volume load.  
+*Requirements Covered:*  
+*   ⁠ 1.2.4.1 ⁠, ⁠ 1.2.4.2 ⁠, ⁠ 1.2.4.3 ⁠, ⁠ 1.2.4.4 ⁠, ⁠ 1.2.4.5 ⁠ (Community APIs, Moderation Tools, Integrations, Rate Limiting)
+*   ⁠ 2.2.1 ⁠, ⁠ 2.2.2 ⁠, ⁠ 2.2.3 ⁠ (BCrypt Hashing, HTTPS Encryption, GDPR/KVKK Compliance)
+*   ⁠ 2.2.5 ⁠, ⁠ 2.2.6 ⁠, ⁠ 2.2.7 ⁠ (Spam bots, Vote Manipulation, Ban Evasion detection)
+*   ⁠ 2.1.1 ⁠, ⁠ 2.3.2 ⁠, ⁠ 2.3.3 ⁠, ⁠ 2.3.5 ⁠ (24/7 Availability, Concurrent mentor/mentee sessions, Recommendation pipeline load, High volume content creation)
+
+*Prerequisite:*  
+*   A QA testing environment is deployed with dummy seed data.
+*   Access to database querying tools, API testing tools (e.g., Postman), and load-testing scripts (e.g., JMeter/k6).
+*   Test accounts exist for a standard user and a community moderator.
+
+#### Test Steps
+
+| # | Instruction | Expectation | Result | Note |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | *[Security]* Execute a SQL query directly against the database: ⁠ SELECT password FROM users WHERE id = 1 ⁠. | The returned string is a hashed value (e.g., BCrypt), ensuring passwords are never stored in plaintext. | | |
+| 2 | *[Security]* Inspect network traffic using browser DevTools while logging into the platform. | All network requests strictly use HTTPS, ensuring data in transit is encrypted. | | |
+| 3 | *[Security]* Log in to the web app, navigate to User Settings, and click "Export My Data". | The system generates and downloads a JSON file containing all user data in compliance with GDPR/KVKK. | | |
+| 4 | *[Security]* Execute an automated script to register 100 fake accounts from the same IP address in 10 seconds. | The system detects the spam bot behavior and blocks the IP, rejecting the registrations. | | |
+| 5 | *[Security]* Attempt to register a new account using an email address associated with an already banned account. | The system detects ban evasion and rejects the registration attempt. | | |
+| 6 | *[Security]* Execute a script to send 500 upvotes to a single community post from newly created accounts within 5 seconds. | The system's anti-abuse heuristics flag the vote manipulation and nullify the artificial upvotes. | | |
+| 7 | *[API]* Send an unauthenticated HTTP ⁠ GET ⁠ request to the public endpoint ⁠ /api/communities/{id}/posts ⁠. | The API returns a successful ⁠ 200 OK ⁠ response with a JSON array of community posts. | | |
+| 8 | *[API]* Send an unauthenticated HTTP ⁠ GET ⁠ request to the public endpoint ⁠ /api/posts/{id}/comments ⁠. | The API returns a successful ⁠ 200 OK ⁠ response with a JSON array of comments. | | |
+| 9 | *[API]* Using an automated tool, send 2,000 requests per minute to the public community API endpoints. | The API correctly enforces rate-limiting and returns ⁠ 429 Too Many Requests ⁠ after the threshold is breached. | | |
+| 10 | *[API]* Issue a ⁠ DELETE ⁠ request to a post via the moderation API using a specifically scoped moderator API token. | The request succeeds, verifying third-party moderation tool integration support. | | |
+| 11 | *[Performance]* Execute a load-testing script simulating 5,000 concurrent mentor-mentee messaging sessions. | The system sustains the load without performance degradation (latency remains under 2 seconds). | | |
+| 12 | *[Performance]* Trigger the recommendation engine via API while the system is under the 5,000-user load. | The data pipeline analyzes profiles and returns diverse mentor suggestions without crashing. | | |
+| 13 | *[Performance]* Execute a script simulating high-volume, concurrent content creation (1,000 posts/second). | The platform processes and saves the community posts successfully, proving high-volume scalability. | | |
+
+
+
+
+
+
+
 ---
 
 
