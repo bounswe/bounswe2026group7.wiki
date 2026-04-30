@@ -11,7 +11,7 @@
 
 We revisited every wiki requirement and tagged each as **DONE**, **PARTIAL**, or **MISSING** against the current code. **All wiki requirements are committed to Final Delivery — none are deferred.**
 
-**Scoping meeting for Blog, Community, and Profile-content requirements.** Before implementing the Blog (1.1.6), Community (1.1.7–1.1.12 and 1.2.4), and Profile-content (1.2.2) clusters, we will hold a dedicated meeting with the instructor and a project stakeholder to confirm priorities, refine user-facing surfaces, and lock acceptance criteria. The meeting is scheduled in the **final week of the project**, after the smaller well-bounded features (mentorship lifecycle, meetings, tasks, advanced recommendation, notifications, admin) have shipped, so the community-style features are implemented against confirmed scope.
+**Scoping meeting for Blog, Community, and Profile-content requirements.** Before implementing the Blog (1.1.6), Community (1.1.7–1.1.12 and 1.2.4), and Profile-content (1.2.2) clusters, we will hold a dedicated meeting with the instructor and a project stakeholder to confirm priorities, refine user-facing surfaces, and lock acceptance criteria. The meetings are scheduled **this friday**and the second one in the **final week of the project**, after the smaller well-bounded features (mentorship lifecycle, meetings, tasks, advanced recommendation, notifications, admin) have shipped, so the community-style features are implemented against confirmed scope.
 
 ### Status by Area
 
