@@ -485,7 +485,7 @@ A new user (mentor or mentee) must be able to register, verify their email, log 
 | | Contributed to the Acceptance Testing Strategy section, defining the test structure, E2E testing approach using Playwright, and core acceptance criteria. | — |
 | Beratcan Doğan | Wrote Acceptance Test AT-04 (Mentor Discovery and Matching), covering the mentee discovery flow: browsing mentors, keyword search, filtering, matching, ranked results, and profile viewing. | _to be filled_ |
 | | _to be filled_ | _to be filled_ |
-| İbrahim Kayan | _to be filled_ | _to be filled_ |
+| İbrahim Kayan | Designed an end-to-end acceptance test validating the platform's complete abuse mitigation lifecycle, including automated moderation, user reporting, and admin escalation. | |
 | | _to be filled_ | _to be filled_ |
 | Burak Ögüt | Reviewed all requirements against the current mobile implementation and categorized their status as Completed, In Progress, or Not Yet Implemented | — |
 | | Authored AT-06 (Cross-Platform Messaging, Scheduling Reminders, and Notifications) — 14-step end-to-end acceptance test covering mentor–mentee messaging, mentor–mentor messaging, message history pagination, file/link attachments, push notifications, meeting reminder notifications, notification targeting, and 5-second delivery budget | — |
