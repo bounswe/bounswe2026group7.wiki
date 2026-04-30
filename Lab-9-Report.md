@@ -475,7 +475,7 @@ A new user (mentor or mentee) must be able to register, verify their email, log 
 
 | Name | Task | Linked Issue |
 |------|------|--------------|
-| Mehmet Bora Sarıoğlu | _to be filled_ | _to be filled_ |
+| Mehmet Bora Sarıoğlu | Wrote the Requirements Review, designed all seven Acceptance Tests with full requirement coverage, authored AT-04 (Community Lifecycle Management), and reviewed the Data Strategy and Acceptance Testing Strategy sections. | [#310](https://github.com/bounswe/bounswe2026group7/issues/310) |
 | | _to be filled_ | _to be filled_ |
 | Amin Abu-Hilga | _to be filled_ | _to be filled_ |
 | | _to be filled_ | _to be filled_ |
