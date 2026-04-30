@@ -280,9 +280,6 @@ In addition to bulk synthetic data, we will create a small number of hand-crafte
 | | _to be filled_ | _to be filled_ |
 | İbrahim Kayan | _to be filled_ | _to be filled_ |
 | | _to be filled_ | _to be filled_ |
-| Burak Ögüt | - Reviewed all requirements against the current mobile implementation and categorized their status as Completed, In Progress, or Not Yet Implemented based on direct hands-on experience developing and testing the mobile app
-- Authored Test 6 (AT-05 — Mentorship Request Lifecycle): designed a detailed 14-step end-to-end acceptance test covering request creation, sent/received listing, duplicate prevention, surname anonymization, rejection, capacity enforcement, acceptance with duration, and cross-platform notification; the test maps to requirements 1.1.1.1.3, 1.1.1.1.4, 1.1.1.1.9, 1.1.1.2.4, 1.1.1.2.5, 1.11.1.2.6, 1.1.1.2.11, 1.1.1.2.12, 1.1.2.6, 1.1.2.7, 1.2.1.5, 1.2.1.6, 2.3.1
-- Contributed to the Acceptance Testing Strategy section (BDD Given-When-Then format, role-based testing, cross-platform coverage, acceptance criteria definitions)
-- Contributed to the Data Strategy section (seed accounts, state reset methodology, boundary testing approach for mentor capacity)
+| Burak Ögüt | 
  | _to be filled_ |
 | | _to be filled_ | _to be filled_ |
