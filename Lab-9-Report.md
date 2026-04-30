@@ -306,6 +306,50 @@ To keep test runs deterministic and cheap, the bulk generators use a fixed `Fake
 | 13 | Log out as mentor; log back in as the mentee | Mentee's Profile tab is visible | | |
 | 14 | Check the mentee's My Requests section and the Home or dashboard | The request status is updated to ACCEPTED; a notification is visible: "Your mentorship request was accepted"; no additional requests can be sent to other mentors (one active mentor limit enforced) | | |
 
+### Test 6 - Active Mentorship and Notifications
+
+**Author:** İbrahim Kayan  
+**Feature:** Active Mentorship and Notifications  
+**Name:** Capacity Constraint Enforcement and Successful Request Notification Flow  
+**Id:** AT-06  
+**Description:** Verify that a mentee is blocked from requesting a mentor whose capacity is full. Upon finding an available mentor, verify the request succeeds and triggers the appropriate real-time notifications (`REQUEST_RECEIVED` and `REQUEST_ACCEPTED`) for both parties.  
+**Requirements Covered:**  
+*   `1.1.1.1.4` (Mentees shall be able to send mentorship requests)
+*   `1.1.1.2.6` (Mentors shall be able to accept or reject requests)
+*   `1.1.2.8` (Mentors shall not accept mentees beyond their maximum capacity)
+*   `1.2.1.5` (System shall notify mentees when mentor accepts request)
+*   `2.3.1` (System shall deliver notifications within 5 seconds)
+
+**Prerequisite:**  
+*   User **"Mentee A"** is registered.
+*   User **"Mentor FULL"** is registered, has a max capacity of 1, and currently has 1 active mentee.
+*   User **"Mentor AVAIL"** is registered, has a max capacity of 3, and currently has 0 mentees.
+*   Both mentors are tagged with the "Software Engineering" expertise.
+*   All users have completely empty notification inboxes.
+
+#### Test Steps
+
+| # | Instruction | Expectation | Result | Note |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Navigate to the web application Login Page. | The login form is displayed. | | |
+| 2 | Enter the email and password for **Mentee A** and click the "Login" button. | Mentee A is authenticated and redirected to the Home dashboard. | | |
+| 3 | Click the "Explore Mentors" tab in the main navigation bar. | The mentor discovery page is displayed with a list of mentors. | | |
+| 4 | Type "Software Engineering" into the keyword search bar and press "Enter". | The list filters to show only mentors matching "Software Engineering" (including Mentor FULL and Mentor AVAIL). | | |
+| 5 | Click on the profile card for **Mentor FULL**. | The detailed profile page for Mentor FULL is displayed. | | |
+| 6 | Click the "Send Mentorship Request" button. | The system rejects the action. An error message pops up stating: *"Cannot send request, mentor capacity is full."* The request is NOT created. | | |
+| 7 | Click the "Back" button to return to the search results. | The filtered list of mentors is displayed again. | | |
+| 8 | Click on the profile card for **Mentor AVAIL**. | The detailed profile page for Mentor AVAIL is displayed. | | |
+| 9 | Click the "Send Mentorship Request" button. | The system accepts the action. A success message pops up stating: *"Mentorship request sent successfully."* | | |
+| 10 | Click the "Logout" button in the top right menu. | Mentee A is logged out and returned to the Login Page. | | |
+| 11 | Enter the email and password for **Mentor AVAIL** and click "Login". | Mentor AVAIL is authenticated and redirected to the Home dashboard. | | |
+| 12 | Click the "Notifications" (Bell) icon in the navigation bar. | A new unread notification of type `REQUEST_RECEIVED` is visible, stating Mentee A sent a request. | | |
+| 13 | Click the "Incoming Requests" tab in the navigation bar. | Mentee A's request is visible in the list with a "PENDING" status. | | |
+| 14 | Click the "Accept" button next to Mentee A's request. | The request status updates to "ACCEPTED". | | |
+| 15 | Click the "Logout" button. | Mentor AVAIL is logged out. | | |
+| 16 | Enter the email and password for **Mentee A** and click "Login". | Mentee A is authenticated and redirected to the Home dashboard. | | |
+| 17 | Click the "Notifications" (Bell) icon in the navigation bar. | A new unread notification of type `REQUEST_ACCEPTED` is visible, stating Mentor AVAIL has accepted the request. | | |
+
+
 **Note**:
 
 ---
