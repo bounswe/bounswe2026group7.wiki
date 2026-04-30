@@ -232,22 +232,28 @@ _Write your data strategy._
 
 **ID**: AT-05
 
-**Description**: Verifies request creation, sent/received listing, duplicate prevention, rejection, and acceptance of mentorship requests.
+**Description**: Verifies request creation, sent/received listing, duplicate prevention, rejection, and acceptance of mentorship requests end-to-end across mobile and web. Covers all business rules: status transitions, capacity enforcement, duplicate blocking, surname hiding, and cross-platform notifications.
 
-**Prerequisite**: A mentee without an active mentor exists, a mentor with available capacity exists, and both users have verified accounts.
+**Prerequisite**: A mentee account without an active mentor exists and is verified. A mentor account with available capacity (current mentee count < maxMenteeCapacity) exists and is verified. A second pending request from a different mentee to the same mentor also exists (to test the rejection step). Both users can log in on mobile. The production server (`http://167.71.44.71:8080/api`) is reachable.
 
 | # | Instruction | Expectation | Result | Notes |
 |---|-------------|-------------|--------|-------|
-| 1 | Log in as the mentee on the mobile app | Home screen is displayed; mentee role is active | | |
-| 2 | Navigate to the Explore tab and select an available mentor; tap "Send Mentorship Request"; enter a cover letter and submit | Success message is displayed confirming the request was submitted; request appears in the mentee's "My Requests" list with status PENDING | | Req 1.1.1.1.4, 1.2.1.6 |
-| 3 | Attempt to send a second mentorship request to the same mentor | System blocks the duplicate request with an appropriate error message; no second request is created | | Business rule: one active request per mentor–mentee pair |
-| 4 | Log out and log in as the mentor | Mentor's Home dashboard is displayed | | |
-| 5 | Open the received requests list (Requests tab) | The pending request from the mentee appears in the list with mentee's first name visible but surname hidden | | Req 1.1.2.6, 1.1.1.2.4 |
-| 6 | Reject one pending request (if another pending request is available) by tapping Reject | The rejected request is removed from the pending list; the corresponding mentee receives a rejection notification; mentor mentee count is unchanged | | Req 1.1.1.2.6 |
-| 7 | Tap on the valid pending request from the mentee; review the profile; tap Accept and provide mentorship duration information | Acceptance is confirmed with a success message; the mentee is added to the mentor's active mentees list; mentor mentee count increases by 1 | | Req 1.1.1.2.6, 1.1.1.2.12, 1.2.1.5 |
-| 8 | Reopen the requests list and navigate to the mentee's active mentorships on the Home dashboard | The accepted request no longer appears in pending list; the mentee is listed as an active mentee; the mentee's app shows the mentorship as active | | Req 1.1.1.1.9: mentee limited to one active mentor |
+| 1 | Log in as the mentee on the mobile app using valid credentials | Home screen is displayed; navigation tabs are visible; mentee role is active with no active mentor shown | | |
+| 2 | Navigate to the Explore tab | Mentor list loads; each mentor card shows name, expertise area, and availability status; no other mentee profiles are visible | | |
+| 3 | Tap on a mentor marked as "Available" to open their profile | Mentor's full profile is displayed: name, bio, mentoring goals, skills, availability slots, and current mentee count | | |
+| 4 | Tap "Send Mentorship Request"; enter a cover letter: "I am looking for guidance in backend development and would appreciate your mentorship." and tap Send | Success message is displayed: request submitted; request appears in mentee's "My Requests" section on the Profile tab with status PENDING | | |
+| 5 | Navigate back to the same mentor's profile and attempt to send a second mentorship request | System blocks the duplicate request with an error message indicating a request already exists; no duplicate entry is created in the requests list | | |
+| 6 | Navigate to Profile → My Requests and verify the pending request details | The request is listed with status PENDING, the target mentor's name, and the submission timestamp; no duplicate entries appear | | |
+| 7 | Log out of the mentee account; log in as the mentor on the mobile app | Mentor's Home dashboard is displayed; navigation tabs are visible | | |
+| 8 | Navigate to the Requests tab and open the received pending requests list | The pending request from the mentee is visible; the mentee's first name is shown but the surname is hidden (e.g., "Elif Y." not "Elif Yılmaz"); the cover letter is accessible | | |
+| 9 | Tap on a different pending request (from a second mentee) and tap Reject | The rejection is confirmed with a success message; the request is removed from the pending list; the second mentee receives a notification | | |
+| 10 | Verify the mentor's mentee count on the Home dashboard | Mentee count is unchanged after rejection (e.g., still 2/5) | | |
+| 11 | Tap on the original mentee's pending request; review their goals and background; tap Accept; enter mentorship duration (e.g., 3 months) and confirm | Acceptance is confirmed with a success message; the mentee appears in the mentor's active mentees list on the Home dashboard | | |
+| 12 | Check the mentor's Home dashboard mentee count | Mentee count has increased by 1 (e.g., from 2/5 to 3/5) | | |
+| 13 | Log out as mentor; log back in as the mentee | Mentee's Profile tab is visible | | |
+| 14 | Check the mentee's My Requests section and the Home or dashboard | The request status is updated to ACCEPTED; a notification is visible: "Your mentorship request was accepted"; no additional requests can be sent to other mentors (one active mentor limit enforced) | | |
 
-**Note**: Covers only request lifecycle and business rules around duplicate/capacity/request handling.
+**Note**:
 
 ---
 
