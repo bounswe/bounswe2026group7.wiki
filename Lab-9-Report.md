@@ -252,6 +252,30 @@ To keep test runs deterministic and cheap, the bulk generators use a fixed `Fake
 
 ## Example Acceptance Tests
 
+### Test 2 — Password Recovery
+**Author:** Muhammet Sami Çakmak
+
+**Feature**: Authentication & Security
+
+**Name**: User resets forgotten password via email
+
+**ID**: AT-02
+
+**Description**: Verifies the process of requesting a password reset link, receiving the email, enforcing password strength rules, and successfully setting and logging in with a new password.
+
+**Prerequisite**: A registered user exists in the system with a valid email address. The user is currently logged out.
+
+| # | Instruction | Expectation | Result | Notes |
+|---|-------------|-------------|--------|-------|
+| 1 | Navigate to the Login page and click the "Forgot Password?" link | The Password Recovery screen is displayed, prompting the user for their registered email address | | |
+| 2 | Enter an unregistered or invalid email address and submit | The system displays an appropriate error message (e.g., "No account found with this email" or invalid format warning) | | |
+| 3 | Enter the valid, registered email address and submit | A success message is displayed indicating that a password reset link has been sent to the provided email | | |
+| 4 | Open the corresponding email inbox, locate the password recovery email, and click the reset link | The user is redirected to the "Set New Password" screen, showing input fields for a new password and password confirmation | | |
+| 5 | Enter a new password that does not meet the system's security requirements (e.g., too short, missing numbers) and submit | The system blocks the update and displays a validation error detailing the specific password requirements | | |
+| 6 | Enter a valid new password, ensure it matches the confirmation field exactly, and submit | A success message confirms the password update, and the user is redirected back to the Login page | | |
+| 7 | Attempt to log in using the *old* password | Login fails, and the system displays an "Invalid credentials" error message | | |
+| 8 | Attempt to log in using the *newly* set password | Login is successful, and the user is routed to their Home dashboard | | |
+
 ### Test 5 — Mentorship Request Lifecycle
 **Author: Burak Ögüt (2021400168)**
 
