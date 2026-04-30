@@ -17,64 +17,70 @@ We revisited every wiki requirement and tagged each as **DONE**, **PARTIAL**, or
 
 #### 1.1.1.1 Mentees (13)
 
-| # | Status | Note |
+| # | Status | Plan |
 |---|---|---|
-| 1, 2, 3, 4, 5, 9, 10 | DONE | profile CRUD, recs, requests, messaging (#245), single-active-mentor, keyword search |
-| 6 | MISSING | Task submissions (#248) |
-| 7 | MISSING | feedback on TaskSubmission |
-| 8 | MISSING | Meeting entity (#284) |
-| 11 | MISSING | mentor rating after end |
-| 12 | MISSING | cancel + auto-ban |
-| 13 | MISSING | Report entity |
+| 1, 2, 3, 4, 5, 9, 10 | DONE | Profile CRUD, recommendation list, mentorship requests, in-app messaging (#245), single-active-mentor enforcement, and keyword search are live |
+| 6 | MISSING | Build `Task` entity with deadlines + a `TaskSubmission` upload endpoint (#248) |
+| 7 | MISSING | Add `feedback` field on `TaskSubmission` plus a GET endpoint so the mentee can view it |
+| 8 | MISSING | Build a `Meeting` entity (separate from `AvailabilitySlot`) with concrete dates, plus `GET /api/meetings` for the mentee (#284) |
+| 11 | MISSING | Add `POST /api/mentorships/{id}/rating`, available only after the relationship reaches COMPLETED/TERMINATED |
+| 12 | MISSING | Add `POST /api/mentorships/{id}/cancel` with cancel-reason tracking; trigger escalating auto-ban based on `Mentee.cancelCount` |
+| 13 | MISSING | Build a unified `Report` entity (also reused for community reporting) with an admin review queue |
 
 #### 1.1.1.2 Mentors (15)
 
-| # | Status | Note |
+| # | Status | Plan |
 |---|---|---|
-| 1–3, 5–7, 11, 12 | DONE | profile, candidates, accept/reject, messaging, capacity, durations |
-| 4 | PARTIAL | over-fires (bug #273) |
-| 8 | PARTIAL | only weekly slots; need Meeting entity |
-| 9, 10 | MISSING | covered by Task entity (#248) |
-| 13, 14 | MISSING | extend / end-early endpoints |
-| 15 | MISSING | Blog (scoping meeting) |
+| 1–3, 5–7, 11, 12 | DONE | Profile editing, candidate browsing, accept/reject, messaging, multi-mentee capacity, and predefined 1/3/6-month durations are all in production |
+| 4 | PARTIAL | Match-found notification fires on every browse — fix per bug #273 to fire only when the top match actually changes |
+| 8 | PARTIAL | Only weekly recurring availability slots exist; need an explicit `Meeting` entity with concrete dates to satisfy this requirement |
+| 9, 10 | MISSING | Both unblocked by the `Task` entity work (#248) — assign weekly tasks with deadlines, review submissions, and provide structured feedback |
+| 13, 14 | MISSING | Add `POST /api/mentorships/{id}/extend` and `POST /api/mentorships/{id}/end` with the appropriate state transitions and notifications |
+| 15 | MISSING | Build the Blog feature (post + comment + like) — final scope confirmed in the stakeholder meeting |
 
 #### 1.1.1.3 Admins (3) — All MISSING
 
-`AdminController` is stub-only. Build ban endpoints + Ban entity + Report review queue (depends on shared Report entity).
+`AdminController` is currently a stub (only the `/me` endpoint exists). For Final Delivery we will build admin endpoints to ban/unban users, list flagged accounts, and walk through the report review queue. All three requirements depend on the unified `Report` entity that is also used by 1.1.1.1.13 and 1.1.12.
 
 #### 1.1.2 Recommendation (8)
 
-| # | Status | Note |
+| # | Status | Plan |
 |---|---|---|
-| 6, 7 | DONE | privacy at rec stage (verify), mentees can't find mentees |
-| 1, 2, 8 | PARTIAL | background factor missing; over-fires (#273); capacity race (#270) |
-| 3, 4, 5 | MISSING | location proximity, diversity branch, factor explanations |
+| 6, 7 | DONE | Surname and profile photo are hidden at the recommendation stage (to be re-verified by acceptance test); mentees cannot search or discover other mentees because no such endpoint exists |
+| 1, 2, 8 | PARTIAL | (1) Background fields are not yet weighted into the matching score; (2) the match-found notification over-fires on every browse (bug #273); (8) the capacity check has a race condition (bug #270) — add a DB-level optimistic lock |
+| 3 | MISSING | Add `city` (and optional lat/lng) to `User`, include a proximity bucket in the score, and expose a distance filter |
+| 4 | MISSING | Add a "diverse pick" branch in `rankMentors` that surfaces ~10% out-of-primary-goal mentors via shared interests/skills |
+| 5 | MISSING | Return a per-recommendation factor breakdown on `MentorMatchResponse` (e.g. "shared interest: ML; same major; 3 km away") to power the explanation card UI |
 
 #### 1.1.3 Messaging (5)
 
-| # | Status | Note |
+| # | Status | Plan |
 |---|---|---|
-| 1–4 | DONE | STOMP+REST, history, attachments (#245) |
-| 5 | PARTIAL | mentor↔mentor wiring (#284) |
+| 1–4 | DONE | STOMP + REST messaging, paginated history, and document/link attachments via `AttachmentController` (#245) |
+| 5 | PARTIAL | `ConversationKind` enum already supports mentor-to-mentor conversations; need to wire the entry point on web and mobile and confirm it works without an active mentorship requirement (#284) |
 
 #### 1.1.4 Scheduling (6)
 
-| # | Status | Note |
+| # | Status | Plan |
 |---|---|---|
-| 1 | DONE | weekly availability |
-| 2 | PARTIAL | needs Meeting entity (separate from AvailabilitySlot) |
-| 3, 4, 5, 6 | MISSING | confirmation/reminder notifications, reschedule flow, auto-terminate scheduler |
+| 1 | DONE | Mentor weekly availability is fully managed via `AvailabilityController` |
+| 2 | PARTIAL | Recurring meetings need a dedicated `Meeting` entity with concrete dates — the current `AvailabilitySlot` models only the weekly template, not actual scheduled meetings |
+| 3, 4 | MISSING | Send a confirmation notification on meeting create/accept and a reminder via a `@Scheduled` job (the `MEETING_REMINDER` enum value already exists) |
+| 5 | MISSING | Add a mentee reschedule-request flow: `POST /api/meetings/{id}/reschedule` with mentor approval |
+| 6 | MISSING | Add a daily `@Scheduled` sweep that auto-terminates active mentorships once `endDate < now` |
 
 #### 1.1.5 Tasks & Progress (8)
 
-| # | Status | Note |
+| # | Status | Plan |
 |---|---|---|
-| 6 | DONE | sharedGoal endpoint |
-| 1–5, 7, 8 | MISSING | Task + Milestone entities, submissions, feedback, progress aggregation, reminders (#248) |
+| 6 | DONE | Shared-goal field on `Mentorship` plus `PUT /api/mentorships/{id}/goal` for both parties |
+| 1–5 | MISSING | Build `Task` entity with deadlines, submission upload (reusing `AttachmentStorageService`), structured feedback fields, per-mentorship task history, and a progress aggregation endpoint (#248) |
+| 7 | MISSING | Build a `Milestone` entity tied to the mentorship with progress calculation across completed milestones |
+| 8 | MISSING | Add a deadline + milestone reminder scheduler with per-user opt-in preference |
 
 #### 1.1.6 Blog (4) — All MISSING
 
-Blog post + comment + like entities + `/api/blogs` CRUD + mentor profile integration (#283). **Final scope to be confirmed in the stakeholder meeting.**
+Build `BlogPost`, `BlogComment`, and `BlogLike` entities; expose `/api/blogs` CRUD with mentor-author authorization; integrate the published-posts list into the mentor public profile (#283). **Final scope confirmed in the stakeholder meeting.**
 
 #### 1.1.7–1.1.12 Communities (~60) — All MISSING
 
@@ -91,54 +97,56 @@ Final scope to be confirmed in the **stakeholder meeting** before last-week impl
 
 #### 1.2.1 Notifications (7)
 
-| # | Status | Note |
+| # | Status | Plan |
 |---|---|---|
-| 4, 5 | DONE | only-relevant-users, REQUEST_ACCEPTED |
-| 1, 2 | PARTIAL | in-app only; FCM dispatch missing |
-| 3, 6, 7 | MISSING | meeting reminders, REQUEST_SUBMITTED, task/milestone reminders + scheduler |
+| 4, 5 | DONE | Notifications are scoped to relevant users only; mentees receive a `REQUEST_ACCEPTED` notification when a mentor accepts their request |
+| 1, 2 | PARTIAL | In-app delivery via the notification event bus is in place; FCM (mobile) push dispatch is missing — the `User.deviceToken` field exists but no FCM SDK or send path |
+| 3 | MISSING | Add meeting confirmation/reminder dispatch alongside the new `Meeting` entity |
+| 6 | MISSING | Add the `REQUEST_SUBMITTED` enum value and dispatch on mentorship-request creation |
+| 7 | MISSING | Add `TASK_DEADLINE_REMINDER` and `MILESTONE_REMINDER` enum values plus the `@Scheduled` reminder job |
 
 #### 1.2.2 Profiles (5)
 
-Final scope to be confirmed in the **stakeholder meeting** (profile-content cluster).
+Final scope confirmed in the **stakeholder meeting** (profile-content cluster).
 
-| # | Status | Note |
+| # | Status | Plan |
 |---|---|---|
-| 1, 2 | DONE | background/goals/skills/interests, mentoring prefs |
-| 3 | PARTIAL | mentee visibility exists; add to mentor |
-| 4 | MISSING | depends on Blog |
-| 5 | MISSING | add `city` (+ optional lat/lng) to User |
+| 1, 2 | DONE | Background, goals, skills, interests, and mentoring preferences are all stored on the `Mentor`/`Mentee` entities and rendered on profile pages |
+| 3 | PARTIAL | `Mentee.profileVisibility` already exists; add an equivalent flag on `Mentor` and respect it in profile read endpoints |
+| 4 | MISSING | Once Blog ships, embed the mentor's published posts in the public profile response |
+| 5 | MISSING | Add `city` (and optional lat/lng) to `User`; surface it on profile cards and feed it into the recommendation proximity score |
 
 #### 1.2.3 Sign-Up & Authentication (8) — All DONE
 
-Registration, unique email, password validation, email verification, login/logout, JWT, error on bad credentials.
+Registration with real name/email/password, unique-email enforcement, password strength via `PasswordValidator`, email verification via `VerificationToken`, JWT-based login, error response on bad credentials, and stateless logout via JWT discard are all live.
 
 #### 1.2.4 Community API (5) — All MISSING
 
-Public read endpoints for posts/comments, scoped API tokens for moderation tools, API-key issuance for third-party integrations, rate limiting (shared with #252). Final scope in the stakeholder meeting.
+Build public read endpoints for posts and comments (e.g. `/api/v1/public/communities/{slug}/posts`), scoped API tokens that moderators can issue for automated tooling, an API-key issuance flow for third-party integrations subject to platform terms, and apply the rate-limiting middleware from #252. Final scope confirmed in the stakeholder meeting.
 
 #### 2.1 Availability (2)
 
-24/7: PARTIAL (production deploy + monitoring planned). Web + mobile: DONE.
+24/7 availability is **PARTIAL** — Docker Compose is in place for local/staging environments, but the production deployment plus monitoring (Prometheus/Grafana) are still planned by DevOps. Web + mobile access is **DONE** with both platforms in active development.
 
 #### 2.2 Security (8)
 
-| # | Status | Note |
+| # | Status | Plan |
 |---|---|---|
-| 1 | DONE | BCrypt |
-| 2 | PARTIAL | HTTPS at deploy layer |
-| 3 | MISSING | data export + delete + consent (GDPR/KVKK) |
-| 4 | MISSING | escalating temp-ban from `cancelCount` |
-| 5 | MISSING | rate limit (#252) + CAPTCHA + content heuristics |
-| 6 | MISSING | vote rate limit + rapid-sequential detector + sockpuppet check |
-| 7 | MISSING | device fingerprint + IP + email-domain checks at registration |
-| 8 | MISSING | time-window graph clustering on vote/post patterns |
+| 1 | DONE | Passwords are stored as BCrypt hashes |
+| 2 | PARTIAL | HTTPS termination at the deployment layer is planned; messages-at-rest are not encrypted in the database (acceptable per stakeholder discussion) |
+| 3 | MISSING | Add data-export and account-delete endpoints plus a consent flow at registration to comply with GDPR/KVKK |
+| 4 | MISSING | `Mentee.cancelCount` is already tracked; add a `bannedUntil` field and escalating-ban logic on cancel events |
+| 5 | MISSING | Apply rate limiting (#252), add a signup CAPTCHA, and run heuristic content checks (duplicate text, link density) on new posts |
+| 6 | MISSING | Per-user/IP vote rate limiting, rapid-sequential-vote detection, and a sockpuppet similarity check across newly-created accounts |
+| 7 | MISSING | Device-fingerprint, IP, and email-domain checks at registration cross-referenced against the active-bans table |
+| 8 | MISSING | Time-window graph clustering on vote/post patterns; flag clusters above a threshold for admin review |
 
 #### 2.3 Performance (5)
 
-| # | Status | Note |
+| # | Status | Plan |
 |---|---|---|
-| 1, 3 | DONE | event-driven notifications, basic rec processing |
-| 2, 4, 5 | UNVERIFIED | DevOps load tests pre-Final-Delivery |
+| 1, 3 | DONE | Notifications are dispatched event-driven well within the 5s budget; the recommendation pipeline analyzes user profiles and produces ranked suggestions |
+| 2, 4, 5 | UNVERIFIED | Concurrent session capacity, near-real-time feed updates, and high-volume content handling will be validated by DevOps load tests prior to Final Delivery |
 
 ### Pre-existing Bug Fixes (Lab 8 Backlog)
 
@@ -172,10 +180,8 @@ The Final Milestone plan ([wiki](https://github.com/bounswe/bounswe2026group7/wi
 16. **Anti-abuse hardening** — spam-bot, vote-manipulation, ban-evasion, coordinated-abuse detectors (2.2.5–2.2.8)
 17. **GDPR/KVKK compliance** — data-export + delete endpoints + consent UI
 18. **Lab 8 bug closures** — five fixes (#270–#274)
-19. **DevOps hardening** — production deploy, monitoring (Prometheus + Grafana), load testing for performance requirements 2.3.2 and 2.3.5
-
----
-
+19. **DevOps hardening** — production deploy, monitoring (Prometheus + Grafana), load testing for performance requirements 2.3.2 and 2.3.5---
+--
 ## Acceptance Testing Strategy
 
 Acceptance Testing Strategy
