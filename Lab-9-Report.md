@@ -385,7 +385,8 @@ To keep test runs deterministic and cheap, the bulk generators use a fixed `Fake
 | | _to be filled_ | _to be filled_ |
 | İbrahim Kayan | _to be filled_ | _to be filled_ |
 | | _to be filled_ | _to be filled_ |
-| Burak Ögüt | Reviewed all requirements against mobile implementation; categorized status as Completed / In Progress / Not Yet Implemented | — |
-| | Authored AT-05 (Mentorship Request Lifecycle) — 14-step end-to-end acceptance test covering request creation, duplicate prevention, surname anonymization, rejection, capacity enforcement, acceptance, and cross-platform notification | — |
-| | Contributed to Acceptance Testing Strategy and Data Strategy sections | — |
+| Burak Ögüt | Reviewed all requirements against the current mobile implementation and categorized their status as Completed, In Progress, or Not Yet Implemented | — |
+| | Authored AT-06 (Cross-Platform Messaging, Scheduling Reminders, and Notifications) — 14-step end-to-end acceptance test covering mentor–mentee messaging, mentor–mentor messaging, message history pagination, file/link attachments, push notifications, meeting reminder notifications, notification targeting, and 5-second delivery budget | — |
+| | Contributed to the Acceptance Testing Strategy and Data Strategy sections | — |
+
 
