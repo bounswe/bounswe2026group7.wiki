@@ -370,6 +370,166 @@ A new user (mentor or mentee) must be able to register, verify their email, log 
 | 9 | Attempt to log in again using the same correct credentials | Login is successful, confirming that the account remains active after logout | | Confirms account continuity after logout |
 | 10 | Attempt to log in using the correct email but an incorrect password | Login fails, and the system displays an invalid credentials error message | | Covers requirement 1.1.1.2.2; passwords should not be stored as plain text in the database |
 
+# Test 4 — Community Lifecycle Management
+
+**Author:** Mehmet Bora Sarıoğlu
+**Feature:** Communities
+**Name:** A community is created and operates through full posting, voting, feeds, anti-spam reputation gating, and visibility-aware membership lifecycle
+**ID:** AT-04
+
+## Description
+
+Verifies the end-to-end lifecycle of a community on the platform via the web application. Covers community creation with all three visibility modes (public, restricted, private), unique-URL generation, immutable community names, automatic moderator assignment of the creator, multimedia post creation (text, image, video, link, poll), post edit/delete/save/share, platform-wide rule enforcement, moderator-gated post approval and pinning, threaded commenting (create, reply, edit, delete), comment voting, comment awards, post upvoting and downvoting, separated post-reputation and comment-reputation accrual, anti-spam reputation gating, personalized home feed, platform-wide popular feed, community-specific feed, all five sort modes (hot, new, top, rising, controversial), near-real-time feed updates, restricted-community write gating, private-community read gating, moderator approval of membership requests, and leaving a community.
+
+## Prerequisites
+
+The following must hold before the teswlt begins. Each prerequisite is exact and verifiable.
+
+- The production web application is reachable at `<production server URL>` over HTTPS in a Chromium-based browser at the latest released version, with the latest backend deployment serving requests.
+- Five user accounts exist, are email-verified, can log in, are eligible to create communities per the platform's published role policy, and are independent (no membership relationships, no friend/follow relationships, no blocked relationships between any pair). Their credentials are known to the tester:
+  - **User A** — community creator, will become the first moderator of Backend Engineering Hub.
+  - **User B** — regular member, will create posts of all five types and be the upvote target for reputation accrual.
+  - **User C** — regular member, will comment, reply, vote, send awards, and request membership to the private community.
+  - **User D** — second creator, will create the Restricted Topic Hub and the Private Topic Hub.
+  - **User E** — newly created low-reputation account (zero post-reputation, zero comment-reputation), will trigger the anti-spam gating path.
+- No community currently exists with any of these names: `Backend Engineering Hub`, `Frontend Engineering Hub`, `Restricted Topic Hub`, `Private Topic Hub`. A read of the `communities` table (or the discovery page) confirms zero matching rows.
+- Each of User A, B, C, D, E has post-reputation = 0 and comment-reputation = 0 at the start of the test (User B's reputation will increase during the test).
+- A test image file `test-image.jpg` (JPEG, ≤ 5 MB, ≥ 800 × 600 px) is available on the test machine.
+- A test video file `test-video.mp4` (MP4 H.264, ≤ 50 MB, ≤ 60 seconds) is available on the test machine.
+- A reachable external URL `https://example.com/article-on-backend-engineering` resolves to a public web page.
+- The platform's published anti-spam threshold for low-reputation users is documented and is referenced as `THROTTLE_AT_N_POSTS` (the post count within a 60-second window after which the system throttles or routes to automod). For the test below, `THROTTLE_AT_N_POSTS = 3`; if the platform's actual configured value differs, substitute it in step 48.
+- The tester has read access to the database (or to an admin panel) sufficient to verify reputation scores, post statuses (`PENDING` / `APPROVED`), and membership rows when those fields are not directly surfaced in the user UI.
+- The browser session storage and cookies are cleared before the test begins so that no stale auth tokens are present.
+- The system clock on the test machine is synchronized to within 2 seconds of NTP, so that the 5-second real-time-update assertion in step 46 is meaningful.
+
+## Steps
+
+| # | Instruction | Expectation | Result | Notes |
+|---|---|---|---|---|
+| 1 | Open the web application in the browser and log in as **User A** using their email and password. | The home dashboard loads within 3 seconds. The navigation bar displays User A's first name. The "My Communities" section is empty (User A is not yet a member of any community). | | |
+| 2 | Navigate to the "Communities" section via the main navigation. | The communities discovery page loads. A "Create Community" button is visible. | | |
+| 3 | Click "Create Community". | A community-creation form is displayed with required fields **Name**, **Title**, **Description**, **Rules**, **Topic**, and **Visibility**. The Name field shows helper text indicating the name must be unique platform-wide and is **not editable** after creation. | | |
+| 4 | Enter Name = `Backend Engineering Hub`. | The Name field accepts the input with no validation error. | | |
+| 5 | Enter Title = `Backend Engineering Hub — A place to learn server-side development`. | The Title field accepts the input. | | |
+| 6 | Enter Description = `Discussions about backend frameworks, databases, distributed systems, and software architecture.` | The Description field accepts the input. | | |
+| 7 | Enter Rules = `1. Be respectful. 2. No off-topic content. 3. Cite sources for technical claims.` | The Rules field accepts the input. | | |
+| 8 | Select Topic = `Software Engineering` from the topic dropdown. | The Topic dropdown lists at least one non-empty category and accepts the selection. | | |
+| 9 | Select Visibility = `Public`. | The Visibility selector accepts `Public`. | | |
+| 10 | Click "Create". | A success toast is displayed. The browser navigates to the new community page at a URL of the form `<production server URL>/c/<slug>` where `<slug>` is uniquely derived from `Backend Engineering Hub` (e.g. `backend-engineering-hub`). The community page header displays Name, Title, Description, Rules, Topic, and Visibility = `Public` exactly as entered in steps 4–9. The Members section lists **User A** with role `Moderator`. | | |
+| 11 | On the community settings page, attempt to edit the Name field. | The Name field is read-only or disabled in the UI. Any direct API attempt to mutate the name returns HTTP 400, 403, or 409 and the stored name remains unchanged. | | |
+| 12 | Edit the Description to `Updated description text` and click Save. | The description update is accepted. The page now displays `Updated description text`. A page refresh persists the change. | | |
+| 13 | Open a second browser tab. Navigate to "Create Community" and submit the form with Name = `Backend Engineering Hub` and otherwise valid fields. | The submission is rejected with a clear inline error message stating the name is already in use. No second community with this name is created (the original community remains the only row with that name). | | |
+| 14 | In the second tab, change the Name to `Frontend Engineering Hub`, set Topic = `Frontend`, Visibility = `Public`, and submit the otherwise valid form. | A new community is created at a different unique URL `/c/frontend-engineering-hub`. Both communities now appear in the discovery page list. Close the second tab. | | |
+| 15 | Log out User A. Log in as **User B**. Navigate to the `Backend Engineering Hub` community via the discovery page. | The community page loads. A `Join` button is visible. User B is not in the member list. | | |
+| 16 | Click `Join`. | The join action completes within 2 seconds with no approval step. The button changes to `Leave` (or `Joined`). User B appears in the member list with role `Member`. | | |
+| 17 | Click `Create Post`, choose type `Text`, enter Title = `Welcome to backend engineering` and Body = `What are your favorite backend frameworks?`, then click `Submit`. | The post is published immediately. It appears at position 1 in the community feed when sorted by `New`. The post displays type `Text`, Title `Welcome to backend engineering`, Body matching the input, and author `User B`. | | |
+| 18 | On the post created in step 17, click `Edit`. Change the body to `What are your favorite backend frameworks in 2026?` and save. | The body updates to the new text. An `edited` indicator appears on the post. A page refresh persists the change. | | |
+| 19 | Click `Create Post`, choose type `Image`, upload `test-image.jpg`, enter Title = `My desk setup`, and submit. | The image post is created and the image renders inline in the feed at the post's preview area. Clicking it opens a full-size view. | | |
+| 20 | Click `Create Post`, choose type `Video`, upload `test-video.mp4`, enter Title = `5-minute Spring Boot intro`, and submit. | The video post is created. The video plays inline (or in a player overlay) when the play control is clicked. | | |
+| 21 | Click `Create Post`, choose type `Link`, paste URL = `https://example.com/article-on-backend-engineering`, enter Title = `Useful backend article`, and submit. | The link post is created. The post displays the URL as a clickable link that opens the URL in a new tab when clicked. | | |
+| 22 | Click `Create Post`, choose type `Poll`, enter Question = `Best backend language?` and Options = `Java`, `Go`, `Python`, `Rust`, then submit. | The poll post is created. The post displays the question and four selectable options. | | |
+| 23 | Click `Create Post`, choose type `Text`, leave both Title and Body empty, and click `Submit`. | The submission is rejected with inline validation errors on the empty fields. The HTTP response is 400. No new post is created (verify by checking the feed contains no empty post). | | |
+| 24 | On the Text post created in step 17, click `Save` (or `Bookmark`). | The post is added to User B's saved/bookmarks list. Navigating to `My Profile > Saved` displays the saved post. | | |
+| 25 | On the Text post created in step 17, click `Share`. | A shareable URL is generated and either copied to the clipboard or displayed in a modal. The URL has the form `<production server URL>/c/backend-engineering-hub/posts/<post id>` and resolves to the post when opened in a new tab. | | |
+| 26 | On the Image post created in step 19, click `Delete` and confirm. | The post is removed from the community feed within 2 seconds. A page refresh does not bring it back. The post no longer appears in any feed (home, popular, community-specific). | | |
+| 27 | Log out User B. Log in as **User C**. Navigate to `Backend Engineering Hub` and click `Join`. | User C is added to the member list with role `Member`. | | |
+| 28 | On User B's Text post (the one from step 17), click `Comment`, enter `Spring Boot for me.`, and submit. | The comment is posted and appears under the post within 2 seconds. The comment author is User C. | | |
+| 29 | On the comment created in step 28, click `Reply`, enter `Why not Quarkus?`, and submit. | The reply is nested visually under the parent comment. The reply author is User C. | | |
+| 30 | On the reply created in step 29, click `Edit`. Change the text to `Why not Quarkus or Micronaut?` and save. | The reply text is updated. An `edited` indicator appears. A page refresh persists the change. | | |
+| 31 | On the reply, click `Delete` and confirm. | The reply is removed from the thread within 2 seconds. A page refresh does not bring it back. | | |
+| 32 | On User B's Text post, click the upvote control. | The post's net vote count increases by exactly 1 from its previous value. The upvote control reflects the active state. The change is persisted (a page refresh shows the same vote count). User B's post-reputation, as displayed on User B's profile or read from the database, is greater than its value before this step. | | |
+| 33 | On User B's Link post (from step 21), click the downvote control. | The post's net vote count decreases by exactly 1 from its previous value. The downvote control reflects the active state. | | |
+| 34 | On the comment created in step 28 (`Spring Boot for me.`), click the upvote control. | The comment's net vote count increases by exactly 1. User B's comment-reputation, as displayed on User B's profile or read from the database, is greater than its value before this step. | | |
+| 35 | On the same comment, click `Send Award` and select any available award type. Confirm. | An award icon appears on the comment. The comment shows it has received 1 award (or more, if awarded previously). | | |
+| 36 | Open `User B's public profile`. | The profile displays **two distinct reputation values**: a `Post Reputation` field with a value greater than 0 (from the upvote in step 32) and a `Comment Reputation` field with a value greater than 0 (from the upvote in step 34). The two values are displayed as separate fields and are **not summed** into a single combined reputation. | | |
+| 37 | Navigate to `Home Feed`. | The feed lists posts only from communities User C is a member of (Backend Engineering Hub). No posts from `Frontend Engineering Hub` (which User C has not joined) appear. Posts are ordered by recent activity and engagement. | | |
+| 38 | Navigate to `Popular Feed`. | The feed lists high-vote posts from across the entire platform regardless of membership. The feed includes posts from communities User C has not joined, if those communities contain high-vote posts. | | |
+| 39 | Navigate to `Backend Engineering Hub`'s community feed. | Only posts in `Backend Engineering Hub` are listed. No posts from `Frontend Engineering Hub` appear. | | |
+| 40 | In the community feed, switch the sort mode to `Hot`. | Posts are re-ordered. The post at position 1 has higher hot-score (a function of vote count and recency) than every post at a lower position. | | |
+| 41 | Switch the sort mode to `New`. | Posts are re-ordered strictly by descending creation timestamp: the post at position 1 has the most recent `createdAt`, and each subsequent post has a `createdAt` less than or equal to the one above it. | | |
+| 42 | Switch the sort mode to `Top`. | Posts are re-ordered strictly by descending net vote count over the all-time period. The post at position 1 has the highest net votes; each subsequent post has a value less than or equal to the one above it. | | |
+| 43 | Switch the sort mode to `Rising`. | Posts are re-ordered to surface recently-created posts that are accumulating votes quickly (a function of votes per unit time since creation). The order differs from both `New` and `Top`. | | |
+| 44 | Switch the sort mode to `Controversial`. | Posts are re-ordered to surface posts with high vote volume and a near-equal upvote/downvote ratio (a function of total votes and the absolute distance of the upvote ratio from 0.5). | | |
+| 45 | Open two browser windows side by side. In window 1, log in as User B. In window 2, remain logged in as User C. Both windows navigate to `Backend Engineering Hub` community feed sorted by `New`. | Both windows display identical content at the moment they finish loading. | | |
+| 46 | In window 1 (User B), create a new Text post titled `Real-time test` with body `Verifying near-real-time feed updates.` and submit. | Within 5 seconds and **without any manual refresh in window 2**, the new `Real-time test` post appears at position 1 of the community feed in window 2 (User C). | | |
+| 47 | Log out User B. Log in as **User E** (the new low-reputation account). Join `Backend Engineering Hub`. | User E is added to the member list with role `Member` and a confirmed reputation of 0 across both post-reputation and comment-reputation. | | |
+| 48 | As User E, attempt to create 5 Text posts within 60 seconds. In a separate browser window, as User B (high reputation from step 32), attempt to create 5 Text posts within 60 seconds. | After User E's `THROTTLE_AT_N_POSTS`-th post (3rd, per prereqs), subsequent posts in the 60-second window are either (a) rejected with HTTP 429, or (b) created with status `PENDING` and routed to the automod approval queue rather than published immediately. User B's 5 posts all publish immediately with status `APPROVED` (no throttle). The two users' observable behavior differs, demonstrating reputation-based gating. | | |
+| 49 | Log in as **User A**. Open the Backend Engineering Hub `Settings` and enable `Require post approval before publishing`. Save. | The setting is persisted (visible after page refresh). The community now displays a banner indicating posts require approval. | | |
+| 50 | Log out User A. Log in as User B. In `Backend Engineering Hub`, create a new Text post titled `Approval gate test`. | The post is submitted with status `PENDING`. The post is **not** visible in the public community feed for any user (verify by checking the feed as User C). The submission UI confirms the post is awaiting moderator approval. | | |
+| 51 | Log in as User A. Open the moderator approval queue for `Backend Engineering Hub` and approve User B's pending `Approval gate test` post. | The post status transitions from `PENDING` to `APPROVED`. The post appears in the public community feed within 5 seconds. | | |
+| 52 | As User A, on the now-approved `Approval gate test` post, click `Pin`. | The post receives a visible pin indicator. The post appears at position 1 of the community feed regardless of which sort mode (`Hot`, `New`, `Top`, `Rising`, `Controversial`) is selected. | | |
+| 53 | As User A, return to community Settings and disable `Require post approval before publishing`. Save. | The setting is reverted. New posts no longer require approval. | | |
+| 54 | Log out User A. Log in as **User D**. Create a community with Name = `Restricted Topic Hub`, Title = `Restricted Topic Hub — Approved Discussion`, Description = `For approved members to post about restricted topics.`, Rules = `Members must be approved to post.`, Topic = `Software Engineering`, Visibility = `Restricted`. Submit. | The community is created at `/c/restricted-topic-hub`. User D is listed as the first Moderator. The visibility badge on the page reads `Restricted`. | | |
+| 55 | Log out User D. Log in as User B. Navigate to `/c/restricted-topic-hub` directly. | The community page loads with full visibility of name, title, description, rules, and any existing posts. The `Create Post` UI is hidden or disabled, and instead a `Request Membership` button is shown. | | |
+| 56 | As User B, click `Request Membership`. | The membership request is submitted. User B's membership status is set to `Pending`. | | |
+| 57 | Log in as User D. Open the membership request queue for `Restricted Topic Hub` and approve User B. | User B's status transitions to `Approved Member`. | | |
+| 58 | Log in as User B. In `Restricted Topic Hub`, create a Text post titled `First approved post`. | The post is published successfully (status `APPROVED`) and appears in the community feed. | | |
+| 59 | Log in as User D. Create a community with Name = `Private Topic Hub`, Title = `Private Topic Hub — Members Only`, Description = `Private community for approved members only.`, Rules = `Members only.`, Topic = `Software Engineering`, Visibility = `Private`. Submit. | The community is created at `/c/private-topic-hub`. User D is listed as the first Moderator. The visibility badge reads `Private`. | | |
+| 60 | Log out User D. Log in as User C. Navigate to `/c/private-topic-hub` directly. | Access is denied: the page returns HTTP 403 (or shows a "Members only" page). The community's name, description, rules, and posts are **not** revealed to User C in the response. | | |
+| 61 | As User C, click the `Request Membership` button (which may appear on the access-denied page or via a discovery flow). | The request is submitted. User C's membership status for `Private Topic Hub` is `Pending`. | | |
+| 62 | Log in as User D. Open the membership request queue for `Private Topic Hub` and approve User C. | User C's status transitions to `Approved Member`. | | |
+| 63 | Log in as User C. Navigate to `/c/private-topic-hub`. | The community page now loads with full visibility of name, title, description, rules, and posts. | | |
+| 64 | Log in as User A. Open `Backend Engineering Hub`, click `Leave Community`, and confirm. | User A is removed from the member list of `Backend Engineering Hub` within 2 seconds. The community itself remains. A page refresh confirms User A is no longer listed. | | |
+
+## Requirement IDs covered
+
+1.1.7.1.1, 1.1.7.1.2, 1.1.7.1.3, 1.1.7.1.4, 1.1.7.1.5, 1.1.7.1.6, 1.1.7.1.7, 1.1.7.1.8, 1.1.7.1.9, 1.1.7.1.10, 1.1.7.1.11, 1.1.7.1.12, 1.1.7.1.13, 1.1.7.1.14, 1.1.7.1.15, 1.1.7.1.16, 1.1.8.1.1, 1.1.8.1.2, 1.1.8.1.3, 1.1.8.1.4, 1.1.8.1.5, 1.1.8.1.6, 1.1.8.1.7, 1.1.8.1.8, 1.1.8.1.9, 1.1.8.1.10, 1.1.8.1.11, 1.1.8.1.12, 1.1.8.1.13, 1.1.8.2.1, 1.1.8.2.2, 1.1.8.2.3, 1.1.8.2.4, 1.1.8.2.5, 1.1.8.2.6, 1.1.9.1, 1.1.9.2, 1.1.9.3, 1.1.9.4, 1.1.9.5, 1.1.9.6, 1.1.10.1, 1.1.10.2, 1.1.10.3, 1.1.10.4, 1.1.10.5, 2.3.4
+
+**Total: 47 requirements**
+
+## Step-to-requirement traceability
+
+| Requirement | Step(s) |
+|---|---|
+| 1.1.7.1.1 Eligible users create communities | 10 |
+| 1.1.7.1.2 Unique community name | 4, 13 |
+| 1.1.7.1.3 Title required | 5 |
+| 1.1.7.1.4 Description required | 6 |
+| 1.1.7.1.5 Rules required | 7 |
+| 1.1.7.1.6 Topic required | 8 |
+| 1.1.7.1.7 Visibility public/restricted/private | 9, 54, 59 |
+| 1.1.7.1.8 Unique URL per community | 10, 14 |
+| 1.1.7.1.9 Names unique platform-wide | 13 |
+| 1.1.7.1.10 Names not editable after creation | 11 |
+| 1.1.7.1.11 Creator becomes first moderator | 10, 54, 59 |
+| 1.1.7.1.12 Public communities joinable without approval | 16 |
+| 1.1.7.1.13 Users can leave communities | 64 |
+| 1.1.7.1.14 Restricted: public read, mod-approved write | 55, 56, 57, 58 |
+| 1.1.7.1.15 Private: mod-approved read+write | 60, 61, 62, 63 |
+| 1.1.7.1.16 Mods approve/reject membership | 57, 62 |
+| 1.1.8.1.1 Create posts if rules allow | 17 |
+| 1.1.8.1.2 Text posts | 17 |
+| 1.1.8.1.3 Image posts | 19 |
+| 1.1.8.1.4 Video posts | 20 |
+| 1.1.8.1.5 Link posts | 21 |
+| 1.1.8.1.6 Poll posts | 22 |
+| 1.1.8.1.7 Edit own posts | 18 |
+| 1.1.8.1.8 Delete own posts | 26 |
+| 1.1.8.1.9 Share posts | 25 |
+| 1.1.8.1.10 Save/bookmark posts | 24 |
+| 1.1.8.1.11 Enforce platform + community rules pre-publish | 23 |
+| 1.1.8.1.12 Mod-approved posts | 49, 50, 51 |
+| 1.1.8.1.13 Mod pin posts | 52 |
+| 1.1.8.2.1 Comment on posts | 28 |
+| 1.1.8.2.2 Reply to comments | 29 |
+| 1.1.8.2.3 Edit own comments | 30 |
+| 1.1.8.2.4 Delete own comments | 31 |
+| 1.1.8.2.5 Up/downvote comments | 34 |
+| 1.1.8.2.6 Awards on comments | 35 |
+| 1.1.9.1 Upvote posts | 32 |
+| 1.1.9.2 Downvote posts | 33 |
+| 1.1.9.3 Visibility ranking by votes | 40, 42 |
+| 1.1.9.4 User reputation from upvotes | 32, 34, 36 |
+| 1.1.9.5 Separate post-reputation and comment-reputation | 36 |
+| 1.1.9.6 Reputation as anti-spam signal | 48 |
+| 1.1.10.1 Personalized home feed | 37 |
+| 1.1.10.2 Platform-wide popular feed | 38 |
+| 1.1.10.3 Community-specific feed | 39 |
+| 1.1.10.4 Sort modes hot/new/top/rising/controversial | 40, 41, 42, 43, 44 |
+| 1.1.10.5 Ranking factors: votes, engagement, freshness, subscriptions | 37, 40, 43 |
+| 2.3.4 Community feed near-real-time | 46 |
+
+
 ### Test 5
 
 **Author:** İbrahim Kayan  
