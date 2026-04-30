@@ -678,11 +678,8 @@ The following must hold before the teswlt begins. Each prerequisite is exact and
 | Name | Task | Linked Issue |
 |------|------|--------------|
 | Mehmet Bora Sarıoğlu | Wrote the Requirements Review, designed all seven Acceptance Tests with full requirement coverage, authored AT-04 (Community Lifecycle Management), and reviewed the Data Strategy and Acceptance Testing Strategy sections. | [#310](https://github.com/bounswe/bounswe2026group7/issues/310) |
-| | _to be filled_ | _to be filled_ |
-| Amin Abu-Hilga | _to be filled_ | _to be filled_ |
-| | _to be filled_ | _to be filled_ |
+| Amin Abu-Hilga | Authored AT-07 (Non-functional Posture) covering the public Community API, security defenses, GDPR/KVKK compliance, and platform performance under load — 15 requirements total. | [#310](https://github.com/bounswe/bounswe2026group7/issues/310) |
 | Övgü Su Afşar |Scenario 1 — User Registration, Login, Logout, and Profile Management**. This contribution includes defining the test purpose, selecting the covered requirements, specifying preconditions and test data, and writing the step-by-step acceptance test case in the required format.| - |
-| | _to be filled_ | _to be filled_ |
 | Muhammet Sami Çakmak | Authored AT-01 (User Onboarding & Authentication) — a 9-step acceptance test covering registration, email uniqueness, password recovery, login/logout workflows, and role-specific profile configuration (covering 16 requirements). | — |
 | | Contributed to the Acceptance Testing Strategy section, defining the test structure, E2E testing approach using Playwright, and core acceptance criteria. | — |
 | Beratcan Doğan | Wrote Acceptance Test AT-04 (Mentor Discovery and Matching), covering the mentee discovery flow: browsing mentors, keyword search, filtering, matching, ranked results, and profile viewing. | _to be filled_ |
