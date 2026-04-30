@@ -280,6 +280,7 @@ In addition to bulk synthetic data, we will create a small number of hand-crafte
 | | _to be filled_ | _to be filled_ |
 | İbrahim Kayan | _to be filled_ | _to be filled_ |
 | | _to be filled_ | _to be filled_ |
-| Burak Ögüt | 
- | _to be filled_ |
-| | _to be filled_ | _to be filled_ |
+| Burak Ögüt | Reviewed all requirements against mobile implementation; categorized status as Completed / In Progress / Not Yet Implemented | — |
+| | Authored AT-05 (Mentorship Request Lifecycle) — 14-step end-to-end acceptance test covering request creation, duplicate prevention, surname anonymization, rejection, capacity enforcement, acceptance, and cross-platform notification | — |
+| | Contributed to Acceptance Testing Strategy and Data Strategy sections | — |
+
