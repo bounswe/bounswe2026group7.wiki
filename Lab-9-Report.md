@@ -252,6 +252,43 @@ To keep test runs deterministic and cheap, the bulk generators use a fixed `Fake
 
 ## Example Acceptance Tests
 
+### Test 1 — User Registration, Login, Logout, and Profile Management
+**Author:** Övgü Su Afşar
+
+**Feature**: Authentication & Profile Management
+
+**Name**: User registration, login, logout, and profile management
+
+**ID**: AT-01
+
+**Description**: Verifies that a new user can register with valid information, log in with the created account, update profile information according to the selected role, log out successfully, and receive an error when attempting to log in with incorrect credentials.
+
+**Prerequisite**: The application is running, and the user does not already have an account with the same email address.
+
+**Test Data**:
+- Name: Ayşe Demir
+- Email: ayse.demir@test.com
+- Password: ValidPass123
+- Role: Mentee
+- Interests: Data Science, Career Planning
+- Background: Industrial Engineering student
+- Location: Istanbul
+
+| # | Instruction | Expectation | Result | Notes |
+|---|-------------|-------------|--------|-------|
+| 1 | Navigate to the registration page | The registration screen is displayed with fields for name, email, password, role, and profile-related information | | |
+| 2 | Enter a real name, unique email, valid password, role, interests, goals, background, and location | The system accepts all valid input values without validation errors | | |
+| 3 | Submit the registration form | The user account is created successfully, and the system stores the new user with a unique email address | | |
+| 4 | Navigate to the login page and log in using the registered email and password | Login is successful, and the user is redirected to the authenticated area of the application | | |
+| 5 | Open the profile page | The profile screen is displayed with the current user information | | |
+| 6 | Edit profile fields such as bio, goals, skills, interests, visibility, and location | The system allows the user to modify the editable profile fields | | |
+| 7 | Save the updated profile information | The profile changes are stored successfully and remain visible after refresh or revisit | | |
+| 8 | Log out from the application | The current session is terminated successfully, and the user is redirected out of the authenticated area | | |
+| 9 | Attempt to log in again using the same correct credentials | Login is successful, confirming that the account remains active after logout | | |
+| 10 | Attempt to log in using the correct email but an incorrect password | Login fails, and the system displays an invalid credentials error message | | Passwords should not be stored as plain text in the database |
+
+
+
 ### Test 2 — Password Recovery
 **Author:** Muhammet Sami Çakmak
 
