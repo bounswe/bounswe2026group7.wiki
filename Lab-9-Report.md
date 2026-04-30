@@ -181,6 +181,9 @@ The Final Milestone plan ([wiki](https://github.com/bounswe/bounswe2026group7/wi
 17. **GDPR/KVKK compliance** — data-export + delete endpoints + consent UI
 18. **Lab 8 bug closures** — five fixes (#270–#274)
 19. **DevOps hardening** — production deploy, monitoring (Prometheus + Grafana), load testing for performance requirements 2.3.2 and 2.3.5---
+
+As part of executing this plan, we will **update the deadlines and descriptions of the relevant GitHub issues** (#137, #243, #248–#292) to reflect the expanded final scope and the new phase sequencing, and we will **open new issues** for the community phases (1.1.7–1.1.12), the public Community API (1.2.4), the anti-abuse detectors (2.2.5–2.2.8), and GDPR/KVKK compliance work so that every wiki requirement is tracked against a concrete issue with an owner and a target date.
+
 --
 ## Acceptance Testing Strategy
 
@@ -207,6 +210,8 @@ Acceptance Testing Strategy
 - State Persistence and Integrity: System data must be persistent and accurate; the correct data must be displayed consistently across page reloads and different user sessions without data corruption.
 - Zero Critical Regression: New updates or features must not break previously accepted and working workflows, which will be verified continuously.
 - Stakeholder Meetings: We will conduct meetings with stakeholders to demonstrate the implemented features, gather direct feedback, and verify whether the delivered system truly aligns with their initial expectations and desired goals.
+
+
 
 ---
 
