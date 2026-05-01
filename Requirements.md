@@ -114,9 +114,11 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.4.4** The system shall send meeting reminders before scheduled meetings.
 
-**1.1.4.5** Mentees shall be able to request rescheduling of meetings.
+**1.1.4.5** Mentors and mentees shall be able to request rescheduling of meetings.
 
 **1.1.4.6** The connection between mentor and mentee shall be terminated automatically when the set duration ends.
+
+**1.1.4.7** Mentors shall be able to cancel meetings.
 
 ### **1.1.5 Task & Progress Management**
 
