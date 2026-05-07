@@ -34,7 +34,7 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.1.1.13** Mentees shall be able to report mentors by specifying a problem for admin investigation.
 
-**1.1.1.1.14** Mentees shall be able to view a list of their active and past mentorships.
+**1.1.1.1.14** Mentees shall be able to create posts in the social feed.
 
 #### **1.1.1.2 Mentors**
 
@@ -67,8 +67,6 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 **1.1.1.2.14** Mentors shall be able to end the mentorship earlier than the set duration once the defined goal is reached.
 
 **1.1.1.2.15** Mentors shall be able to publish blog posts or articles to share their expertise and experiences.
-
-**1.1.1.2.16** Mentors shall be able to view a list of their active and past mentorships.
 
 #### **1.1.1.3 Admins**
 
@@ -110,57 +108,35 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 ### **1.1.4 Scheduling**
 
-**1.1.4.1** Mentors shall be able to define weekly availability.  
+**1.1.4.1** Mentors shall be able to define weekly availability.
 
-**1.1.4.2** Mentors shall be able to create recurring weekly meetings.  
+**1.1.4.2** Mentors shall be able to create recurring weekly meetings.
 
-**1.1.4.3** Mentors shall be able to create one-time meetings at arbitrary dates and times.  
+**1.1.4.3** The system shall send meeting reminders before scheduled meetings.
 
-**1.1.4.4** Mentors shall be able to provide an external meeting link (e.g., Google Meet, Zoom) when creating a meeting.
+**1.1.4.4** Mentors and mentees shall be able to request rescheduling of meetings.
 
-**1.1.4.5** The system shall display the meeting link in the meeting details view for mentors and mentees.
+**1.1.4.5** The connection between mentor and mentee shall be terminated automatically when the set duration ends.
 
-**1.1.4.6** The system shall send a meeting confirmation request to the mentee when a mentor schedules a meeting.  
-
-**1.1.4.7** The system shall notify the mentor if the mentee declines or does not confirm within a defined time window.  
-
-**1.1.4.8** The system shall send meeting reminders before scheduled meetings.  
-
-**1.1.4.9** Mentors and mentees shall be able to request rescheduling of meetings; the other party shall approve or reject the request.  
-
-**1.1.4.10** The connection between mentor and mentee shall be terminated automatically when the set duration ends.  
-
-**1.1.4.11** Mentors shall be able to cancel meetings.  
-
+**1.1.4.6** Mentors shall be able to cancel meetings.
 
 ### **1.1.5 Task & Progress Management**
 
-**1.1.5.1** Mentors shall be able to assign tasks with deadlines.  
+**1.1.5.1** Mentors shall be able to assign tasks with deadlines.
 
-**1.1.5.2** Mentees shall be able to upload task submissions.  
+**1.1.5.2** Mentees shall be able to upload task submissions.
 
-**1.1.5.3** Mentors shall be able to provide structured feedback.  
+**1.1.5.3** Mentors shall be able to provide structured feedback.
 
-**1.1.5.4** The system shall maintain task history for each mentorship relationship.  
+**1.1.5.4** The system shall maintain task history for each mentorship relationship.
 
-**1.1.5.5** The system shall track mentorship progress over time based on completed tasks, milestones, and assignment submissions.  
+**1.1.5.5** The system shall track mentorship progress over time based on completed tasks, milestones, and assignment submissions.
 
-**1.1.5.6** Mentors and mentees must define a goal together after matching and acceptance.  
+**1.1.5.6** Mentors and mentees must define a goal together after matching and acceptance.
 
-**1.1.5.7** The system shall support milestones within a mentorship that break down the overall goal into trackable stages.  
+**1.1.5.7** The system shall support milestones within a mentorship that break down the overall goal into trackable stages.
 
-**1.1.5.8** The system shall offer to send reminder notifications to mentors and mentees about pending tasks and upcoming milestones.  
-
-**1.1.5.9** The system shall provide a mentorship timeline with start and end dates and a current date indicator.  
-
-**1.1.5.10** The system shall display milestones, meetings, and task deadlines on the mentorship timeline.  
-
-**1.1.5.11** The system shall add new meetings and tasks to the timeline automatically when they are created.  
-
-**1.1.5.12** Only mentors shall be able to create, edit, or delete milestones.  
-
-**1.1.5.13** Users shall be able to select timeline items (meeting, task, milestone) to view details.  
-
+**1.1.5.8** The system shall offer to send reminder notifications to mentors and mentees about pending tasks and upcoming milestones.
 
 ### **1.1.6 Blog & Content**
 
@@ -172,160 +148,33 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.6.4** Mentor profiles shall display a list of their published blog posts.
 
-### **1.1.7 Communities**
+### **1.1.7 Reporting**
 
-#### **1.1.7.1 Community Creation & Membership**
+**1.1.7.1** Users shall be able to report posts.
 
-**1.1.7.1.1** Eligible users shall be able to create community groups based on topics, industries, interests, or mentoring domains.
+**1.1.7.2** Users shall be able to report comments.
 
-**1.1.7.1.2** The system shall require community creators to define a unique community name.
+**1.1.7.3** Users shall be able to report private messages.
 
-**1.1.7.1.3** The system shall require community creators to define a community title.
+**1.1.7.4** Reports shall be routed to platform admins for review.
 
-**1.1.7.1.4** The system shall require community creators to provide a community description.
+### **1.1.8 Social Feed**
 
-**1.1.7.1.5** The system shall require community creators to define community rules.
+**1.1.8.1** Both mentors and mentees shall be able to create posts in the social feed.
 
-**1.1.7.1.6** The system shall require community creators to assign a topic or category to the community.
+**1.1.8.2** Feed posts shall support text content and hashtag tagging.
 
-**1.1.7.1.7** Community creators shall be able to define community visibility as public, restricted, or private.
+**1.1.8.3** The system shall provide a personalized "For You" feed tab with algorithmically recommended posts based on the user's interests, goals, and interaction history.
 
-**1.1.7.1.8** The system shall generate a unique URL for each community.
+**1.1.8.4** The system shall provide a "Following" feed tab displaying posts from users the viewer is connected with.
 
-**1.1.7.1.9** Community names shall be unique across the platform.
+**1.1.8.5** Users shall be able to like feed posts.
 
-**1.1.7.1.10** Community names shall not be editable after creation.
+**1.1.8.6** Users shall be able to comment on feed posts.
 
-**1.1.7.1.11** Users who create communities shall automatically become the first moderator of that community.
+**1.1.8.7** Users shall be able to search for feed posts using keywords and hashtags.
 
-**1.1.7.1.12** Users shall be able to join public communities without approval.
-
-**1.1.7.1.13** Users shall be able to leave communities they have joined.
-
-**1.1.7.1.14** Restricted communities shall allow public viewing but require moderator approval for posting or commenting.
-
-**1.1.7.1.15** Private communities shall restrict both viewing and participation to approved members only.
-
-**1.1.7.1.16** Community moderators shall be able to approve or reject membership requests for restricted and private communities.
-
-
-### **1.1.8 Community Content**
-
-#### **1.1.8.1 Posts**
-
-**1.1.8.1.1** Users shall be able to create posts within communities if permitted by community rules.
-
-**1.1.8.1.2** Users shall be able to create text posts within communities.
-
-**1.1.8.1.3** Users shall be able to create image posts within communities.
-
-**1.1.8.1.4** Users shall be able to create video posts within communities.
-
-**1.1.8.1.5** Users shall be able to create link posts within communities.
-
-**1.1.8.1.6** Users shall be able to create poll posts within communities.
-
-**1.1.8.1.7** Users shall be able to edit their own posts.
-
-**1.1.8.1.8** Users shall be able to delete their own posts.
-
-**1.1.8.1.9** Users shall be able to share community posts.
-
-**1.1.8.1.10** Users shall be able to save/bookmark community posts.
-
-**1.1.8.1.11** The system shall enforce both platform-wide rules and community-specific rules before allowing content publication.
-
-**1.1.8.1.12** Community moderators shall be able to require post approval before content becomes publicly visible.
-
-**1.1.8.1.13** Community moderators shall be able to pin important posts.
-
-#### **1.1.8.2 Comments**
-
-**1.1.8.2.1** Users shall be able to comment on community posts.
-
-**1.1.8.2.2** Users shall be able to reply to comments.
-
-**1.1.8.2.3** Users shall be able to edit their own comments.
-
-**1.1.8.2.4** Users shall be able to delete their own comments.
-
-**1.1.8.2.5** Users shall be able to upvote or downvote comments.
-
-**1.1.8.2.6** Users shall be able to send awards to comments where applicable.
-
-### **1.1.9 Community Voting & Reputation**
-
-**1.1.9.1** Users shall be able to upvote community posts.
-
-**1.1.9.2** Users shall be able to downvote community posts.
-
-**1.1.9.3** The system shall calculate content visibility based on voting activity.
-
-**1.1.9.4** The platform shall maintain user reputation scores based on received upvotes.
-
-**1.1.9.5** The platform shall maintain separate post reputation and comment reputation metrics.
-
-**1.1.9.6** The system shall use reputation metrics as anti-spam and trust indicators where necessary.
-
-### **1.1.10 Community Feed & Discovery**
-
-**1.1.10.1** The system shall provide personalized home feeds based on joined communities and user interactions.
-
-**1.1.10.2** The system shall provide platform-wide popular content feeds.
-
-**1.1.10.3** The system shall provide community-specific feeds.
-
-**1.1.10.4** Users shall be able to sort content by hot, new, top, rising, and controversial categories.
-
-**1.1.10.5** Feed ranking shall consider voting activity, engagement levels, content freshness, and user subscriptions.
-
-### **1.1.11 Community Moderation**
-
-#### **1.1.11.1 Moderator Management**
-
-**1.1.11.1.1** Community moderators shall be able to invite additional moderators.
-
-**1.1.11.1.2** Community moderators shall be able to remove posts.
-
-**1.1.11.1.3** Community moderators shall be able to remove comments.
-
-**1.1.11.1.4** Community moderators shall be able to ban users from participating in communities.
-
-**1.1.11.1.5** Community moderators shall be able to mute users temporarily.
-
-#### **1.1.11.2 Automated Moderation**
-
-**1.1.11.2.1** Community moderators shall be able to configure automated moderation tools.
-
-**1.1.11.2.2** Automated moderation tools shall be able to detect spam content.
-
-**1.1.11.2.3** Automated moderation tools shall be able to filter prohibited keywords.
-
-**1.1.11.2.4** Automated moderation tools shall be able to enforce content tagging or flair requirements.
-
-**1.1.11.2.5** Automated moderation tools shall be able to flag suspicious activity for moderator review.
-
-#### **1.1.11.3 Administrative Oversight**
-
-**1.1.11.3.1** Admin users shall be able to remove communities that repeatedly violate platform policies.
-
-**1.1.11.3.2** Admin users shall be able to remove illegal, harmful, or prohibited content.
-
-**1.1.11.3.3** Admin users shall be able to replace inactive community moderators when necessary.
-
-**1.1.11.3.4** Admin users shall maintain ultimate authority over all communities on the platform.
-
-### **1.1.12 Community Reporting**
-
-**1.1.12.1** Users shall be able to report community posts.
-
-**1.1.12.2** Users shall be able to report comments.
-
-**1.1.12.3** Users shall be able to report private messages.
-
-**1.1.12.4** Users shall be able to report communities.
-
-**1.1.12.5** Reports shall be routed to community moderators or platform admins depending on the violation type.
+**1.1.8.8** When creating a feed post, users shall be able to select topic tags or hashtags to categorize their post.
 
 ## **1.2 System Requirements**
 
@@ -375,19 +224,6 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.2.3.8** Users shall be able to log out of the system.
 
-### **1.2.4 Community API & Integrations** (Optional)
-
-**1.2.4.1** The platform may provide APIs for retrieving community posts.
-
-**1.2.4.2** The platform may provide APIs for retrieving comments.
-
-**1.2.4.3** The platform may provide APIs for moderation tools.
-
-**1.2.4.4** The platform may support third-party integrations subject to platform policies.
-
-**1.2.4.5** API access may be rate-limited.
-
-
 # **2. Non-Functional Requirements**
 
 ## **2.1 Availability**
@@ -408,12 +244,6 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **2.2.5** The system shall detect spam bots.
 
-**2.2.6** The system shall detect vote manipulation attempts.
-
-**2.2.7** The system shall detect ban evasion attempts.
-
-**2.2.8** The system shall detect coordinated abuse behavior.
-
 ## **2.3 Performance**
 
 **2.3.1** The system shall deliver notifications within 5 seconds of triggering events.
@@ -422,6 +252,4 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **2.3.3** The recommendation system shall utilize data processing to analyze user profiles and generate relevant and diverse mentor suggestions.
 
-**2.3.4** Community feed updates shall be reflected to users in near real-time.
-
-**2.3.5** The platform shall support high volumes of concurrent content creation, voting, and commenting activities without performance degradation.
+**2.3.4** Social feed updates shall be reflected to users in near real-time.
