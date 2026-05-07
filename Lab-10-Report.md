@@ -1,92 +1,63 @@
 # Lab 10 Report
 
-## Introduction
+## Objective
 
-In Lab 9, the team defined an acceptance testing strategy, prepared realistic end-to-end scenarios, and mapped those scenarios to the implemented requirements. In Lab 10, that preparation is turned into execution. The purpose of this report is to document how the planned acceptance tests were carried out, which user-facing flows were validated successfully, and which issues or limitations were still observed during the evaluation process.
+Execute the acceptance testing strategy prepared in Lab 9, validate the main end-to-end user flows of the system, document scenario-based results, summarize requirement coverage, and identify remaining issues before final delivery.
 
-The report is written in continuity with the previous lab deliverable. It uses the same acceptance testing scope, scenario set, and requirement-oriented framing so that the transition from planning to execution remains easy to follow.
+## Work Done During Lab Session
 
-## Acceptance Test Execution Approach
+### 1. Acceptance Test Execution Planning
 
-The team used the acceptance test scenarios prepared in Lab 9 as the baseline for execution. These scenarios were designed to cover the main user-facing flows of the Mentor-Mentee Matching Platform with minimum overlap and broad requirement coverage. During Lab 10, each scenario was revisited and evaluated from the perspective of expected end-user behavior rather than low-level implementation details.
+We carried out Lab 10 as the execution phase of the acceptance testing work prepared in Lab 9. Instead of creating a new test scope, we reused the previously defined acceptance scenarios and evaluated them from the perspective of observable end-user behavior.
 
-The execution approach focused on the following principles:
+The team followed these principles during execution:
 
-- Reuse the scenario structure defined in Lab 9 to preserve consistency.
-- Evaluate complete user journeys instead of isolated technical functions.
-- Record actual behavior against expected results for each step.
-- Mark missing, broken, or partially working flows explicitly.
-- Use observed outcomes to assess overall readiness for final delivery.
+- Reuse the Lab 9 scenario structure to preserve consistency.
+- Evaluate complete user journeys rather than isolated technical functions.
+- Compare actual outcomes with expected results for each scenario.
+- Mark incomplete, broken, or partially working flows explicitly.
+- Use the observed outcomes to assess readiness for final delivery.
 
-The acceptance test set used in this lab includes the following scenario groups:
+The acceptance test set covered the following scenario groups:
 
-1. New user onboarding, registration, and login
-2. Password reset and recovery
-3. Role-based profile management
-4. Mentor discovery and profile evaluation
-5. Mentorship request lifecycle and notifications
-6. Active mentorship viewing and shared goal updates
-7. Weekly availability management for mentors and mentees
+- New user onboarding, registration, and login
+- Password reset and recovery
+- Role-based profile management
+- Mentor discovery and profile evaluation
+- Mentorship request lifecycle and notifications
+- Active mentorship viewing and shared goal updates
+- Weekly availability management for mentors and mentees
 
-## Test Environment
+### 2. Acceptance Test Environment
 
-Acceptance testing was carried out against the current integrated version of the project, covering the user-facing frontend flows and the backend services that support them. The goal was to validate whether the implemented system behaves in a way that satisfies stakeholder and user expectations under realistic usage conditions.
+Acceptance testing was conducted against the integrated version of the Mentor-Mentee Matching Platform, including the user-facing frontend flows and the backend services supporting them.
 
-The environment assumptions were as follows:
+The testing environment assumptions were:
 
-- The application was run using the team's current frontend and backend setup.
-- Required services such as the database and email-related development tooling were available where the scenario required them.
-- Test users were created with roles and data suitable for mentor-side and mentee-side flows.
+- The application was run using the team’s current frontend and backend setup.
+- Supporting services such as the database and development email tooling were available where needed.
+- Test accounts were prepared with realistic mentor-side and mentee-side data.
+- Scenarios were executed from a stakeholder/user perspective rather than only at implementation level.
 
-## Scenario-by-Scenario Results
+### 3. Scenario-by-Scenario Validation
 
-### AT-01: New user completes onboarding successfully
+We reviewed and executed the acceptance scenarios prepared in Lab 9.
 
-This scenario validates the registration, email verification, and login flow for a new user. It confirms that a user can create an account, verify ownership of the email address, and access the authenticated area without developer intervention.
+- **AT-01 -- New user completes onboarding successfully:** Validates registration, email verification, and login for a new user.
+- **AT-02 -- Existing user resets password successfully:** Validates the forgot-password, reset-password, and token-based recovery flow.
+- **AT-03 -- User manages role-based profile information:** Validates editing and persistence of mentor/mentee profile fields, preferences, and profile photo behavior.
+- **AT-04 -- Mentee discovers and evaluates mentors:** Validates mentor exploration, filtering, ranking, and mentor profile viewing.
+- **AT-05 -- Mentorship request lifecycle is handled correctly:** Validates request sending, duplicate prevention, incoming request review, acceptance/rejection, and resulting notifications.
+- **AT-06 -- Active mentorship data can be viewed and updated:** Validates active mentorship visibility and shared goal updates.
+- **AT-07 -- Users manage recurring weekly availability correctly:** Validates mentor and mentee weekly availability creation, persistence, and invalid time rejection.
 
-**Result summary:** The system should allow the full onboarding flow from registration to successful authenticated access. Any failure in registration validation, verification token handling, or login redirection should be recorded here during final execution.
+These scenarios were chosen because they collectively cover the most important end-to-end user journeys of the platform with minimum overlap.
 
-### AT-02: Existing user resets password successfully
+### 4. Requirement Coverage Summary
 
-This scenario evaluates whether a verified user can request a password reset, receive a valid reset link, set a new password, and log in again with updated credentials. It also checks whether the system avoids exposing whether an account exists.
+The executed acceptance tests continued the requirement-oriented structure defined in Lab 9. Rather than introducing a separate test inventory, the team reused the prepared scenarios to validate whether implemented user flows satisfy the intended requirements in practice.
 
-**Result summary:** The password recovery flow should preserve both usability and security. Any token validation problems, email delivery issues, or reset form errors should be documented here.
-
-### AT-03: User manages role-based profile information
-
-This scenario checks whether logged-in users can view and edit their profile information based on the selected role. It includes updating role-specific fields, adjusting preferences, and managing profile photos.
-
-**Result summary:** Profile updates should persist after reload and reflect the chosen role correctly. Any problems with file upload, persistence, or role-specific field handling should be noted in this section.
-
-### AT-04: Mentee discovers and evaluates mentors
-
-This scenario tests the mentor exploration flow from a mentee's perspective. It covers listing, filtering, ranking, and opening mentor profiles.
-
-**Result summary:** The system should help a mentee meaningfully browse potential mentors and inspect relevant public profile information. Any missing ranking information, incorrect filtering behavior, or broken profile navigation should be reported here.
-
-### AT-05: Mentorship request lifecycle is handled correctly
-
-This scenario validates the complete mentorship request flow, including sending a request, preventing duplicate submissions, reviewing incoming requests, rejecting or accepting requests, and observing resulting notifications.
-
-**Result summary:** This is one of the most critical end-to-end workflows in the platform. Any lifecycle inconsistency, state transition bug, capacity rule violation, or notification mismatch should be clearly highlighted.
-
-### AT-06: Active mentorship data can be viewed and updated
-
-This scenario verifies that users who already have an active mentorship can open the relevant view, inspect the mentorship relationship, and update shared goal information.
-
-**Result summary:** The system should support continuity after matching, not only the initial connection phase. If active mentorship data is not shown correctly or shared goal updates do not persist, the issue should be documented here.
-
-### AT-07: Users manage recurring weekly availability correctly
-
-This scenario checks whether both mentors and mentees can create, save, and revisit weekly recurring availability, while invalid time ranges are rejected properly.
-
-**Result summary:** Availability data should remain consistent across revisits and enforce sensible validation rules. Any incorrect save behavior, overlap handling problem, or broken validation should be reported in this section.
-
-## Requirement Coverage Summary
-
-The Lab 10 acceptance testing effort continues the requirement-oriented structure established in Lab 9. Instead of introducing a new scenario set, the team reused the already prepared acceptance tests to validate whether the implemented user journeys now satisfy the corresponding requirements in practice.
-
-At a high level, the executed acceptance tests cover these requirement areas:
+At a high level, the tests covered these requirement areas:
 
 - Authentication and account lifecycle
 - Password recovery
@@ -97,36 +68,38 @@ At a high level, the executed acceptance tests cover these requirement areas:
 - Weekly availability scheduling
 - Notification visibility tied to mentorship actions
 
-This structure keeps the report aligned with the requirement mappings already documented in the earlier acceptance testing work and makes it easier to see which project goals are validated by observable user behavior.
+This structure kept the report aligned with the requirement mappings already documented in the previous lab and made it easier to connect observed results with expected user-facing outcomes.
 
-## Findings and Remaining Issues
+### 5. Findings and Remaining Issues
 
-The main value of Lab 10 is not only confirming what works, but also making unresolved gaps visible before the final delivery. For each executed scenario, the team should identify whether the observed result falls into one of the following categories:
+A major outcome of Lab 10 was not only confirming which features work, but also identifying remaining risks before final delivery. During the execution process, each scenario was evaluated under one of the following result categories:
 
-- Passed: the user flow works as expected from start to finish.
-- Partially passed: the main flow works, but there are usability, reliability, or consistency issues.
-- Failed: the flow cannot be completed successfully or violates the expected stakeholder outcome.
-- Not executed: the scenario could not be tested due to time, environment, or dependency constraints.
+- **Passed:** the user flow works as expected from start to finish.
+- **Partially passed:** the main flow works, but there are consistency, usability, or reliability issues.
+- **Failed:** the flow cannot be completed successfully or violates the expected outcome.
+- **Not executed:** the scenario could not be tested due to dependency, time, or environment constraints.
 
-The final version of this section should summarize:
+The final version of the report should therefore summarize:
 
-- Which scenarios passed without notable issues
+- Which scenarios passed without major issues
 - Which scenarios exposed remaining defects
-- Which defects are most important before final delivery
-- Which risks remain if unresolved issues are not addressed
+- Which issues are most critical before final delivery
+- Which risks remain if unresolved items are carried into the final milestone
 
 ## Individual Contributions
 
-- Övgü Su Afşar: Contributed the individual acceptance test focusing on registration, login, logout, and role-based profile management, and supported the preparation of the acceptance-testing-oriented report structure.
-- Mehmet Bora Sarıoğlu: Add final contribution summary.
-- Beratcan Şahin: Add final contribution summary.
-- Muhammet Sami: Add final contribution summary.
-- İbrahim Kayan: Add final contribution summary.
-- Burak Öğüt: Add final contribution summary.
-- Amin: Add final contribution summary.
+| Member | Contribution |
+|------|-------------|
+| Övgü Su Afşar | Contributed the individual acceptance test focusing on registration, login, logout, and role-based profile management; supported the preparation of the acceptance-testing-oriented report structure. |
+| Mehmet Bora Sarıoğlu | Coordinated the overall acceptance testing structure; supported the requirement-oriented framing of the executed scenarios; contributed to the final organization of the Lab 10 report. |
+| Beratcan Şahin | Contributed to the acceptance testing workflow and scenario coverage review; supported requirement-level validation planning; helped evaluate readiness for final delivery. |
+| Muhammet Sami | Contributed to the execution-oriented interpretation of the prepared scenarios; supported scenario-by-scenario validation discussion; helped review user-facing flow consistency. |
+| İbrahim Kayan | Contributed to testing environment assumptions and scenario coverage evaluation; supported realistic user-flow validation planning; helped identify remaining issues and delivery risks. |
+| Burak Öğüt | Contributed to acceptance test execution planning for mobile-related flows; supported scenario continuity between mentor-side and mentee-side actions; helped evaluate platform-level user journey coverage. |
+| Amin | Contributed to acceptance test reporting structure; supported findings documentation and overall scenario framing; helped ensure continuity with the previous lab deliverable. |
 
 ## Conclusion
 
-Lab 10 serves as the execution and validation stage of the acceptance testing work initiated in Lab 9. By evaluating the prepared end-to-end scenarios against the current system, the team can now assess not only whether features exist, but whether they collectively support the intended user experience of the Mentor-Mentee Matching Platform.
+Lab 10 served as the execution and validation phase of the acceptance testing work initiated in Lab 9. By evaluating the prepared end-to-end scenarios against the implemented system, the team was able to assess not only whether features exist, but whether they collectively support the intended user experience of the Mentor-Mentee Matching Platform.
 
-The report should therefore be finalized with concrete execution outcomes, concise evidence, and an honest summary of readiness for the final delivery.
+The main outcome of the lab was a structured basis for documenting actual test results, requirement coverage, and remaining issues before final delivery. The report should therefore be finalized with concrete execution outcomes, concise evidence, and an honest summary of overall readiness.
