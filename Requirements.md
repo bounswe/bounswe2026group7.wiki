@@ -36,6 +36,11 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.1.1.14** Mentees shall be able to create posts in the social feed.
 
+**1.1.1.1.15** Mentees shall be able to follow other users to see their posts in the Following feed.
+
+**1.1.1.1.16** Mentees shall be able to unfollow users they previously followed.
+
+
 #### **1.1.1.2 Mentors**
 
 **1.1.1.2.1** Mentors shall be able to create and edit their profile.
@@ -67,6 +72,11 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 **1.1.1.2.14** Mentors shall be able to end the mentorship earlier than the set duration once the defined goal is reached.
 
 **1.1.1.2.15** Mentors shall be able to publish blog posts or articles to share their expertise and experiences.
+
+**1.1.1.2.16** Mentors shall be able to follow other users to see their posts in the Following feed.
+
+**1.1.1.2.17** Mentors shall be able to unfollow users they previously followed.
+
 
 #### **1.1.1.3 Admins**
 
@@ -178,6 +188,15 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.8.8** When creating a feed post, users shall be able to select topic tags or hashtags to categorize their post.
 
+**1.1.8.9** Users shall be able to edit their own feed posts.
+
+**1.1.8.10** Users shall be able to delete their own feed posts.
+
+**1.1.8.11** Users shall be able to share feed posts.
+
+**1.1.8.12** Users shall be able to save and bookmark feed posts.
+
+
 ## **1.2 System Requirements**
 
 ### **1.2.1 Notifications**
@@ -225,6 +244,8 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 **1.2.3.7** The system shall display an error message when invalid credentials are provided.
 
 **1.2.3.8** Users shall be able to log out of the system.
+
+**1.2.3.9** Users shall be able to reset their password via their registered email address.
 
 # **2. Non-Functional Requirements**
 
