@@ -92,7 +92,7 @@ The final version of the report should therefore summarize:
 |------|-------------|
 | Övgü Su Afşar |  |
 | Mehmet Bora Sarıoğlu |  |
-| Beratcan Şahin |  |
+| Beratcan Doğan | I helped update and refine the requirements section, and I reviewed open pull requests by providing feedback and checking for consistency and correctness. |
 | Muhammet Sami |  |
 | İbrahim Kayan |  |
 | Burak Öğüt | Reviewed and updated the Requirements wiki: removed Community sections, added Social Feed (For You/Following tabs, hashtag tagging, post interactions), follow/unfollow, and missing requirements. |
