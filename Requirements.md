@@ -34,13 +34,11 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.1.1.13** Mentees shall be able to report mentors by specifying a problem for admin investigation.
 
-**1.1.1.1.14** Mentees shall be able to create posts in the social feed.
+**1.1.1.1.14** Mentees shall be able to follow other users to see their posts in the Following feed.
 
-**1.1.1.1.15** Mentees shall be able to follow other users to see their posts in the Following feed.
+**1.1.1.1.15** Mentees shall be able to unfollow users they previously followed.
 
-**1.1.1.1.16** Mentees shall be able to unfollow users they previously followed.
-
-**1.1.1.1.17** Mentees shall be able to view a list of their active and past mentorships.
+**1.1.1.1.16** Mentees shall be able to view a list of their active and past mentorships.
 
 #### **1.1.1.2 Mentors**
 
@@ -50,21 +48,21 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.1.2.3** Mentors shall be able to define their availability schedule.
 
-**1.1.1.2.4** Mentors shall be notified when a candidate mentee recommendation is found.
+**1.1.1.2.4** Mentors shall be able to view candidate mentee profiles (background, goals, interests).
 
-**1.1.1.2.5** Mentors shall be able to view candidate mentee profiles (background, goals, interests).
+**1.1.1.2.5** Mentors shall be able to accept or reject mentorship requests.
 
-**1.1.1.2.6** Mentors shall be able to accept or reject mentorship requests.
+**1.1.1.2.6** Mentors shall be able to initiate and maintain communication with mentees through the in-app messaging system.
 
-**1.1.1.2.7** Mentors shall be able to initiate and maintain communication with mentees through the in-app messaging system.
+**1.1.1.2.7** Mentors shall be able to schedule recurring weekly meetings.
 
-**1.1.1.2.8** Mentors shall be able to schedule recurring weekly meetings.
+**1.1.1.2.8** Mentors shall be able to assign weekly tasks to mentees.
 
-**1.1.1.2.9** Mentors shall be able to assign weekly tasks to mentees.
+**1.1.1.2.9** Mentors shall be able to review submitted work and provide feedback.
 
-**1.1.1.2.10** Mentors shall be able to review submitted work and provide feedback.
+**1.1.1.2.10** Mentors shall be able to manage multiple mentees simultaneously.
 
-**1.1.1.2.11** Mentors shall be able to manage multiple mentees simultaneously.
+**1.1.1.2.11** Mentors shall be able to configure their maximum mentee capacity.
 
 **1.1.1.2.12** Mentors shall choose a mentorship duration from predefined options (e.g., 1 month, 3 months, 6 months).
 
@@ -72,13 +70,11 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.1.2.14** Mentors shall be able to end the mentorship earlier than the set duration once the defined goal is reached.
 
-**1.1.1.2.15** Mentors shall be able to publish blog posts or articles to share their expertise and experiences.
+**1.1.1.2.15** Mentors shall be able to follow other users to see their posts in the Following feed.
 
-**1.1.1.2.16** Mentors shall be able to follow other users to see their posts in the Following feed.
+**1.1.1.2.16** Mentors shall be able to unfollow users they previously followed.
 
-**1.1.1.2.17** Mentors shall be able to unfollow users they previously followed.
-
-**1.1.1.2.18** Mentors shall be able to view a list of their active and past mentorships.
+**1.1.1.2.17** Mentors shall be able to view a list of their active and past mentorships.
 
 
 #### **1.1.1.3 Admins**
@@ -89,25 +85,25 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.1.3.3** Admin users shall be able to ban users from the system.
 
-**1.1.1.3.4** Admin users shall be able to send in‑app messages to users and other admins.
+**1.1.1.3.4** Admin users shall be able to send in-app messages to users and other admins.
 
 ### **1.1.2 Recommendation System**
 
 **1.1.2.1** The system shall recommend mentors to mentees based on interests, goals, availability, and background.
 
-**1.1.2.2** The system shall notify mentors when a potential mentee recommendation is found.
+**1.1.2.2** The system shall support location-based recommendations so that mentors and mentees in proximity can be paired for face-to-face meetings.
 
-**1.1.2.3** The system shall support location-based recommendations so that mentors and mentees in proximity can be paired for face-to-face meetings.
+**1.1.2.3** The system shall occasionally recommend mentors outside the mentee's primary goals based on shared interests or skills, to encourage diverse mentorship experiences.
 
-**1.1.2.4** The system shall occasionally recommend mentors outside the mentee's primary goals based on shared interests or skills, to encourage diverse mentorship experiences.
+**1.1.2.4** The system shall provide an explanation for each recommendation, stating which factors (e.g. proximity, shared interest, similar field) contributed to the suggestion.
 
-**1.1.2.5** The system shall provide an explanation for each recommendation, stating which factors (e.g. proximity, shared interest, similar field) contributed to the suggestion.
+**1.1.2.5** When a mentor is viewing a candidate mentee profile, the system shall hide the mentee's surname and profile photo; only the first name shall be visible.
 
-**1.1.2.6** During the recommendation stage, the system shall hide the mentee's surname and profile photo from the mentor; only the first name shall be visible.
+**1.1.2.6** Mentees shall not be able to search for or find other mentees.
 
-**1.1.2.7** Mentees shall not be able to search for or find other mentees.
+**1.1.2.7** Mentors shall not accept mentees beyond their configured maximum mentee capacity.
 
-**1.1.2.8** Mentors shall not accept mentees beyond their maximum mentee capacity.
+**1.1.2.8** The system shall be able to recommend other users to follow based on shared interests, follow-graph connections, or recent social-feed engagement.
 
 ### **1.1.3 Messaging & Communication**
 
@@ -123,63 +119,61 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 ### **1.1.4 Scheduling**
 
-**1.1.4.1** Mentors shall be able to define weekly availability.  
+**1.1.4.1** Mentors shall be able to define weekly availability.
 
-**1.1.4.2** Mentors shall be able to create recurring weekly meetings.  
+**1.1.4.2** Mentors shall be able to create recurring weekly meetings.
 
-**1.1.4.3** Mentors shall be able to create one-time meetings at arbitrary dates and times.  
+**1.1.4.3** Mentors shall be able to create one-time meetings at arbitrary dates and times.
 
 **1.1.4.4** Mentors shall be able to provide an external meeting link (e.g., Google Meet, Zoom) when creating a meeting.
 
 **1.1.4.5** The system shall display the meeting link in the meeting details view for mentors and mentees.
 
-**1.1.4.6** The system shall send a meeting confirmation request to the mentee when a mentor schedules a meeting.  
+**1.1.4.6** The system shall send a meeting confirmation request to the mentee when a mentor schedules a meeting.
 
-**1.1.4.7** The system shall notify the mentor if the mentee declines or does not confirm within a defined time window.  
+**1.1.4.7** The system shall notify the mentor if the mentee declines or does not confirm within a defined time window.
 
-**1.1.4.8** The system shall send meeting reminders before scheduled meetings.  
+**1.1.4.8** The system shall send meeting reminders before scheduled meetings.
 
-**1.1.4.9** Mentors and mentees shall be able to request rescheduling of meetings; the other party shall approve or reject the request.  
+**1.1.4.9** Mentors and mentees shall be able to request rescheduling of meetings; the other party shall approve or reject the request.
 
-**1.1.4.10** The connection between mentor and mentee shall be terminated automatically when the set duration ends.  
+**1.1.4.10** The connection between mentor and mentee shall be terminated automatically when the set duration ends.
 
-**1.1.4.11** Mentors shall be able to cancel meetings.  
-
-
+**1.1.4.11** Mentors shall be able to cancel meetings.
 
 ### **1.1.5 Task & Progress Management**
 
-**1.1.5.1** Mentors shall be able to assign tasks with deadlines.  
+**1.1.5.1** Mentors shall be able to assign tasks with deadlines.
 
-**1.1.5.2** Mentees shall be able to upload task submissions.  
+**1.1.5.2** Mentees shall be able to upload task submissions.
 
-**1.1.5.3** Mentors shall be able to provide structured feedback.  
+**1.1.5.3** Mentors shall be able to provide structured feedback.
 
-**1.1.5.4** The system shall maintain task history for each mentorship relationship.  
+**1.1.5.4** The system shall maintain task history for each mentorship relationship.
 
-**1.1.5.5** The system shall track mentorship progress over time based on completed tasks, milestones, and assignment submissions.  
+**1.1.5.5** The system shall track mentorship progress over time based on completed tasks, milestones, and assignment submissions.
 
-**1.1.5.6** Mentors and mentees must define a goal together after matching and acceptance.  
+**1.1.5.6** Mentors and mentees shall define a goal together after matching and acceptance.
 
-**1.1.5.7** The system shall support milestones within a mentorship that break down the overall goal into trackable stages.  
+**1.1.5.7** The system shall support milestones within a mentorship that break down the overall goal into trackable stages.
 
-**1.1.5.8** The system shall offer to send reminder notifications to mentors and mentees about pending tasks and upcoming milestones.  
+**1.1.5.8** The system shall offer to send reminder notifications to mentors and mentees about pending tasks and upcoming milestones.
 
-**1.1.5.9** The system shall provide a mentorship timeline with start and end dates and a current date indicator.  
+**1.1.5.9** The system shall provide a mentorship timeline with start and end dates and a current date indicator.
 
-**1.1.5.10** The system shall display milestones, meetings, and task deadlines on the mentorship timeline.  
+**1.1.5.10** The system shall display milestones, meetings, and task deadlines on the mentorship timeline.
 
-**1.1.5.11** The system shall add new meetings and tasks to the timeline automatically when they are created.  
+**1.1.5.11** The system shall add new meetings and tasks to the timeline automatically when they are created.
 
-**1.1.5.12** Only mentors shall be able to create, edit, or delete milestones.  
+**1.1.5.12** Only mentors shall be able to create, edit, or delete milestones.
 
-**1.1.5.13** Users shall be able to select timeline items (meeting, task, milestone) to view details.  
+**1.1.5.13** Users shall be able to select timeline items (meeting, task, milestone) to view details.
 
 ### **1.1.6 Reporting**
 
 **1.1.6.1** Users shall be able to report posts.
 
-**1.1.6.2** Users shall be able to create report for their mentorships.
+**1.1.6.2** Users shall be able to create a report for their mentorships.
 
 **1.1.6.3** Users shall be able to report other users.
 
@@ -191,9 +185,9 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.7.2** Feed posts shall support text content and hashtag tagging.
 
-**1.1.8.3** The system shall provide a personalized "For You" feed tab with algorithmically recommended posts based on the user's interests, goals, and interaction history.
+**1.1.7.3** The system shall provide a personalized "For You" feed tab with algorithmically recommended posts based on the user's interests, goals, and interaction history.
 
-**1.1.7.4** The system shall provide a "Following" feed tab displaying posts from users the viewer is connected with.
+**1.1.7.4** The system shall provide a "Following" feed tab displaying posts from users the viewer follows.
 
 **1.1.7.5** Users shall be able to like feed posts.
 
@@ -238,7 +232,7 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.2.2.3** Users shall be able to control profile visibility.
 
-**1.2.2.4** Mentor profiles shall display their published blog posts.
+**1.2.2.4** Mentor profiles shall display their published feed posts.
 
 **1.2.2.5** User profiles shall include a location field to support location-based recommendations.
 
@@ -290,4 +284,4 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **2.3.3** The recommendation system shall utilize data processing to analyze user profiles and generate relevant and diverse mentor suggestions.
 
-**2.3.4** Social feed updates shall be reflected to users in near real-time.
+**2.3.4** Social feed updates shall be reflected to users within 5 seconds of post creation, matching the notification delivery budget in 2.3.1.
