@@ -95,7 +95,7 @@ The final version of the report should therefore summarize:
 | Beratcan Şahin |  |
 | Muhammet Sami |  |
 | İbrahim Kayan |  |
-| Burak Öğüt |  |
+| Burak Öğüt | Reviewed and updated the Requirements wiki: removed Community sections, added Social Feed (For You/Following tabs, hashtag tagging, post interactions), follow/unfollow, and missing requirements. |
 | Amin |  |
 
 ## Conclusion
