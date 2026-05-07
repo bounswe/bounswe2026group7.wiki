@@ -76,6 +76,8 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.1.3.3** Admin users shall be able to ban users from the system.
 
+**1.1.1.3.4** Admin users shall be able to send in‑app messages to users and other admins.
+
 ### **1.1.2 Recommendation System**
 
 **1.1.2.1** The system shall recommend mentors to mentees based on interests, goals, availability, and background.
@@ -152,9 +154,9 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.7.1** Users shall be able to report posts.
 
-**1.1.7.2** Users shall be able to report comments.
+**1.1.7.2** Users shall be able to create report for their mentorships.
 
-**1.1.7.3** Users shall be able to report private messages.
+**1.1.7.3** Users shall be able to report other users.
 
 **1.1.7.4** Reports shall be routed to platform admins for review.
 
