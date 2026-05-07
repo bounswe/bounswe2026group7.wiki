@@ -175,52 +175,41 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.5.13** Users shall be able to select timeline items (meeting, task, milestone) to view details.  
 
+### **1.1.6 Reporting**
 
-### **1.1.6 Blog & Content**
+**1.1.6.1** Users shall be able to report posts.
 
-**1.1.6.1** Mentors shall be able to create, edit, and delete blog posts.
+**1.1.6.2** Users shall be able to create report for their mentorships.
 
-**1.1.6.2** Blog posts shall be visible to all authenticated users.
+**1.1.6.3** Users shall be able to report other users.
 
-**1.1.6.3** Users shall be able to like and comment on blog posts.
+**1.1.6.4** Reports shall be routed to platform admins for review.
 
-**1.1.6.4** Mentor profiles shall display a list of their published blog posts.
+### **1.1.7 Social Feed**
 
-### **1.1.7 Reporting**
+**1.1.7.1** Both mentors and mentees shall be able to create posts in the social feed.
 
-**1.1.7.1** Users shall be able to report posts.
-
-**1.1.7.2** Users shall be able to create report for their mentorships.
-
-**1.1.7.3** Users shall be able to report other users.
-
-**1.1.7.4** Reports shall be routed to platform admins for review.
-
-### **1.1.8 Social Feed**
-
-**1.1.8.1** Both mentors and mentees shall be able to create posts in the social feed.
-
-**1.1.8.2** Feed posts shall support text content and hashtag tagging.
+**1.1.7.2** Feed posts shall support text content and hashtag tagging.
 
 **1.1.8.3** The system shall provide a personalized "For You" feed tab with algorithmically recommended posts based on the user's interests, goals, and interaction history.
 
-**1.1.8.4** The system shall provide a "Following" feed tab displaying posts from users the viewer is connected with.
+**1.1.7.4** The system shall provide a "Following" feed tab displaying posts from users the viewer is connected with.
 
-**1.1.8.5** Users shall be able to like feed posts.
+**1.1.7.5** Users shall be able to like feed posts.
 
-**1.1.8.6** Users shall be able to comment on feed posts.
+**1.1.7.6** Users shall be able to comment on feed posts.
 
-**1.1.8.7** Users shall be able to search for feed posts using keywords and hashtags.
+**1.1.7.7** Users shall be able to search for feed posts using keywords and hashtags.
 
-**1.1.8.8** When creating a feed post, users shall be able to select topic tags or hashtags to categorize their post.
+**1.1.7.8** When creating a feed post, users shall be able to select topic tags or hashtags to categorize their post.
 
-**1.1.8.9** Users shall be able to edit their own feed posts.
+**1.1.7.9** Users shall be able to edit their own feed posts.
 
-**1.1.8.10** Users shall be able to delete their own feed posts.
+**1.1.7.10** Users shall be able to delete their own feed posts.
 
-**1.1.8.11** Users shall be able to share feed posts.
+**1.1.7.11** Users shall be able to share feed posts.
 
-**1.1.8.12** Users shall be able to save and bookmark feed posts.
+**1.1.7.12** Users shall be able to save and bookmark feed posts.
 
 
 ## **1.2 System Requirements**
