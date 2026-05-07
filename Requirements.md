@@ -106,35 +106,57 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 ### **1.1.4 Scheduling**
 
-**1.1.4.1** Mentors shall be able to define weekly availability.
+**1.1.4.1** Mentors shall be able to define weekly availability.  
 
-**1.1.4.2** Mentors shall be able to create recurring weekly meetings.
+**1.1.4.2** Mentors shall be able to create recurring weekly meetings.  
 
-**1.1.4.3** The system shall send meeting reminders before scheduled meetings.
+**1.1.4.3** Mentors shall be able to create one-time meetings at arbitrary dates and times.  
 
-**1.1.4.4** Mentors and mentees shall be able to request rescheduling of meetings.
+**1.1.4.4** Mentors shall be able to provide an external meeting link (e.g., Google Meet, Zoom) when creating a meeting.
 
-**1.1.4.5** The connection between mentor and mentee shall be terminated automatically when the set duration ends.
+**1.1.4.5** The system shall display the meeting link in the meeting details view for mentors and mentees.
 
-**1.1.4.6** Mentors shall be able to cancel meetings.
+**1.1.4.6** The system shall send a meeting confirmation request to the mentee when a mentor schedules a meeting.  
+
+**1.1.4.7** The system shall notify the mentor if the mentee declines or does not confirm within a defined time window.  
+
+**1.1.4.8** The system shall send meeting reminders before scheduled meetings.  
+
+**1.1.4.9** Mentors and mentees shall be able to request rescheduling of meetings; the other party shall approve or reject the request.  
+
+**1.1.4.10** The connection between mentor and mentee shall be terminated automatically when the set duration ends.  
+
+**1.1.4.11** Mentors shall be able to cancel meetings.  
+
 
 ### **1.1.5 Task & Progress Management**
 
-**1.1.5.1** Mentors shall be able to assign tasks with deadlines.
+**1.1.5.1** Mentors shall be able to assign tasks with deadlines.  
 
-**1.1.5.2** Mentees shall be able to upload task submissions.
+**1.1.5.2** Mentees shall be able to upload task submissions.  
 
-**1.1.5.3** Mentors shall be able to provide structured feedback.
+**1.1.5.3** Mentors shall be able to provide structured feedback.  
 
-**1.1.5.4** The system shall maintain task history for each mentorship relationship.
+**1.1.5.4** The system shall maintain task history for each mentorship relationship.  
 
-**1.1.5.5** The system shall track mentorship progress over time based on completed tasks, milestones, and assignment submissions.
+**1.1.5.5** The system shall track mentorship progress over time based on completed tasks, milestones, and assignment submissions.  
 
-**1.1.5.6** Mentors and mentees must define a goal together after matching and acceptance.
+**1.1.5.6** Mentors and mentees must define a goal together after matching and acceptance.  
 
-**1.1.5.7** The system shall support milestones within a mentorship that break down the overall goal into trackable stages.
+**1.1.5.7** The system shall support milestones within a mentorship that break down the overall goal into trackable stages.  
 
-**1.1.5.8** The system shall offer to send reminder notifications to mentors and mentees about pending tasks and upcoming milestones.
+**1.1.5.8** The system shall offer to send reminder notifications to mentors and mentees about pending tasks and upcoming milestones.  
+
+**1.1.5.9** The system shall provide a mentorship timeline with start and end dates and a current date indicator.  
+
+**1.1.5.10** The system shall display milestones, meetings, and task deadlines on the mentorship timeline.  
+
+**1.1.5.11** The system shall add new meetings and tasks to the timeline automatically when they are created.  
+
+**1.1.5.12** Only mentors shall be able to create, edit, or delete milestones.  
+
+**1.1.5.13** Users shall be able to select timeline items (meeting, task, milestone) to view details.  
+
 
 ### **1.1.6 Blog & Content**
 
