@@ -15,4 +15,3 @@
 | İbrahim Kayan |  |
 | Burak Öğüt | Reviewed and updated the Requirements wiki: removed Community sections, added Social Feed (For You/Following tabs, hashtag tagging, post interactions), follow/unfollow, and missing requirements. |
 | Amin Abu-Hilga | Reviewed and discussed requirements. Made dev mergable in main.  |
-| Halis Tunay Aslan |  |
