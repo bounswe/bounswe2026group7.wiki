@@ -90,13 +90,13 @@ The final version of the report should therefore summarize:
 
 | Member | Contribution |
 |------|-------------|
-| Övgü Su Afşar | Contributed the individual acceptance test focusing on registration, login, logout, and role-based profile management; supported the preparation of the acceptance-testing-oriented report structure. |
-| Mehmet Bora Sarıoğlu | Coordinated the overall acceptance testing structure; supported the requirement-oriented framing of the executed scenarios; contributed to the final organization of the Lab 10 report. |
-| Beratcan Şahin | Contributed to the acceptance testing workflow and scenario coverage review; supported requirement-level validation planning; helped evaluate readiness for final delivery. |
-| Muhammet Sami | Contributed to the execution-oriented interpretation of the prepared scenarios; supported scenario-by-scenario validation discussion; helped review user-facing flow consistency. |
-| İbrahim Kayan | Contributed to testing environment assumptions and scenario coverage evaluation; supported realistic user-flow validation planning; helped identify remaining issues and delivery risks. |
-| Burak Öğüt | Contributed to acceptance test execution planning for mobile-related flows; supported scenario continuity between mentor-side and mentee-side actions; helped evaluate platform-level user journey coverage. |
-| Amin | Contributed to acceptance test reporting structure; supported findings documentation and overall scenario framing; helped ensure continuity with the previous lab deliverable. |
+| Övgü Su Afşar |  |
+| Mehmet Bora Sarıoğlu |  |
+| Beratcan Şahin |  |
+| Muhammet Sami |  |
+| İbrahim Kayan |  |
+| Burak Öğüt |  |
+| Amin |  |
 
 ## Conclusion
 
