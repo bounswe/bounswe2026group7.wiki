@@ -34,6 +34,8 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 
 **1.1.1.1.13** Mentees shall be able to report mentors by specifying a problem for admin investigation.
 
+**1.1.1.1.14** Mentees shall be able to view a list of their active and past mentorships.
+
 #### **1.1.1.2 Mentors**
 
 **1.1.1.2.1** Mentors shall be able to create and edit their profile.
@@ -65,6 +67,8 @@ There shall be three types of users: Mentees, Mentors, and Admins.
 **1.1.1.2.14** Mentors shall be able to end the mentorship earlier than the set duration once the defined goal is reached.
 
 **1.1.1.2.15** Mentors shall be able to publish blog posts or articles to share their expertise and experiences.
+
+**1.1.1.2.16** Mentors shall be able to view a list of their active and past mentorships.
 
 #### **1.1.1.3 Admins**
 
