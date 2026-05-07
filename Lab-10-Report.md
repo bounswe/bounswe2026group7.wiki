@@ -96,7 +96,7 @@ The final version of the report should therefore summarize:
 | Muhammet Sami Çakmak | I update web issues and create drafts of new issues according to new scheduling and mentorship timeline requirements. |
 | İbrahim Kayan |  |
 | Burak Öğüt | Reviewed and updated the Requirements wiki: removed Community sections, added Social Feed (For You/Following tabs, hashtag tagging, post interactions), follow/unfollow, and missing requirements. |
-| Amin |  |
+| Amin Abu-Hilga | Reviewed and discussed requirements. Made dev mergable in main.  |
 
 ## Conclusion
 
