@@ -81,7 +81,7 @@
 | Generate verbose HTML + XML test reports for backend / web / mobile and commit to `/reports/` | Beratcan Doğan, İbrahim Kayan, Muhammet Sami Çakmak, Burak Öğüt | High | 2026-05-14 | [#420](https://github.com/bounswe/bounswe2026group7/issues/420) |
 | Take notes during the Final Demo and write reflections within 24h | İbrahim Kayan, Beratcan Doğan | High | 2026-05-15 (post-demo) | [#421](https://github.com/bounswe/bounswe2026group7/issues/421) |
 | Each member fills their Individual Contributions subsection and Prompts log | All members | High | 2026-05-15 | [#422](https://github.com/bounswe/bounswe2026group7/issues/422) |
-| Cut the `final-milestone` tag, publish the `1.0.0` GitHub Release with `.apk`, deploy production, upgrade README | Beratcan Doğan, Amin Abu-Hilga | Critical | 2026-05-15 22:00 | [#423](https://github.com/bounswe/bounswe2026group7/issues/423) |
+| Cut the `final-milestone` tag, publish the `1.0.0` GitHub Release with `.apk`, deploy production, upgrade README | Beratcan Doğan, Amin Abu-Hilga | Critical | 2026-05-12 22:00 | [#423](https://github.com/bounswe/bounswe2026group7/issues/423) |
 
 ---
 
