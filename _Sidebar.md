@@ -126,4 +126,9 @@
 * [Burak Ögüt](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Ogut)
 * [Mehmet Bora Sarıoğlu](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Sarioglu)
 
+---
+
+### Future Work
+* [Future Work](https://github.com/bounswe/bounswe2026group7/wiki/Future-Work)  _(reference, not a deliverable)_
+
 
