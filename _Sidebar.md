@@ -109,4 +109,21 @@
 * [MVP Report](https://github.com/bounswe/bounswe2026group7/wiki/MVP-Report-Group-7)
 * [MVP Report D6-D7](https://github.com/bounswe/bounswe2026group7/wiki/MVP-Report-D6%E2%80%90D7)
 
+---
+
+### Final Milestone Report
+* [Final Milestone Deliverables](https://github.com/bounswe/bounswe2026group7/wiki/Final-Milestone-Deliverables)
+* [Final Demo Plan](https://github.com/bounswe/bounswe2026group7/wiki/Final-Demo-Plan)
+* [Final Demo Notes](https://github.com/bounswe/bounswe2026group7/wiki/Final-Demo-Notes)
+* [Final Demo Reflections](https://github.com/bounswe/bounswe2026group7/wiki/Final-Demo-Reflections)
+
+#### Per-Member Prompt Logs
+* [Amin Abu-Hilga](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Abu-Hilga)
+* [Övgü Su Afşar](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Afsar)
+* [Muhammet Sami Çakmak](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Cakmak)
+* [Beratcan Doğan](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Dogan)
+* [İbrahim Kayan](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Kayan)
+* [Burak Ögüt](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Ogut)
+* [Mehmet Bora Sarıoğlu](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Sarioglu)
+
 
