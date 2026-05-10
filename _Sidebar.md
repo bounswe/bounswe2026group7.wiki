@@ -38,6 +38,7 @@
 * [Weekly Meeting 6 (29.03.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-6-(29.03.2026))
 * [Weekly Meeting 7 (11.04.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-7-(11.04.2026))
 * [Weekly Meeting 8 (28.04.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-8-(28.04.2026))
+* [Weekly Meeting 9 (10.05.2026)](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-9-(10.05.2026))
 
 ---
 
