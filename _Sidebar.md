@@ -86,9 +86,22 @@
 * [ Sequence Diagram: Mentor Profile Management](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagram:-Mentor-Profile-Management)
 * [MVP Sequence Diagrams](https://github.com/bounswe/bounswe2026group7/wiki/MVP-Sequence-Diagrams)
 
+### Test Plan and Coverage
+* [Test Plan & Coverage (MVP)](https://github.com/bounswe/bounswe2026group7/wiki/Test-Plan-&-Coverage-Wiki-Page)
+* [Acceptance Testing Strategy](https://github.com/bounswe/bounswe2026group7/wiki/Acceptance-Testing-Strategy)
+* [Acceptance Tests (AT-01 to AT-07)](https://github.com/bounswe/bounswe2026group7/wiki/Acceptance-Tests)
+* [Test Data Strategy](https://github.com/bounswe/bounswe2026group7/wiki/Test-Data-Strategy)
+* [Web Frontend Test Report](https://github.com/bounswe/bounswe2026group7/wiki/Web%E2%80%90Frontend%E2%80%90Test%E2%80%90Report)
+
+---
+
+### Project Standards
+* [Use of Standards](https://github.com/bounswe/bounswe2026group7/wiki/Use-of-Standards)
+
+---
+
 ### Final Milestone and MVP Plan
 * [ Final Milestone and MVP Plan](https://github.com/bounswe/bounswe2026group7/wiki/MVP-and-Final-Milestone-Plan)
-* [ Test Plan & Coverage Wiki Page](https://github.com/bounswe/bounswe2026group7/wiki/Test-Plan-&-Coverage-Wiki-Page)
 * [MVP Demo Plan](https://github.com/bounswe/bounswe2026group7/wiki/MVP-Demo-Plan)
 * [Responsibility Assignment Matrix](https://github.com/bounswe/bounswe2026group7/wiki/Responsibility-Assignment-Matrix)
 
