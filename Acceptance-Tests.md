@@ -132,162 +132,6 @@ A new user (mentor or mentee) must be able to register, verify their email, log 
 
 ---
 
-## AT-04: Community Lifecycle Management
-
-**Author:** Mehmet Bora Sarıoğlu
-**Feature:** Communities
-
-### Description
-
-Verifies the end-to-end lifecycle of a community on the platform via the web application. Covers community creation with all three visibility modes (public, restricted, private), unique-URL generation, immutable community names, automatic moderator assignment of the creator, multimedia post creation (text, image, video, link, poll), post edit/delete/save/share, platform-wide rule enforcement, moderator-gated post approval and pinning, threaded commenting (create, reply, edit, delete), comment voting, comment awards, post upvoting and downvoting, separated post-reputation and comment-reputation accrual, anti-spam reputation gating, personalized home feed, platform-wide popular feed, community-specific feed, all five sort modes (hot, new, top, rising, controversial), near-real-time feed updates, restricted-community write gating, private-community read gating, moderator approval of membership requests, and leaving a community.
-
-### Prerequisites
-
-- The production web application is reachable at `<production server URL>` over HTTPS in a Chromium-based browser at the latest released version, with the latest backend deployment serving requests.
-- Five user accounts exist, are email-verified, can log in, are eligible to create communities per the platform's published role policy, and are independent (no membership relationships, no friend/follow relationships, no blocked relationships between any pair). Their credentials are known to the tester:
-  - **User A** — community creator, will become the first moderator of Backend Engineering Hub.
-  - **User B** — regular member, will create posts of all five types and be the upvote target for reputation accrual.
-  - **User C** — regular member, will comment, reply, vote, send awards, and request membership to the private community.
-  - **User D** — second creator, will create the Restricted Topic Hub and the Private Topic Hub.
-  - **User E** — newly created low-reputation account (zero post-reputation, zero comment-reputation), will trigger the anti-spam gating path.
-- No community currently exists with any of these names: `Backend Engineering Hub`, `Frontend Engineering Hub`, `Restricted Topic Hub`, `Private Topic Hub`. A read of the `communities` table (or the discovery page) confirms zero matching rows.
-- Each of User A, B, C, D, E has post-reputation = 0 and comment-reputation = 0 at the start of the test (User B's reputation will increase during the test).
-- A test image file `test-image.jpg` (JPEG, ≤ 5 MB, ≥ 800 × 600 px) is available on the test machine.
-- A test video file `test-video.mp4` (MP4 H.264, ≤ 50 MB, ≤ 60 seconds) is available on the test machine.
-- A reachable external URL `https://example.com/article-on-backend-engineering` resolves to a public web page.
-- The platform's published anti-spam threshold for low-reputation users is documented and is referenced as `THROTTLE_AT_N_POSTS` (the post count within a 60-second window after which the system throttles or routes to automod). For the test below, `THROTTLE_AT_N_POSTS = 3`; if the platform's actual configured value differs, substitute it in step 48.
-- The tester has read access to the database (or to an admin panel) sufficient to verify reputation scores, post statuses (`PENDING` / `APPROVED`), and membership rows when those fields are not directly surfaced in the user UI.
-- The browser session storage and cookies are cleared before the test begins so that no stale auth tokens are present.
-- The system clock on the test machine is synchronized to within 2 seconds of NTP, so that the 5-second real-time-update assertion in step 46 is meaningful.
-
-### Steps
-
-| # | Instruction | Expectation |
-|---|---|---|
-| 1 | Open the web application in the browser and log in as **User A** using their email and password. | The home dashboard loads within 3 seconds. The navigation bar displays User A's first name. The "My Communities" section is empty (User A is not yet a member of any community). |
-| 2 | Navigate to the "Communities" section via the main navigation. | The communities discovery page loads. A "Create Community" button is visible. |
-| 3 | Click "Create Community". | A community-creation form is displayed with required fields **Name**, **Title**, **Description**, **Rules**, **Topic**, and **Visibility**. The Name field shows helper text indicating the name must be unique platform-wide and is **not editable** after creation. |
-| 4 | Enter Name = `Backend Engineering Hub`. | The Name field accepts the input with no validation error. |
-| 5 | Enter Title = `Backend Engineering Hub — A place to learn server-side development`. | The Title field accepts the input. |
-| 6 | Enter Description = `Discussions about backend frameworks, databases, distributed systems, and software architecture.` | The Description field accepts the input. |
-| 7 | Enter Rules = `1. Be respectful. 2. No off-topic content. 3. Cite sources for technical claims.` | The Rules field accepts the input. |
-| 8 | Select Topic = `Software Engineering` from the topic dropdown. | The Topic dropdown lists at least one non-empty category and accepts the selection. |
-| 9 | Select Visibility = `Public`. | The Visibility selector accepts `Public`. |
-| 10 | Click "Create". | A success toast is displayed. The browser navigates to the new community page at `<production server URL>/c/<slug>`. The community page header displays Name, Title, Description, Rules, Topic, and Visibility = `Public`. The Members section lists **User A** with role `Moderator`. |
-| 11 | On the community settings page, attempt to edit the Name field. | The Name field is read-only or disabled in the UI. Any direct API attempt to mutate the name returns HTTP 400, 403, or 409 and the stored name remains unchanged. |
-| 12 | Edit the Description to `Updated description text` and click Save. | The description update is accepted. The page now displays `Updated description text`. A page refresh persists the change. |
-| 13 | Open a second browser tab. Submit the community form with Name = `Backend Engineering Hub`. | The submission is rejected with a clear inline error stating the name is already in use. No second community with this name is created. |
-| 14 | Change the Name to `Frontend Engineering Hub`, set Topic = `Frontend`, Visibility = `Public`, submit. | A new community is created at `/c/frontend-engineering-hub`. Both communities appear in the discovery list. Close the second tab. |
-| 15 | Log out User A. Log in as **User B**. Navigate to `Backend Engineering Hub`. | The community page loads. A `Join` button is visible. User B is not in the member list. |
-| 16 | Click `Join`. | The join action completes within 2 seconds with no approval step. The button changes to `Leave`. User B appears in the member list with role `Member`. |
-| 17 | Click `Create Post`, choose `Text`, enter Title = `Welcome to backend engineering` and Body = `What are your favorite backend frameworks?`, submit. | The post is published immediately. It appears at position 1 when sorted by `New`. Type, Title, Body, and author `User B` are correct. |
-| 18 | Click `Edit` on the post; change body to `What are your favorite backend frameworks in 2026?`. | The body updates. An `edited` indicator appears. A refresh persists the change. |
-| 19 | `Create Post` → `Image` → upload `test-image.jpg`, Title = `My desk setup`, submit. | The image post is created and the image renders inline. Clicking opens a full-size view. |
-| 20 | `Create Post` → `Video` → upload `test-video.mp4`, Title = `5-minute Spring Boot intro`. | The video post is created. The video plays inline (or in an overlay). |
-| 21 | `Create Post` → `Link` → URL = `https://example.com/article-on-backend-engineering`, Title = `Useful backend article`. | The post displays the URL as a clickable link that opens in a new tab. |
-| 22 | `Create Post` → `Poll` → Question = `Best backend language?`, Options = Java, Go, Python, Rust. | The poll post is created. Four selectable options shown. |
-| 23 | `Create Post` → `Text` → leave Title and Body empty, submit. | The submission is rejected with inline validation errors. HTTP 400. No new post. |
-| 24 | On the Text post (step 17), click `Save` / `Bookmark`. | The post is added to User B's saved list. `My Profile > Saved` displays the post. |
-| 25 | On the Text post, click `Share`. | A shareable URL is generated of the form `<URL>/c/backend-engineering-hub/posts/<post id>` and resolves to the post. |
-| 26 | On the Image post, click `Delete` and confirm. | The post is removed within 2 seconds. A refresh confirms it's gone. |
-| 27 | Log out User B. Log in as **User C**. Join `Backend Engineering Hub`. | User C is added with role `Member`. |
-| 28 | On User B's Text post, click `Comment` → `Spring Boot for me.` → submit. | Comment posted under the post within 2 seconds. Author is User C. |
-| 29 | Reply: `Why not Quarkus?`. | The reply is nested visually under the parent comment. |
-| 30 | Edit the reply to `Why not Quarkus or Micronaut?`. | The reply text updates. `edited` indicator appears. |
-| 31 | Delete the reply. | The reply is removed within 2 seconds; not restorable on refresh. |
-| 32 | Upvote User B's Text post. | Net vote count increases by exactly 1; persisted. User B's post-reputation increases. |
-| 33 | Downvote User B's Link post. | Net vote count decreases by exactly 1. |
-| 34 | Upvote the comment from step 28. | Comment vote count +1. User B's comment-reputation increases. |
-| 35 | Send an Award on the same comment. | Award icon appears; comment shows ≥1 award. |
-| 36 | Open User B's public profile. | Profile shows two distinct fields `Post Reputation` (>0) and `Comment Reputation` (>0), not summed. |
-| 37 | Navigate to `Home Feed`. | Feed lists posts only from communities User C is a member of (Backend Engineering Hub). No posts from `Frontend Engineering Hub`. |
-| 38 | Navigate to `Popular Feed`. | High-vote posts from across the platform regardless of membership. |
-| 39 | `Backend Engineering Hub` community feed. | Only posts in that community. |
-| 40 | Sort = `Hot`. | Posts re-ordered: position 1 has highest hot-score. |
-| 41 | Sort = `New`. | Strictly descending by `createdAt`. |
-| 42 | Sort = `Top`. | Strictly descending by net votes (all-time). |
-| 43 | Sort = `Rising`. | Recently-created posts accumulating votes quickly; differs from New and Top. |
-| 44 | Sort = `Controversial`. | High vote volume + near-equal up/down ratio. |
-| 45 | Two browser windows side-by-side: window 1 = User B, window 2 = User C, both on community feed sorted by `New`. | Both windows display identical content at load time. |
-| 46 | In window 1, User B creates a Text post `Real-time test`. | **Within 5 seconds, no manual refresh,** the post appears at position 1 in window 2. |
-| 47 | Log out User B. Log in as **User E** (low-reputation). Join `Backend Engineering Hub`. | User E added with `Member` role; reputation 0/0. |
-| 48 | As User E, attempt 5 Text posts in 60s. In a separate window as User B, attempt 5 Text posts in 60s. | After User E's `THROTTLE_AT_N_POSTS`-th post (3rd), subsequent are either HTTP 429 or `PENDING` to automod. User B's 5 publish immediately. Behavior differs by reputation. |
-| 49 | Log in as User A. Enable `Require post approval before publishing` in community settings. Save. | Setting persists; banner shown indicating approval requirement. |
-| 50 | Log in as User B. Create Text post `Approval gate test`. | Status `PENDING`. Not visible in public feed. UI confirms awaiting approval. |
-| 51 | User A approves the pending post in the moderator queue. | Status transitions to `APPROVED`. Visible in feed within 5 seconds. |
-| 52 | User A pins the now-approved post. | Pin indicator visible. Post pinned at position 1 across all sort modes. |
-| 53 | User A disables the approval requirement. | Setting reverted; new posts no longer need approval. |
-| 54 | Log in as **User D**. Create `Restricted Topic Hub` (Visibility = Restricted). | Created at `/c/restricted-topic-hub`. User D listed as Moderator. Badge reads `Restricted`. |
-| 55 | Log in as User B. Navigate to `/c/restricted-topic-hub`. | Page loads with full read visibility. `Create Post` UI hidden/disabled; `Request Membership` button shown. |
-| 56 | User B clicks `Request Membership`. | Status `Pending`. |
-| 57 | User D approves User B's membership. | Status `Approved Member`. |
-| 58 | User B creates a Text post in `Restricted Topic Hub`. | Published `APPROVED`; visible in feed. |
-| 59 | User D creates `Private Topic Hub` (Visibility = Private). | Created at `/c/private-topic-hub`. Badge reads `Private`. |
-| 60 | Log in as User C. Navigate to `/c/private-topic-hub`. | HTTP 403 or "Members only" page. Name/description/rules/posts not revealed. |
-| 61 | User C clicks `Request Membership`. | Status `Pending`. |
-| 62 | User D approves User C. | Status `Approved Member`. |
-| 63 | User C navigates to `/c/private-topic-hub`. | Full visibility now available. |
-| 64 | Log in as User A. `Backend Engineering Hub` → `Leave Community` → confirm. | User A removed within 2 seconds. Community remains. |
-
-### Requirement IDs covered
-
-1.1.7.1.1, 1.1.7.1.2, 1.1.7.1.3, 1.1.7.1.4, 1.1.7.1.5, 1.1.7.1.6, 1.1.7.1.7, 1.1.7.1.8, 1.1.7.1.9, 1.1.7.1.10, 1.1.7.1.11, 1.1.7.1.12, 1.1.7.1.13, 1.1.7.1.14, 1.1.7.1.15, 1.1.7.1.16, 1.1.8.1.1, 1.1.8.1.2, 1.1.8.1.3, 1.1.8.1.4, 1.1.8.1.5, 1.1.8.1.6, 1.1.8.1.7, 1.1.8.1.8, 1.1.8.1.9, 1.1.8.1.10, 1.1.8.1.11, 1.1.8.1.12, 1.1.8.1.13, 1.1.8.2.1, 1.1.8.2.2, 1.1.8.2.3, 1.1.8.2.4, 1.1.8.2.5, 1.1.8.2.6, 1.1.9.1, 1.1.9.2, 1.1.9.3, 1.1.9.4, 1.1.9.5, 1.1.9.6, 1.1.10.1, 1.1.10.2, 1.1.10.3, 1.1.10.4, 1.1.10.5, 2.3.4
-
-**Total: 47 requirements**
-
-### Step-to-requirement traceability
-
-| Requirement | Step(s) |
-|---|---|
-| 1.1.7.1.1 Eligible users create communities | 10 |
-| 1.1.7.1.2 Unique community name | 4, 13 |
-| 1.1.7.1.3 Title required | 5 |
-| 1.1.7.1.4 Description required | 6 |
-| 1.1.7.1.5 Rules required | 7 |
-| 1.1.7.1.6 Topic required | 8 |
-| 1.1.7.1.7 Visibility public/restricted/private | 9, 54, 59 |
-| 1.1.7.1.8 Unique URL per community | 10, 14 |
-| 1.1.7.1.9 Names unique platform-wide | 13 |
-| 1.1.7.1.10 Names not editable after creation | 11 |
-| 1.1.7.1.11 Creator becomes first moderator | 10, 54, 59 |
-| 1.1.7.1.12 Public communities joinable without approval | 16 |
-| 1.1.7.1.13 Users can leave communities | 64 |
-| 1.1.7.1.14 Restricted: public read, mod-approved write | 55, 56, 57, 58 |
-| 1.1.7.1.15 Private: mod-approved read+write | 60, 61, 62, 63 |
-| 1.1.7.1.16 Mods approve/reject membership | 57, 62 |
-| 1.1.8.1.1 Create posts if rules allow | 17 |
-| 1.1.8.1.2 Text posts | 17 |
-| 1.1.8.1.3 Image posts | 19 |
-| 1.1.8.1.4 Video posts | 20 |
-| 1.1.8.1.5 Link posts | 21 |
-| 1.1.8.1.6 Poll posts | 22 |
-| 1.1.8.1.7 Edit own posts | 18 |
-| 1.1.8.1.8 Delete own posts | 26 |
-| 1.1.8.1.9 Share posts | 25 |
-| 1.1.8.1.10 Save/bookmark posts | 24 |
-| 1.1.8.1.11 Enforce platform + community rules pre-publish | 23 |
-| 1.1.8.1.12 Mod-approved posts | 49, 50, 51 |
-| 1.1.8.1.13 Mod pin posts | 52 |
-| 1.1.8.2.1 Comment on posts | 28 |
-| 1.1.8.2.2 Reply to comments | 29 |
-| 1.1.8.2.3 Edit own comments | 30 |
-| 1.1.8.2.4 Delete own comments | 31 |
-| 1.1.8.2.5 Up/downvote comments | 34 |
-| 1.1.8.2.6 Awards on comments | 35 |
-| 1.1.9.1 Upvote posts | 32 |
-| 1.1.9.2 Downvote posts | 33 |
-| 1.1.9.3 Visibility ranking by votes | 40, 42 |
-| 1.1.9.4 User reputation from upvotes | 32, 34, 36 |
-| 1.1.9.5 Separate post-reputation and comment-reputation | 36 |
-| 1.1.9.6 Reputation as anti-spam signal | 48 |
-| 1.1.10.1 Personalized home feed | 37 |
-| 1.1.10.2 Platform-wide popular feed | 38 |
-| 1.1.10.3 Community-specific feed | 39 |
-| 1.1.10.4 Sort modes hot/new/top/rising/controversial | 40, 41, 42, 43, 44 |
-| 1.1.10.5 Ranking factors: votes, engagement, freshness, subscriptions | 37, 40, 43 |
-| 2.3.4 Community feed near-real-time | 46 |
-
----
 
 ## AT-05: End-to-End Abuse Mitigation — Automated Detection, User Reporting, and Escalated Admin Resolution
 
@@ -409,6 +253,262 @@ Verifies the end-to-end lifecycle of a community on the platform via the web app
 | 11 | Performance | Load test simulating **5,000 concurrent mentor-mentee messaging sessions**. | System sustains load; latency under 2 seconds. |
 | 12 | Performance | Trigger recommendation engine under the 5,000-user load. | Pipeline returns diverse mentor suggestions without crashing. |
 | 13 | Performance | Script simulating **1,000 posts/second** concurrent content creation. | Posts saved successfully — high-volume scalability proven. |
+
+---
+
+## AT-08: Social feed post lifecycle — create, edit, delete, like, comment, bookmark
+
+**Author:** Mehmet Bora Sarıoğlu
+**Feature:** Social Feed
+
+**Description:** Verifies the end-to-end lifecycle of a feed post on the web app: an author creates a post with text and hashtags, edits it, another authenticated user likes and comments, the author bookmarks a third party's post and finds it on their bookmarks page, the author deletes their own post, and a viewer-side check confirms the deletion.
+
+**Prerequisite:**
+- The web app is reachable and the latest backend is serving requests.
+- Two verified user accounts exist (one Mentor, one Mentee) with completed profiles. Their credentials are known.
+- The mentor is logged in via the production login form; the mentee logs in in a separate browser context.
+
+### Test Steps
+
+| # | Instruction | Expectation | Requirements |
+|---|---|---|---|
+| 1 | Mentor opens `/feed` and clicks the New post toggle. | Composer expands; body textarea and Publish button are visible. | 1.1.7.1 |
+| 2 | Mentor enters body `Kickoff reflections #mentorship #reflection` and clicks Publish. | Post appears at the top of the For You list with the author's first name, body text, and two hashtag chips. | 1.1.7.1, 1.1.7.2, 1.1.7.8 |
+| 3 | Mentor opens the post's menu and chooses Edit. | Edit modal opens with the existing body pre-filled. | 1.1.7.9 |
+| 4 | Mentor changes body to `Kickoff reflections — first week wrap #mentorship #reflection` and clicks Save. | Modal closes; the card body reflects the new text and an `edited` badge is visible. | 1.1.7.9 |
+| 5 | Mentee opens `/feed` in a separate context and locates the post. | Post is visible in the For You list with the same body and hashtags. | 1.1.7.3 |
+| 6 | Mentee clicks the Like button on the mentor's post. | Like icon flips to the liked state; like count increments by 1 and persists on refresh. | 1.1.7.5 |
+| 7 | Mentee clicks Comment, enters `Looking forward to week two.`, submits. | Comment appears under the post with the mentee's first name. | 1.1.7.6 |
+| 8 | Mentee clicks Bookmark on the same post. | Bookmark icon flips to saved state. | 1.1.7.12 |
+| 9 | Mentee opens `/feed/bookmarks`. | Bookmarks page shows the mentor's post. | 1.1.7.12 |
+| 10 | Mentor opens the post's menu and chooses Delete, confirming. | The post disappears from the mentor's view. Mentee's refresh of `/feed` no longer shows it; their bookmark row is empty or marked unavailable. | 1.1.7.10 |
+
+---
+
+## AT-09: Following feed near-real-time updates
+
+**Author:** Mehmet Bora Sarıoğlu
+**Feature:** Social Feed — Following tab + STOMP fan-out
+
+**Description:** Verifies that a post published by a followed user surfaces in the follower's Following feed within the 5-second non-functional budget without a manual page refresh. Covers the STOMP `/topic/feed.{userId}` push contract.
+
+**Prerequisite:**
+- Two verified user accounts A and B exist. A follows B (follow relation already established via API seed or a prior step).
+- Both users are logged in concurrently in separate browser contexts.
+
+### Test Steps
+
+| # | Instruction | Expectation | Requirements |
+|---|---|---|---|
+| 1 | User A opens `/feed` and switches to the Following tab. | Tab activates; the Following list renders A's followee posts (or an empty-state if none yet). | 1.1.7.4 |
+| 2 | Confirm A's STOMP client is connected (the Following tab is wired to `/topic/feed.{A.id}`). | The Playwright spec waits for the WebSocket upgrade response from `/ws`. | 1.1.7.4 |
+| 3 | User B publishes a new feed post via `POST /api/feed/posts` (API-driven so the timing is deterministic). | Backend responds 201 with the new post id. | 1.1.7.1 |
+| 4 | Record `t0` = the moment B's POST returned. | Test captures `Date.now()` after the API call resolves. | 2.3.4 |
+| 5 | User A's Following tab observes the post without a refresh. | The new post appears at position 1 in A's list. | 2.3.4 |
+| 6 | Record `t1` = the moment A's DOM reflects the new post. | `t1 - t0 <= 5_000` ms. The SLA assertion fails the test if the budget is exceeded. | 2.3.4 |
+| 7 | User A clicks the post to open the detail view. | Detail view renders the full body, author, hashtags, attachments. | 1.1.7.1 |
+| 8 | Disconnect A's WebSocket (simulate network drop in the spec). | The STOMP client's reconnect timer kicks in. | n/a (resilience) |
+| 9 | User B publishes a second post while A is disconnected; A's WS reconnects. | When A reconnects, the second post arrives via the next CONNECT — observed in A's list. | 1.1.7.4, 2.3.4 |
+| 10 | User A unfollows B; B publishes a third post. | A does NOT receive the third post on the Following tab. | 1.1.1.1.15 |
+
+---
+
+## AT-10: Personalized For-You feed and explore recommendations with factors
+
+**Author:** Mehmet Bora Sarıoğlu
+**Feature:** Recommendation system — feed + mentor discovery
+
+**Description:** Verifies the personalized For-You feed and the explore mentor recommendations, including the explanation contract: every recommended mentor card carries one or more factor chips, and at least one card in the page is flagged as a diverse pick.
+
+**Prerequisite:**
+- A mentee account exists with declared interests and a major. The mentee is logged in.
+- At least 5 mentor profiles exist with overlapping and non-overlapping interest sets so the ranker has both relevant and diverse candidates.
+
+### Test Steps
+
+| # | Instruction | Expectation | Requirements |
+|---|---|---|---|
+| 1 | Mentee opens `/feed` on the For You tab. | Feed loads with at least one recommended post or — if cold-start — an empty-state plus a follow-recommendation rail. | 1.1.7.3, 1.1.2.8 |
+| 2 | Inspect the response from `GET /api/feed/for-you`. | Response is a paginated list ordered by ranker score; each item exposes the underlying `factors` array. | 1.1.7.3 |
+| 3 | Mentee opens `/explore`. | The mentor grid renders ≥ 3 mentor cards. | 1.1.2.1 |
+| 4 | Each mentor card displays at least one factor chip (e.g. `shared-interest`, `network-proximity`, `popular-in-<major>`). | Every visible card has a non-empty factors region. | 1.1.2.4 |
+| 5 | At least one mentor card in the page is labeled as a `diverse-pick` (chip text or pill). | The diverse-pick is present and visually distinguished from default-relevance picks. | 1.1.2.3 |
+| 6 | Mentee toggles the AI-match mode (if surfaced) and waits for the grid to re-render. | The grid replaces baseline cards with `MatchCard` cards that show explanation chips per mentor. | 1.1.2.1, 1.1.2.4 |
+| 7 | Mentee enters a keyword in the explore search box and submits. | The grid filters to mentors matching the keyword; factor chips remain attached to each card. | 1.1.1.1.10 |
+| 8 | Mentee clears the search. | Default ranked grid is restored. | 1.1.1.1.10 |
+| 9 | Mentee clicks the Follow button on a recommendation rail card. | The card transitions to a followed state; the follow persists on refresh. | 1.1.1.1.14 |
+| 10 | Mentee returns to the For You tab. | The newly followed user's recent posts appear higher in the For You ranking than before (or at minimum, are no longer filtered out). | 1.1.7.3, 1.1.2.8 |
+
+---
+
+## AT-11: Mentor matching with mentee privacy guarantees
+
+**Author:** Mehmet Bora Sarıoğlu
+**Feature:** Mentorship matching + 1.1.2.5 privacy gate
+
+**Description:** Verifies that when a mentor inspects a candidate mentee profile (during the recommendation or inbox flow), the mentee's surname and profile photo are hidden — only the first name is visible. Also covers the request-acceptance flow end-to-end.
+
+**Prerequisite:**
+- One mentor and one mentee account exist; the mentee has a surname set on their profile and has uploaded a profile photo.
+- Both users are logged in in separate contexts.
+
+### Test Steps
+
+| # | Instruction | Expectation | Requirements |
+|---|---|---|---|
+| 1 | Mentee opens `/explore`, locates the mentor, clicks Send request, fills the message, submits. | Modal closes; the card flips to a "Sent" state. | 1.1.1.1.4 |
+| 2 | Mentor opens `/home`; the mentor inbox panel shows one pending request. | The inbox row is present and labeled by the mentee's `firstName` only. | 1.1.1.2.4 |
+| 3 | Mentor opens the candidate profile preview from the inbox row. | The preview panel renders the mentee's first name, declared interests, goals, and major. | 1.1.1.2.4 |
+| 4 | Inspect the preview for the mentee's surname. | The surname is NOT present anywhere in the preview DOM. | 1.1.2.5 |
+| 5 | Inspect the preview for the mentee's profile photo. | The photo is NOT rendered. A neutral placeholder (initial or icon) is shown instead. | 1.1.2.5 |
+| 6 | Mentor inspects the GET `/api/mentorship-requests` payload for this request. | The payload's `menteeLastName` is null and `menteeProfilePhoto` is null. | 1.1.2.5 |
+| 7 | Mentor clicks Accept and selects a 3-month duration. | The request transitions to ACCEPTED; both sides receive a `REQUEST_ACCEPTED` notification. | 1.1.1.2.5, 1.2.1.5 |
+| 8 | After acceptance, mentor opens the now-active mentorship's detail page. | The mentee's full name (first + last) IS now visible — the privacy gate only applies pre-acceptance. | 1.1.2.5 |
+| 9 | Mentor opens the mentee's avatar in the detail page. | The mentee's profile photo IS now rendered. | 1.1.2.5 |
+| 10 | Mentor returns to the inbox panel. | The pending row is gone; only the ACTIVE mentorship is shown in the Active section. | 1.1.1.2.5 |
+
+---
+
+## AT-12: Mentor capacity and request gating
+
+**Author:** Mehmet Bora Sarıoğlu
+**Feature:** Mentor capacity (1.1.1.2.11) + mentorship request flow
+
+**Description:** Verifies that a mentor's configured maximum mentee capacity is enforced: accepting requests up to the limit succeeds, the next request beyond the limit is rejected with a clear error, and once a mentee terminates the relationship the slot frees and the mentor can accept again.
+
+**Prerequisite:**
+- One mentor account with `maxMenteeCapacity` initially set to 2. The mentor is logged in.
+- Three mentee accounts exist (M1, M2, M3), each logged in in their own context.
+
+### Test Steps
+
+| # | Instruction | Expectation | Requirements |
+|---|---|---|---|
+| 1 | Mentor opens `/profile`, sets max mentee capacity to 1, saves. | The setting persists; a refresh shows the new value. | 1.1.1.2.11 |
+| 2 | M1 sends a mentorship request to the mentor. | Backend accepts the request (201). | 1.1.1.1.4 |
+| 3 | Mentor accepts M1's request with 3-month duration. | M1 becomes the mentor's active mentee; the mentorship is ACTIVE. | 1.1.1.2.5 |
+| 4 | Mentor's `currentMenteeCount` is now 1 (= capacity). | Confirmed via `GET /api/users/me/mentor`. | 1.1.1.2.11 |
+| 5 | M2 attempts to send a mentorship request to the mentor. | The request is rejected with HTTP 409 and a body indicating capacity is reached. The mentor's inbox does NOT show a pending row from M2. | 1.1.2.7 |
+| 6 | M2's UI shows a clear error stating the mentor is at capacity. | Inline error or toast surfaces the message; the request modal does not silently swallow the failure. | 1.1.2.7 |
+| 7 | Mentor increases max mentee capacity to 2, saves. | Setting persists. | 1.1.1.2.11 |
+| 8 | M2 retries the request. | Accepted (201); mentor's inbox now shows the pending row. | 1.1.1.1.4, 1.1.1.2.5 |
+| 9 | Mentor accepts M2; M1 then cancels their mentorship via `Cancel mentorship`. | M2 is ACTIVE; M1 is CANCELLED; mentor's currentMenteeCount = 1. | 1.1.1.1.12 |
+| 10 | M3 sends a request. | Accepted (201) because a slot is free. Mentor sees the pending row in the inbox. | 1.1.2.7 |
+
+---
+
+## AT-13: Scheduler-driven auto-decline and auto-completion
+
+**Author:** Mehmet Bora Sarıoğlu
+**Feature:** Meeting auto-decline (1.1.4.7) + mentorship auto-termination (1.1.4.10)
+
+**Description:** Verifies the two scheduler-driven state transitions: a meeting that the mentee does not confirm before its deadline is auto-declined and the mentor is notified, and an active mentorship whose end date has passed is auto-completed. Uses test-support endpoints (`/api/test/trigger-meeting-auto-decline`, `/api/test/trigger-mentorship-auto-completion`) so the spec doesn't have to wait on the production cron windows.
+
+**Prerequisite:**
+- A mentor and mentee with an active 3-month mentorship and a shared goal already defined.
+- `APP_TEST_ENDPOINTS_ENABLED=true` so the trigger endpoints are wired.
+
+### Test Steps
+
+| # | Instruction | Expectation | Requirements |
+|---|---|---|---|
+| 1 | Mentor schedules a one-time meeting via `POST /api/mentorships/{id}/meetings` with a start time 30 minutes from now and a confirmation deadline already in the past (5 minutes ago). | Meeting created in PENDING_CONFIRMATION. | 1.1.4.3, 1.1.4.6 |
+| 2 | Confirm the meeting status via `GET /api/meetings/{id}`. | Status is PENDING_CONFIRMATION. | 1.1.4.6 |
+| 3 | Trigger the auto-decline scheduler via `POST /api/test/trigger-meeting-auto-decline`. | Endpoint returns 200 with `{processedCount, triggeredAt}`. | n/a (test infra) |
+| 4 | Re-read the meeting. | Status transitions to EXPIRED. | 1.1.4.7 |
+| 5 | Mentor opens `/notifications`. | A new MEETING_NOT_CONFIRMED notification (or equivalent) is present pointing at this meeting. | 1.1.4.7, 1.2.1.4 |
+| 6 | Backdate the mentorship's `endDate` to one minute ago via a test-support helper (or set duration appropriately at acceptance time so this naturally passes). | The mentorship row's endDate is in the past; status still ACTIVE. | 1.1.4.10 |
+| 7 | Trigger the auto-completion scheduler via `POST /api/test/trigger-mentorship-auto-completion`. | Endpoint returns 200 with `{completedCount}`. | n/a (test infra) |
+| 8 | Re-read the mentorship via `GET /api/mentorships/{id}`. | Status transitions to COMPLETED; `terminatedAt` is set; `terminatedByUserId` is null (system-initiated). | 1.1.4.10 |
+| 9 | Both mentor and mentee open `/notifications`. | Each sees a MENTORSHIP_AUTO_COMPLETED notification (or equivalent). | 1.1.4.10, 1.2.1.4 |
+| 10 | Mentor opens `/mentorships?status=COMPLETED`. | The mentorship appears under the Past tab; not under Active. | 1.1.1.2.17 |
+
+---
+
+## AT-14: Milestone and task lifecycle with timeline auto-refresh
+
+**Author:** Mehmet Bora Sarıoğlu
+**Feature:** Goals, milestones, tasks, progress timeline
+
+**Description:** Verifies the mentor-driven milestone-and-task lifecycle on the mentorship detail page: defining a shared goal unlocks milestone creation, milestones added or edited in place trigger a timeline refresh without a page reload, tasks are assigned and progressed through their states, and the progress view reflects the rolled-up state.
+
+**Prerequisite:**
+- An active mentorship between a mentor and mentee, no shared goal yet defined.
+- Both users logged in (mentor view drives most steps).
+
+### Test Steps
+
+| # | Instruction | Expectation | Requirements |
+|---|---|---|---|
+| 1 | Mentor opens the mentorship detail page. | The "Define a shared goal" CTA card is visible; the Milestones section shows the friendly "define a shared goal first" message. | 1.1.5.6 |
+| 2 | Mentor clicks Add goal, fills `Build a portfolio project end-to-end`, saves. | The goal is saved; the CTA card disappears; the Milestones section now allows adding milestones. | 1.1.5.6 |
+| 3 | Mentor adds a milestone titled `Repo scaffolded` with target date in 14 days. | The new milestone card appears in the Milestones section AND a corresponding pill appears on the timeline — both without a manual page refresh. | 1.1.5.7, 1.1.5.11 |
+| 4 | Mentor edits the milestone's target date to 21 days from now. | The timeline pill repositions immediately; the change persists on refresh. | 1.1.5.12 |
+| 5 | Mentor creates a task with deadline in 7 days. | Task appears in the mentee's task list; an event dot is added to the timeline. | 1.1.5.1, 1.1.5.11 |
+| 6 | Mentee submits the task with a short submission text. | Task status transitions to SUBMITTED; mentor receives a TASK_SUBMITTED notification. | 1.1.5.2, 1.2.1.7 |
+| 7 | Mentor reviews the task with status `COMPLETED` and structured feedback. | Task status is COMPLETED; mentee sees the feedback. | 1.1.5.3, 1.1.1.1.7 |
+| 8 | Trigger the reminder scheduler via `POST /api/test/trigger-reminder-scheduler` after creating a new task with a deadline inside the 24h window. | A TASK_DEADLINE_REMINDER notification is created for the mentee for that task. | 1.1.5.8, 1.2.1.7 |
+| 9 | Mentor opens the progress view of the mentorship. | Aggregated counts of milestones and tasks (total + completed) match the state created above. | 1.1.5.5, 1.1.1.1.7 |
+| 10 | Mentor opens the timeline. | Start marker, end marker, today marker, the milestone pill, and the task event dot are all present and ordered chronologically. | 1.1.5.9, 1.1.5.10, 1.1.5.13 |
+
+---
+
+## AT-15: Past mentorships, admin direct messaging, and banned-state banner
+
+**Author:** Mehmet Bora Sarıoğlu
+**Feature:** Mentorship history (#408) + admin DM (1.1.1.3.4) + temporary ban (2.2.4)
+
+**Description:** Verifies three independent product surfaces an active user encounters during the end-of-lifecycle stage: browsing past mentorships, receiving an admin DM, and seeing the banned-state banner when the system enforces a temporary ban. The temporary-ban path is exercised by the cancel-threshold behaviour at 2.2.4.
+
+**Prerequisite:**
+- A mentee account with at least one COMPLETED and one ACTIVE mentorship in their history.
+- An admin account is logged in in a separate context for the DM step.
+- The cancel-cooldown threshold is configured to a small value (`app.bans.threshold=3`) so the test can trigger a temporary ban deterministically.
+
+### Test Steps
+
+| # | Instruction | Expectation | Requirements |
+|---|---|---|---|
+| 1 | Mentee opens `/mentorships`. | The page renders with Active and Past tabs; Active is the default. The active mentorship is visible. | 1.1.1.1.16, 1.1.1.2.17 |
+| 2 | Mentee switches to the Past tab. | The completed mentorship is visible with its end date and status badge. | 1.1.1.1.16 |
+| 3 | Mentee clicks the past mentorship row. | Navigates to `/mentorships/:id` showing the completed-state detail view (no further actions besides rate). | 1.1.1.1.11 |
+| 4 | Admin opens `/admin` (gated by `AdminRoute`). | The admin console page renders. | 1.1.1.3.4 |
+| 5 | Admin opens the Send direct message form, enters the mentee's user id and a body, clicks Send. | Backend responds 200; admin UI shows a success toast. | 1.1.1.3.4 |
+| 6 | Mentee opens `/messages`. | A conversation labeled as an ADMIN_DIRECT thread is present with the admin's message in it. | 1.1.1.3.4 |
+| 7 | Mentee cancels 3 mentorships within the cancel-cooldown window (using fresh active mentorships seeded for this purpose) so the cancel count crosses the configured threshold. | Each cancel returns 200; after the threshold cross, the next protected request returns 403 with `body.code = 'BANNED_UNTIL'`. | 2.2.4 |
+| 8 | Mentee reloads the app or attempts any further mentorship action. | The frontend's 403 interceptor dispatches `auth:banned`; AuthContext flips banned state; `BannedStateBanner` becomes visible at the top of every authenticated page. | 2.2.4 |
+| 9 | The banner displays the ban reason and a localized `expiresAt` timestamp. | Both fields render non-empty; the banner stays visible across navigation within the session. | 2.2.4 |
+| 10 | The configured ban window elapses (or the test fast-forwards via a test-support trigger). The mentee reloads. | The banner disappears; protected requests succeed again; the user can resume normal usage. | 2.2.4 |
+
+---
+
+## AT-16: Mobile parity — feature reachability across the React Native app
+
+**Author:** Mehmet Bora Sarıoğlu
+**Feature:** Web + mobile parity (2.1.2)
+
+**Description:** Verifies that the mobile React Native app delivers the same end-user-facing capabilities as the web app for the core flows: authentication, feed browse, mentor discovery, mentorship view, milestones, scheduled meetings, and notifications. Runs as a Maestro flow against a development build of the Expo app; the build must include `testID` props on the target screens (already landed in #573).
+
+**Prerequisite:**
+- Maestro CLI installed locally; an iOS Simulator or Android Emulator boots successfully.
+- The mobile app is built with `EXPO_PUBLIC_BACKEND_URL` pointing at the test backend.
+- The backend is reachable on the loopback the device uses (`http://10.0.2.2:8080` on Android emulator, `http://localhost:8080` on iOS simulator).
+- A seeded mentee account exists with at least one active mentorship and one scheduled meeting.
+
+### Test Steps
+
+| # | Instruction | Expectation | Requirements |
+|---|---|---|---|
+| 1 | Launch the app to the login screen and fill the email field via `id: login.email-input`. | The input receives the value; the controlled state is in sync (no empty submission). | 2.1.2, 1.2.3.5 |
+| 2 | Fill the password field via `id: login.password-input` and tap `login.submit-button`. | The app transitions to the authenticated home screen within 10s. | 1.2.3.5 |
+| 3 | Tap the feed tab via `id: tabs.feed`. | The Feed screen renders at least one post card. | 1.1.7.1, 2.1.2 |
+| 4 | Tap a post's like button via `id: feed.post-like.${postId}`. | Like state toggles. | 1.1.7.5 |
+| 5 | Tap the explore tab and assert at least one mentor card is visible via `id: explore.mentor-card.${mentorId}`. | The Explore screen renders mentor cards. | 1.1.2.1, 2.1.2 |
+| 6 | Tap the home tab. Assert the Active tab is selected and at least one mentorship card is visible. | The Home screen renders the active mentorship. | 1.1.1.1.16, 2.1.2 |
+| 7 | Tap the active mentorship card to open the connection profile. | The connection profile screen renders the mentor's first name and the shared goal. | 1.1.1.2.4, 2.1.2 |
+| 8 | Tap `milestones.add-button` (mentor view) or the milestones list (mentee view); assert at least one milestone card is reachable via `id: milestones.card.${milestoneId}`. | The Milestones screen renders the milestone(s). | 1.1.5.7, 2.1.2 |
+| 9 | Navigate to the Meetings/Sessions screen; assert the seeded meeting card via `id: meetings.card.${meetingId}` and that its join button (`meetings.upcoming-join`) is present. | The Meetings screen renders the scheduled meeting. | 1.1.4.5, 2.1.2 |
+| 10 | Tap `home.notifications-button` and assert at least one notification item via `id: notifications.item.${notificationId}`. | The Notifications screen renders received notifications. | 1.2.1.4, 2.1.2 |
 
 ---
 
