@@ -1,18 +1,33 @@
 # Acceptance Tests
 
-> Originally documented in [Lab 9 Report](./Lab-9-Report). Extracted here so the seven concrete acceptance tests are discoverable from the sidebar.
+> Originally documented in [Lab 9 Report](./Lab-9-Report). Extracted here so each concrete acceptance test is discoverable from the sidebar. **Revised** so every test maps to requirements that exist in the current [Requirements](./Requirements) document and to backend behaviour that is actually shipped (the earlier community/moderator references were retired alongside the corresponding requirement-doc cleanup).
 
-The seven tests below collectively cover onboarding/auth, the mentorship lifecycle and blog, profile management, the full community lifecycle (47 requirements), abuse mitigation, cross-platform messaging, and non-functional posture. Each test follows the structure introduced in lectures: Test Case ID, Title, Pre-conditions, sequential Test Steps, Test Data, and Expected Results.
+The tests below collectively cover the full functional surface — onboarding/auth, mentorship lifecycle, profile management, social-feed reporting and admin resolution, cross-platform messaging, social feed, matching/privacy/capacity, scheduler-driven state transitions, milestones/tasks, past mentorships + admin DM + ban banner, mobile parity — plus profile-visibility enforcement, admin user-management reads, follow/recommendation graph, mentee cancellation + mentor early-end, mentor rating, and advanced mentor search. Each test follows the lecture format: Test Case ID, Title, Pre-conditions, sequential Test Steps, Test Data, and Expected Results.
 
-| ID | Author | Feature | Reqs | Steps |
-|---|---|---|---:|---:|
-| AT-01 | Muhammet Sami Çakmak | User Onboarding & Authentication | 16 | 9 |
-| AT-02 | Beratcan Doğan | Mentorship Lifecycle & Blog | — | 10 |
-| AT-03 | Övgü Su Afşar | Registration / Login / Profile Management | — | 10 |
-| AT-04 | Mehmet Bora Sarıoğlu | Community Lifecycle Management | 47 | 64 |
-| AT-05 | İbrahim Kayan | Abuse Mitigation Lifecycle | — | 21 |
-| AT-06 | Burak Ögüt | Cross-Platform Messaging, Reminders, Notifications | — | 14 |
-| AT-07 | Amin Abu-Hilga | Non-Functional Posture (Security, API, Performance) | 15 | 13 |
+| ID | Author | Feature | Steps |
+|---|---|---|---:|
+| AT-01 | Muhammet Sami Çakmak | User Onboarding & Authentication | 9 |
+| AT-02 | Beratcan Doğan | Mentorship Lifecycle & Mentor Feed Publishing | 10 |
+| AT-03 | Övgü Su Afşar | Registration / Login / Profile Management | 10 |
+| AT-04 | Mehmet Bora Sarıoğlu | Social-Feed Reporting, Search, and Sharing Lifecycle | 14 |
+| AT-05 | İbrahim Kayan | Polymorphic Reporting, Auto-Ban, and Admin Resolution | 14 |
+| AT-06 | Burak Ögüt | Cross-Platform Messaging, Reminders, Notifications | 14 |
+| AT-07 | Amin Abu-Hilga | Non-Functional Posture (Security, API, Performance) | 13 |
+| AT-08 | — | Social feed post lifecycle | 10 |
+| AT-09 | — | Following feed near-real-time updates | 6 |
+| AT-10 | — | For-You feed and explore recommendations with factors | 4 |
+| AT-11 | — | Mentor matching with mentee privacy mask | 6 |
+| AT-12 | — | Mentor capacity and request gating | 5 |
+| AT-13 | — | Scheduler-driven auto-decline and auto-completion | 8 |
+| AT-14 | — | Milestone and task lifecycle with timeline auto-refresh | 8 |
+| AT-15 | — | Past mentorships, admin DM, and banned-state banner | 8 |
+| AT-16 | — | Mobile parity — feature reachability across the React Native app | 8 |
+| AT-17 | — | Server-side profile-visibility enforcement | 7 |
+| AT-18 | — | Admin user-list and report-queue reads | 7 |
+| AT-19 | — | Follow graph + follow-recommendation surface | 6 |
+| AT-20 | — | Mentee cancel-relationship and mentor early-end | 7 |
+| AT-21 | — | Mentor rating after relationship ends | 5 |
+| AT-22 | — | Advanced mentor search filter parameters | 7 |
 
 ---
 
@@ -68,12 +83,14 @@ A new user (mentor or mentee) must be able to register, verify their email, log 
 
 ---
 
-## AT-02: Mentor runs a complete mentorship lifecycle and publishes blog content
+## AT-02: Mentor runs a complete mentorship lifecycle and publishes feed content
 
 **Author:** Beratcan Doğan
-**Feature:** Mentorship Lifecycle & Blog
+**Feature:** Mentorship Lifecycle & Mentor Feed Publishing
 
-**Description:** Verifies that a mentor can run the full mentorship lifecycle (availability, request handling, scheduling, goal/task management, feedback, termination) and publish blog content visible to other users.
+**Description:** Verifies that a mentor can run the full mentorship lifecycle (availability, request handling, scheduling, goal/task management, feedback, early termination) and publish feed content visible on their public profile to other authenticated users. "Mentor feed posts" is the actual surface — the project never built a separate blog entity; `1.2.2.4` references the mentor's published feed posts on the profile.
+
+**Requirements covered:** `1.1.1.2.1`, `1.1.1.2.3`, `1.1.1.2.5`, `1.1.1.2.7`, `1.1.1.2.8`, `1.1.1.2.9`, `1.1.1.2.12`, `1.1.1.2.14`, `1.1.4.1`, `1.1.4.2`, `1.1.4.6`, `1.1.5.1`, `1.1.5.2`, `1.1.5.3`, `1.1.5.6`, `1.1.5.7`, `1.1.5.9`, `1.1.7.1`, `1.1.7.2`, `1.1.7.5`, `1.1.7.6`, `1.1.7.9`, `1.2.2.4`
 
 **Prerequisite:**
 - A verified mentor account with completed profile exists.
@@ -82,20 +99,20 @@ A new user (mentor or mentee) must be able to register, verify their email, log 
 
 ### Test Steps
 
-| # | Instruction | Expectation |
-|---|---|---|
-| 1 | Open the mentor dashboard and define weekly availability slots. | The availability calendar accepts the entries and saves the mentor's weekly schedule successfully. |
-| 2 | Open the candidate mentee profile from the recommendation notification. | The mentor receives a candidate recommendation notification and the mentee's full profile is displayed. |
-| 3 | Accept the mentorship request and select a duration of 1, 3, or 6 months. | The request is accepted, the duration is recorded, and the mentee is notified of the acceptance. |
-| 4 | Schedule recurring weekly meetings with the mentee using concrete dates. | The recurring meetings are saved and a confirmation notification is sent to both parties. |
-| 5 | Define a shared goal jointly with the mentee and add milestones under it. | The shared goal and its milestones are saved and visible on both mentor and mentee mentorship pages. |
-| 6 | Assign a weekly task with a deadline, then review the mentee's submission and provide structured feedback. | The task is delivered to the mentee with the correct deadline, the submission is reviewed, and feedback is recorded against the task. |
-| 7 | Open the progress tracking view of the mentorship. | The system displays task history and progress over time across tasks and milestones with accurate completion indicators. |
-| 8 | End the mentorship early after marking the goal as reached. | The mentorship is closed, the final status is recorded, and both users are notified. |
-| 9 | Publish a new blog post from the mentor account, then edit it. | The blog post is published and visible to all authenticated users; edits are saved and reflected on the post. |
-| 10 | Switch to another authenticated user, like and comment on the post, then open the mentor's public profile. | The like count and comment appear on the post, and the mentor's public profile lists their published blog posts. |
+| # | Instruction | Expectation | Reqs |
+|---|---|---|---|
+| 1 | Open the mentor dashboard and define weekly availability slots. | The availability calendar accepts the entries and saves the mentor's weekly schedule successfully. | 1.1.1.2.3, 1.1.4.1 |
+| 2 | Open the candidate mentee profile surfaced under recommendations. | The mentee's profile renders with first name and selected fields; surname and profile photo are masked under the 1.1.2.5 rule. | 1.1.1.2.4 |
+| 3 | Accept the mentorship request and select a duration of 1, 3, or 6 months. | The request is accepted, the duration is recorded, and the mentee is notified of the acceptance. | 1.1.1.2.5, 1.1.1.2.12 |
+| 4 | Schedule a recurring weekly meeting with the mentee using a concrete start date. | The recurring meeting is saved and a confirmation request is sent to the mentee. | 1.1.1.2.7, 1.1.4.2, 1.1.4.6 |
+| 5 | Define a shared goal jointly with the mentee and add at least one milestone under it. | The shared goal and its milestones are saved and visible on both mentor and mentee mentorship pages. | 1.1.5.6, 1.1.5.7 |
+| 6 | Assign a weekly task with a deadline, then review the mentee's submission and provide structured feedback. | The task is delivered to the mentee with the correct deadline, the submission is reviewed, and feedback is recorded against the task. | 1.1.5.1, 1.1.5.2, 1.1.5.3 |
+| 7 | Open the mentorship timeline view. | Tasks, milestones, and meetings are displayed in chronological order with a current-date indicator. | 1.1.5.9 |
+| 8 | End the mentorship early after marking the goal as reached. | The mentorship is closed, the final status is recorded, and both users are notified. | 1.1.1.2.9 |
+| 9 | Publish a new feed post with text + at least one hashtag, then edit it. | The post is published and visible on `/feed`; edits are saved and reflected on the card with an `edited` badge. | 1.1.7.1, 1.1.7.2, 1.1.7.9 |
+| 10 | Switch to another authenticated user, like and comment on the post, then open the mentor's public profile. | The like count and comment appear on the post; the mentor's public profile lists their published feed posts. | 1.1.7.5, 1.1.7.6, 1.2.2.4 |
 
-**Note:** Covers mentorship lifecycle (availability, requests, scheduling, goal/task/milestone management, feedback, progress, termination) and blog publishing/engagement on the mentor's public profile.
+**Note:** Covers mentorship lifecycle (availability, requests, scheduling, goal/task/milestone management, feedback, early termination) and feed-content publishing on the mentor's public profile.
 
 ---
 
@@ -132,52 +149,77 @@ A new user (mentor or mentee) must be able to register, verify their email, log 
 
 ---
 
+## AT-04: Social-Feed Reporting, Search, and Sharing Lifecycle
 
-## AT-05: End-to-End Abuse Mitigation — Automated Detection, User Reporting, and Escalated Admin Resolution
+**Author:** Mehmet Bora Sarıoğlu
+**Feature:** Social-Feed Reporting, Hashtag Search, and Share/Repost
+
+**Description:** Walks the full life of a social-feed post from a non-author viewer's perspective: discover via hashtag/keyword search, share (silent share + quote-share repost so it appears on the sharer's followers' feeds), report when abusive, and verify that the report routes to the admin queue. Replaces the empty AT-04 placeholder which previously referenced a Community/Moderator/Forum feature family that is not part of the [Requirements](./Requirements) document.
+
+**Requirements covered:** `1.1.6.1`, `1.1.6.4`, `1.1.7.1`, `1.1.7.2`, `1.1.7.3`, `1.1.7.4`, `1.1.7.5`, `1.1.7.6`, `1.1.7.7`, `1.1.7.8`, `1.1.7.11`, `1.1.7.12`, `1.1.1.3.1`, `1.1.1.3.2`
+
+**Prerequisite:**
+- Two verified accounts: a mentor `M` (author) and a mentee `E` (non-author viewer).
+- An admin account exists (server-side bootstrapper).
+- Both `M` and `E` are logged in in separate browser contexts; `E` follows `M` so the share/repost fanout has a recipient.
+
+### Test Steps
+
+| # | Instruction | Expectation | Reqs |
+|---|---|---|---|
+| 1 | `M` publishes a feed post with body "Hands-on machine learning project ideas #ml #portfolio" and the hashtags `ml`, `portfolio`. | 201; the post appears at the top of `M`'s feed with two hashtag chips. | 1.1.7.1, 1.1.7.2, 1.1.7.8 |
+| 2 | `E` opens `/feed` and finds the post via the For-You tab. | The post is ranked into For-You based on overlapping interests. | 1.1.7.3 |
+| 3 | `E` opens the Following tab. | The post is also visible because `E` follows `M`. | 1.1.7.4 |
+| 4 | `E` searches `/feed/search?q=ml`. | The post surfaces in the keyword search results. | 1.1.7.7 |
+| 5 | `E` searches `/feed/search?hashtag=portfolio`. | The post surfaces in the hashtag search results. | 1.1.7.7, 1.1.7.8 |
+| 6 | `E` likes the post and adds a comment. | Like count flips to 1 and persists on refresh; comment appears under the post with `E`'s first name. | 1.1.7.5, 1.1.7.6 |
+| 7 | `E` bookmarks the post. | The bookmark icon flips to saved; the post is listed under `/feed/bookmarks`. | 1.1.7.12 |
+| 8 | `E` clicks "Share" on the post and confirms the silent share action. | A share record is created; share count increments by 1 on the post. | 1.1.7.11 |
+| 9 | `E` clicks "Repost" and adds commentary "Saving for the weekend". | The post is reposted; on `E`'s followers' Following feed (if any), the post surfaces with the "shared by E" attribution and commentary. | 1.1.7.11 |
+| 10 | `E` opens the post's overflow menu and clicks "Report". | A modal opens with category dropdown (HARASSMENT / INAPPROPRIATE_BEHAVIOR / SPAM / MISLEADING_PROFILE / OTHER) and a description field. | 1.1.6.1 |
+| 11 | `E` selects `INAPPROPRIATE_BEHAVIOR`, fills "manual smoke", and submits. | `POST /api/reports` returns 201; the active-report partial unique index now prevents `E` from filing a duplicate against the same post. | 1.1.6.1, 1.1.6.4 |
+| 12 | `E` attempts to file an identical second report against the same post. | The second submission returns 409 with `An active report already exists for this target`. | 1.1.6.1 |
+| 13 | Admin opens `/api/admin/reports?status=OPEN`. | The report appears in the queue with `targetType=POST`, denormalised `targetSummary` populated, and `reporterFirstName=E`. | 1.1.1.3.1, 1.1.1.3.2 |
+| 14 | Admin patches the report to `UNDER_REVIEW`, then `RESOLVED`. | Each transition returns 200 with `reviewedAt` populated and `reviewedById`/`reviewedByFirstName` set to the admin; the partial unique index releases so `E` can file a fresh report against the same target if needed. | 1.1.1.3.2 |
+
+**Note:** The 47-requirement "Community Lifecycle Management" planned for the previous version targeted a Community/Forum feature family that is not part of the project requirements; the actual social-feed surface that ships covers 12 `1.1.7.x` requirements plus the reporting + admin trio above.
+
+---
+
+
+## AT-05: End-to-End Abuse Mitigation — Polymorphic Reporting, Auto-Ban, Admin Resolution
 
 **Author:** İbrahim Kayan
 **Feature:** Platform Moderation, Abuse Reporting, and Admin Oversight
 
-**Description:** Verify the complete lifecycle of abuse mitigation. The test ensures that an abusive user is flagged by automated keyword filters, reported by community members, handled locally by Community Moderators (post removal, muting), and finally escalated to Platform Admins for a permanent ban.
+**Description:** Verify the lifecycle of abuse mitigation as it actually ships on the platform: a reporter files a polymorphic report (USER / POST / MENTORSHIP target), the system enforces self-report and duplicate-active guards, the admin reviews and transitions the report through the state machine, and the spam-bot detector together with the cancellation-frequency auto-ban path enforce 2.2.4 and 2.2.5. Rewrites the original draft of AT-05 which assumed a Community/Moderator feature family that is not part of the [Requirements](./Requirements) document.
 
-**Requirements covered:**
-- `1.1.11.2.3`, `1.1.11.2.5` (Automated filters detect prohibited words and flag suspicious activity)
-- `1.1.12.1`, `1.1.12.2` (Users can report community posts and comments)
-- `1.1.11.1.2`, `1.1.11.1.3`, `1.1.11.1.5` (Community Mods can remove posts/comments and mute users)
-- `2.2.8` (System detects coordinated abuse and surfaces clusters to Admins)
-- `1.1.1.3.1`, `1.1.1.3.2`, `1.1.1.3.3`, `1.1.11.3.4` (Admins investigate, review reports, ban users, and maintain ultimate authority)
+**Requirements covered:** `1.1.1.1.13`, `1.1.6.1`, `1.1.6.2`, `1.1.6.3`, `1.1.6.4`, `1.1.1.3.1`, `1.1.1.3.2`, `1.1.1.3.3`, `2.2.4`, `2.2.5`
 
 **Prerequisite:**
-- User **"Spammer A"** is registered.
-- User **"Member B"** is registered and belongs to the "Tech Community".
-- User **"Mod C"** is a Community Moderator for the "Tech Community".
-- User **"Admin D"** is a Platform Administrator.
-- The "Tech Community" has an automated moderation filter configured to block the word "HackTool".
+- User **Reporter E** (mentee, verified).
+- User **Reportee M** (mentor, verified, completed profile, available for mentorship requests).
+- User **Admin D** (Platform Administrator, server-side bootstrapper-created).
+- Spam-bot detection (`#345`) and cancellation-frequency auto-ban (`2.2.4`, threshold property `app.bans.threshold=3`) are wired and enabled.
 
 ### Test Steps
 
-| # | Instruction | Expectation |
-|---|---|---|
-| 1 | Enter **Spammer A's** credentials on the Login Page and click "Login". | Spammer A is authenticated. |
-| 2 | Navigate to the "Tech Community" page and click "Create Post". | The post creation form appears. |
-| 3 | Enter the word "HackTool" in the post body and click "Submit". | The system accepts the post but automatically flags it. It does not appear on the public community feed. |
-| 4 | Navigate to an existing post and write an offensive comment, then click "Post". | The comment is successfully posted and visible. |
-| 5 | Click "Logout". | Spammer A is logged out. |
-| 6 | Enter **Member B's** credentials and click "Login". | Member B is authenticated. |
-| 7 | Navigate to the thread containing the offensive comment. | The comment is visible. |
-| 8 | Click "Report" next to the comment, select "Abusive", click "Submit". | A success message confirms the report was sent. |
-| 9 | Click "Logout". | Member B is logged out. |
-| 10 | Enter **Mod C's** credentials and click "Login". | Mod C is authenticated. |
-| 11 | Navigate to the "Community Moderation Queue". | The auto-flagged "HackTool" post and Member B's reported comment are both visible. |
-| 12 | Click "Remove" on the flagged post and on the reported comment. | Both items are permanently deleted from the community. |
-| 13 | Navigate to Spammer A's profile and click "Mute User". | Spammer A is restricted from interacting in the Tech Community. |
-| 14 | *System Background Check:* Wait 5 seconds for the system to process the moderation actions. | The system generates a "Coordinated Abuse Cluster" ticket and escalates to the Platform Admin queue. |
-| 15 | Click "Logout". | Mod C is logged out. |
-| 16 | Enter **Admin D's** credentials and click "Login". | Admin D is authenticated. |
-| 17 | Navigate to "Platform Admin Dashboard" → "Escalated Abuse" tab. | The system-generated ticket regarding Spammer A is visible. |
-| 18 | Click "Review Ticket" for Spammer A. | A complete audit trail (removed post, reported comment, mute action) is displayed. |
-| 19 | Click "Permanent Ban" and confirm. | A success message appears. Spammer A is banned. |
-| 20 | Click "Logout". | Admin D is logged out. |
+| # | Instruction | Expectation | Reqs |
+|---|---|---|---|
+| 1 | **Reporter E** logs in and files a USER report against **Reportee M** via `POST /api/reports` with `targetType=USER`, `targetId=M.id`, `problemType=HARASSMENT`, `description="repeated insults in messages"`. | 201; the report is persisted with `status=OPEN`. | 1.1.1.1.13, 1.1.6.3, 1.1.6.4 |
+| 2 | **Reporter E** lists `GET /api/reports/me`. | The report from step 1 appears with `reporterId=E.id`; BOLA is enforced so other users' reports are not surfaced. | 1.1.6.4 |
+| 3 | **Reporter E** attempts to file an identical second USER report against M. | 409 with `An active report already exists for this target` — partial unique index enforced. | 1.1.6.3, 1.1.6.4 |
+| 4 | **Reporter E** attempts to file a USER report against themselves (`targetId=E.id`). | 400 with `Users cannot report themselves`. | 1.1.6.3 |
+| 5 | A POST report by **Reporter E** against any feed post authored by M (`targetType=POST`, `problemType=INAPPROPRIATE_BEHAVIOR`). | 201; report is persisted with `status=OPEN` and `targetType=POST`. | 1.1.6.1, 1.1.6.4 |
+| 6 | A MENTORSHIP report by **Reporter E** for an ongoing mentorship between E and M (`targetType=MENTORSHIP`, `problemType=OTHER`). | 201; report is persisted with `status=OPEN` and `targetType=MENTORSHIP`. | 1.1.6.2, 1.1.6.4 |
+| 7 | **Admin D** opens `GET /api/admin/reports?status=OPEN` and confirms the three reports are queued with denormalised `targetSummary` (USER → "first last", POST → body excerpt, MENTORSHIP → "Mentor: X / Mentee: Y"). | All three reports listed; only ADMIN role can access this endpoint (other roles get 403). | 1.1.1.3.1, 1.1.1.3.2 |
+| 8 | **Admin D** patches the USER report to `UNDER_REVIEW`, then `RESOLVED`. | Each transition returns 200; `reviewedAt`, `reviewedById`, `reviewedByFirstName` are set on the response. | 1.1.1.3.2 |
+| 9 | **Admin D** attempts to transition the RESOLVED report back to UNDER_REVIEW. | 400 with `Invalid status transition: RESOLVED → UNDER_REVIEW`. | 1.1.1.3.2 |
+| 10 | **Admin D** bans **Reportee M** explicitly via `POST /api/admin/users/{M.id}/ban` with reason="repeated harassment" and duration=72h. | 200; M's profile now reflects `banStatus=ACTIVE` in `GET /api/admin/users?banStatus=ACTIVE`. | 1.1.1.3.3 |
+| 11 | M attempts to log in while the ban is active. | Login responds with the banned-user payload; mobile/web banner explains the ban with reason and `expiresAt`. | 1.1.1.3.3, 2.2.4 |
+| 12 | A separate mentee triggers the cancellation-frequency auto-ban: cancel 3 active mentorship requests (`POST /api/mentorship-requests/{id}/cancel`) within the configured window. | After the 3rd cancellation the system creates a `Ban` row with `source=MENTEE_CANCELLATION` and `reason="Frequent mentorship request cancellations"`; the auto-banned account fails the next login attempt. | 2.2.4 |
+| 13 | A bot-style script registers 25 accounts in 5 seconds from a single IP via `POST /api/auth/register`. | Spam-bot detection flips the offending IP to suspected; the new accounts are flagged with `is_suspected_bot=true`; subsequent attempts return 429. | 2.2.5 |
+| 14 | **Admin D** clears the bot flag on one false-positive via `POST /api/admin/users/{id}/clear-bot-flag` (per the AdminController admin escape hatch). | 200; the account's `is_suspected_bot` flag is reset and the user can register-flow normally. | 1.1.1.3.3 |
 | 21 | Attempt to log in again as **Spammer A**. | Login is blocked. The system displays: *"Account permanently banned by an Administrator."* |
 
 ---
@@ -509,6 +551,50 @@ A new user (mentor or mentee) must be able to register, verify their email, log 
 | 8 | Tap `milestones.add-button` (mentor view) or the milestones list (mentee view); assert at least one milestone card is reachable via `id: milestones.card.${milestoneId}`. | The Milestones screen renders the milestone(s). | 1.1.5.7, 2.1.2 |
 | 9 | Navigate to the Meetings/Sessions screen; assert the seeded meeting card via `id: meetings.card.${meetingId}` and that its join button (`meetings.upcoming-join`) is present. | The Meetings screen renders the scheduled meeting. | 1.1.4.5, 2.1.2 |
 | 10 | Tap `home.notifications-button` and assert at least one notification item via `id: notifications.item.${notificationId}`. | The Notifications screen renders received notifications. | 1.2.1.4, 2.1.2 |
+
+---
+
+## AT-17: Server-side profile-visibility enforcement
+
+**Feature:** Profile visibility blocking + 1.1.2.5 mask
+
+**Description:** Verifies that the `Mentee.profileVisibility` and `Mentor.profileVisibility` flags gate `GET /api/users/{id}`, mentor/mentee list endpoints, and matching results. Also re-verifies the 1.1.2.5 mask of mentee surname/photo when a mentor views the mentee.
+
+**Requirements covered:** `1.1.2.5`, `1.2.2.3`
+
+**Prerequisite:** Two mentors `M1` and `M2`, two mentees `E1` and `E2` registered + verified. An admin exists. All four sample personas default to `profileVisibility=true`.
+
+| # | Instruction | Expectation | Reqs |
+|---|---|---|---|
+| 1 | `M1` opens `GET /api/users/{E1.id}` (default visible). | 200; `firstName` present, `lastName=null`, `profilePhoto=null` (1.1.2.5 mask). | 1.1.2.5 |
+| 2 | `E1` `PATCH /api/users/me/mentee` with `{"profileVisibility": false}`. | 200; the mentee's row reflects `profileVisibility=false`. | 1.2.2.3 |
+| 3 | `M1` opens `GET /api/users/{E1.id}` again. | 403 with `Profile is private`. | 1.2.2.3 |
+| 4 | `E1` opens their own profile via `GET /api/users/{E1.id}`. | 200 with full payload — owner self-view bypasses the gate. | 1.2.2.3 |
+| 5 | `M1` `PATCH /api/users/me/mentor` with `{"profileVisibility": false}`; `M2` opens `GET /api/users/{M1.id}`. | M2 receives 403; private mentor blocked for another mentor viewer. | 1.2.2.3 |
+| 6 | `E2` opens `GET /api/users/mentors` and `GET /api/matching/mentors`. | Private mentor `M1` is absent from both list endpoints; only `M2` is visible. | 1.2.2.3 |
+| 7 | Admin opens `GET /api/users/mentors`. | Both `M1` (private) and `M2` are returned — admin bypass. | 1.2.2.3 |
+
+---
+
+## AT-18: Admin user-list and report-queue reads
+
+**Feature:** Admin panel reads (`/api/admin/users`, `/api/admin/reports`)
+
+**Description:** Validates the read side of the admin panel: paginated user list with role / banStatus / keyword filters, per-user detail with ban history, and the polymorphic-report queue with status filter and detail.
+
+**Requirements covered:** `1.1.1.3.1`, `1.1.1.3.2`, `1.1.1.3.3`
+
+**Prerequisite:** 5 seeded users (1 admin + 2 mentors + 2 mentees), one of which has at least one active ban.
+
+| # | Instruction | Expectation | Reqs |
+|---|---|---|---|
+| 1 | Non-admin calls `GET /api/admin/users`. | 403 with `Access denied`. | 1.1.1.3.1 |
+| 2 | Admin calls `GET /api/admin/users` with no filters. | 200; paginated list of all 5 users with `id, firstName, lastName, email, role, banStatus, suspectedBot, createdAt`. | 1.1.1.3.1, 1.1.1.3.2 |
+| 3 | Admin filters `?role=MENTOR`, `?role=MENTEE`, `?role=ADMIN`. | Each returns only that role; counts match seeded fixtures. | 1.1.1.3.1 |
+| 4 | Admin filters `?banStatus=ACTIVE`, `?banStatus=NONE`. | Correct partition by active ban; expired/lifted bans count as NONE. | 1.1.1.3.1, 1.1.1.3.3 |
+| 5 | Admin keyword `?q=demir`. | Only users whose firstName / lastName / email match `demir` are returned (ILIKE). | 1.1.1.3.1 |
+| 6 | Admin opens `GET /api/admin/users/{id}` for the banned user. | 200 with the merged `ProfileResponse` + `banHistory: List<BanResponse>` (newest first) + `suspectedBot` / `suspectedAt`. | 1.1.1.3.2, 1.1.1.3.3 |
+| 7 | Admin opens `GET /api/admin/reports?status=OPEN` (after a report was filed). | 200 with the queue; each row has the denormalised `targetSummary` and `reporterFirstName`. | 1.1.1.3.1, 1.1.1.3.2 |
 
 ---
 
