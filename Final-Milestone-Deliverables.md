@@ -407,4 +407,4 @@ curl -X GET "https://api.example.com/search?..." \
 - **Live Deployment:** _[URL]_
 - **README Instructions:** _[Link to README.md]_
 - **Docker Setup:** _[Link to docker-compose.yml]_
-- **Mobile APK:** _[https://github.com/bounswe/bounswe2026group7/releases/tag/final-milestone]_
+- **Mobile APK:** _[Link](https://github.com/bounswe/bounswe2026group7/releases/tag/final-milestone)_
