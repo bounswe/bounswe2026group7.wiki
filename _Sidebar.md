@@ -90,7 +90,7 @@
 ### Test Plan and Coverage
 * [Test Plan & Coverage (MVP)](https://github.com/bounswe/bounswe2026group7/wiki/Test-Plan-&-Coverage-Wiki-Page)
 * [Acceptance Testing Strategy](https://github.com/bounswe/bounswe2026group7/wiki/Acceptance-Testing-Strategy)
-* [Acceptance Tests (AT-01 to AT-07)](https://github.com/bounswe/bounswe2026group7/wiki/Acceptance-Tests)
+* [Acceptance Tests](https://github.com/bounswe/bounswe2026group7/wiki/Acceptance-Tests)
 * [Test Data Strategy](https://github.com/bounswe/bounswe2026group7/wiki/Test-Data-Strategy)
 * [Web Frontend Test Report](https://github.com/bounswe/bounswe2026group7/wiki/Web%E2%80%90Frontend%E2%80%90Test%E2%80%90Report)
 
