@@ -14,7 +14,7 @@ I used it especially for mentorship-related frontend work, mentor capacity/profi
 
 I used Google Antigravity with Gemini 3 Flash for more agentic development sessions. It helped me create implementation plans, inspect multiple files, apply frontend changes, debug authentication and persistence issues, review UI behavior, and evaluate acceptance criteria.
 
-I used it for mobile and web location entry features, recommendation transparency on the Explore page, notification UI updates, shared goal definition flow, profile and availability persistence fixes, mentee profile routing bugs, comment like functionality, mentorship request tests, mentorship progress/timeline UI improvements, and seed persona data improvements.
+I used it for web location entry features, recommendation transparency on the Explore page, notification UI updates, shared goal definition flow, profile and availability persistence fixes, mentee profile routing bugs, comment like functionality, mentorship request tests, mentorship progress/timeline UI improvements, and seed persona data improvements.
 
 #### ChatGPT
 
