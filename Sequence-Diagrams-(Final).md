@@ -1,7 +1,5 @@
 # Sequence Diagrams — Final Milestone
 
-UML sequence diagrams for the eight most reviewer-facing workflows shipped in the final-milestone release. Every participant corresponds to a real Spring component verified against `backend/src/main/java/com/group7/backend/`. Asynchronous boundaries (`AFTER_COMMIT` listeners, `@Async`, `@Scheduled`, STOMP, `REQUIRES_NEW`) are called out with notes so the diagram captures the side-effect topology, not just the happy-path RPC sequence.
-
 ## 1. Mentor discovery → request → accept → shared goal → first milestone
 
 Mentee browses ranked mentors via `MatchingController.getTopMentors`, sends a request via `MentorshipRequestController.createRequest`, the mentor accepts via `MentorshipService.acceptRequest` (which cancels every other pending request from this mentee), either party sets the shared goal, and the mentor creates the first milestone. `MentorshipPreconditions.requireSharedGoal` throws `GoalRequiredException` (HTTP 409 `GOAL_REQUIRED`) when a milestone is created before the shared goal is set.
@@ -49,7 +47,3 @@ Optional attachment upload via `AttachmentController.upload` (with per-user-hour
 `ReportController.createReport` validates the target type (`POST` / `USER` / `MENTORSHIP`), enforces the target's existence + visibility, rejects self-reports, prevents duplicates via a Postgres partial-unique-index translation in `ReportService`, and emits a `ReportSubmittedEvent`. The `ReportFanoutListener` (`@Async`, `AFTER_COMMIT`) fans out `REPORT_RECEIVED` notifications to every admin. Admin transitions the report via `AdminReportController.transition` gated by `ReportStatusMachine.assertValid`. Optional follow-up: admin bans the reported user via `AdminController.banUser`.
 
 ![SD-8: Report flow + admin resolve](images/final-milestone/seq-8-report-flow-puml.png)
-
-## Source
-
-PlantUML sources for all eight diagrams: `sources/final-milestone-diagrams/seq-1-onboarding.puml` through `seq-8-report-flow.puml` (this wiki). A single-file Mermaid alternative carrying the same eight workflows: `sources/final-milestone-diagrams/sequence-diagrams.md` (rendered alternative; 6 of 8 diagrams render natively in GitHub previews — the auto-completion and report-flow blocks use multi-`else` `alt` chains that the Mermaid v11 parser rejects but PlantUML handles cleanly, which is why this Final-Milestone wiki page uses the PlantUML PNGs as the canonical version).
