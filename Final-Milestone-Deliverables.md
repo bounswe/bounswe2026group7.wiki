@@ -530,10 +530,31 @@ curl -X GET "https://mymentornet.org/api/feed/for-you?page=0&size=20" \
       "body": "Just wrapped a clinical-research methods workshop — slides in the comments.",
       "hashtags": ["clinical", "research"],
       "createdAt": "2026-05-09T10:15:00Z",
-      "likeCount": 12, "commentCount": 3 }
-    // … truncated …
+      "likeCount": 12, "commentCount": 3 },
+    { "id": 41, "authorId": 22, "authorFirstName": "Esra",
+      "body": "Embedding-based mentor search beats keyword matching on cold-start queries.",
+      "hashtags": ["ml", "recommendations"],
+      "createdAt": "2026-05-09T09:48:11Z",
+      "likeCount": 7, "commentCount": 1 },
+    { "id": 39, "authorId": 22, "authorFirstName": "Esra",
+      "body": "Looking for a mentee interested in graph-based recommenders. DM me.",
+      "hashtags": ["graphs", "recommendations"],
+      "createdAt": "2026-05-09T08:02:43Z",
+      "likeCount": 4, "commentCount": 2 },
+    { "id": 38, "authorId": 17, "authorFirstName": "Ada",
+      "body": "Reviewing manuscripts for the systematic-review track.",
+      "hashtags": ["clinical"],
+      "createdAt": "2026-05-07T13:21:08Z",
+      "likeCount": 2, "commentCount": 0 },
+    { "id": 35, "authorId": 14, "authorFirstName": "Selin",
+      "body": "Quick tip: pin the JVM heap when you run Testcontainers on a constrained CI runner.",
+      "hashtags": ["testing", "ci"],
+      "createdAt": "2026-05-07T11:05:00Z",
+      "likeCount": 9, "commentCount": 4 }
   ],
-  "totalElements": 42, "totalPages": 3, "number": 0, "size": 20
+  "pageable": { "pageNumber": 0, "pageSize": 20, "offset": 0, "paged": true, "unpaged": false },
+  "totalElements": 42, "totalPages": 3, "first": true, "last": false,
+  "number": 0, "size": 20, "numberOfElements": 5, "empty": false
 }
 ```
 
