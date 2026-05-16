@@ -118,15 +118,13 @@
 * [Final Demo Notes](https://github.com/bounswe/bounswe2026group7/wiki/Final-Demo-Notes)
 * [Final Demo Reflections](https://github.com/bounswe/bounswe2026group7/wiki/Final-Demo-Reflections)
 
-### AI Prompt Logs
-* [AI Prompt Log ‐ İbrahim Kayan](https://github.com/bounswe/bounswe2026group7/wiki/AI-Prompt-Log-%E2%80%90-%C4%B0brahim-Kayan) 
 
 #### Per-Member Prompt Logs
 * [Amin Abu-Hilga](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Abu-Hilga)
 * [Övgü Su Afşar](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Afsar)
 * [Muhammet Sami Çakmak](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Cakmak)
 * [Beratcan Doğan](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Dogan)
-* [İbrahim Kayan](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Kayan)
+* [İbrahim Kayan](https://github.com/bounswe/bounswe2026group7/wiki/AI-Prompt-Log-%E2%80%90-%C4%B0brahim-Kayan)
 * [Burak Ögüt](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Ogut)
 * [Mehmet Bora Sarıoğlu](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Sarioglu)
 
