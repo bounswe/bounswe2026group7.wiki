@@ -85,7 +85,6 @@
 |---|---|---|---|
 | Amin Abu-Hilga | Web | _[Summary]_ | _[Links]_ |
 | Övgü Su Afşar | Mobile | _[Summary]_ | _[Links]_ |
-| Halis Tunay Aslan | _[Subgroup]_ | _[Summary]_ | _[Links]_ |
 | Muhammet Sami Çakmak | Web | Shared-goal flow, follow UI, feed interactions, profile fixes, seed data, notification UI, mentor capacity, dynamic dropdown | [PR #481](https://github.com/bounswe/bounswe2026group7/pull/481), [PR #505](https://github.com/bounswe/bounswe2026group7/pull/505), [PR #457](https://github.com/bounswe/bounswe2026group7/pull/457) |
 | Beratcan Doğan | Backend | Mentorship lifecycle (cancellation, extend/end, auto-completion, ratings), admin ban/messaging, temporary ban system, FCM push notifications, follow recommendations, spam-bot defences, E2E test suite, production deployment | [PR #439](https://github.com/bounswe/bounswe2026group7/pull/439), [PR #449](https://github.com/bounswe/bounswe2026group7/pull/449), [PR #443](https://github.com/bounswe/bounswe2026group7/pull/443) |
 | İbrahim Kayan | Backend | Meeting scheduling, task assignment, milestones, reminders, mentorship timeline preservation, author-based feed posts | [PR #352](https://github.com/bounswe/bounswe2026group7/pull/352), [PR #370](https://github.com/bounswe/bounswe2026group7/pull/370), [PR #491](https://github.com/bounswe/bounswe2026group7/pull/491) |
@@ -405,22 +404,6 @@ curl -X GET "http://167.71.44.71:8080/api/feed/posts/search\
 5. **AI Transparency & Documentation:**
    - **Tool summary:** _to be filled_
    - **Prompts:** [Prompts log](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Afsar)
-6. **Individual Testing Efforts:** _to be filled_
-7. **Additional Information:** _to be filled_
-
----
-
-### Halis Tunay Aslan
-
-1. **Responsibilities:** _to be filled_
-2. **Main Contributions:** _to be filled_
-3. **Significant Issues (Top 3 per category):**
-   - **Code-Related:** _to be filled_
-   - **Non-Code-Related:** _to be filled_
-4. **Pull Requests:** _to be filled_
-5. **AI Transparency & Documentation:**
-   - **Tool summary:** _to be filled_
-   - **Prompts:** _[Prompts log link]_
 6. **Individual Testing Efforts:** _to be filled_
 7. **Additional Information:** _to be filled_
 
