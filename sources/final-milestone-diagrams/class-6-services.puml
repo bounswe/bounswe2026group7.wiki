@@ -1,0 +1,90 @@
+@startuml Class — Key Services
+!theme plain
+skinparam shadowing false
+title Block 6 — Key Services (selected method signatures)
+
+class MentorshipService {
+  + acceptRequest(mentorId: Long, requestId: Long, dto: AcceptRequestRequest): MentorshipResponse
+  + rejectRequest(mentorId: Long, requestId: Long): void
+  + cancelMentorship(userId: Long, id: Long, req: CancelMentorshipRequest): MentorshipResponse
+  + endMentorship(userId: Long, id: Long, req: EndMentorshipRequest): MentorshipResponse
+  + extendMentorship(userId: Long, id: Long, req: ExtendMentorshipRequest): MentorshipResponse
+  + setSharedGoal(userId: Long, id: Long, req: SharedGoalRequest): MentorshipResponse
+  + getMentorshipsByStatus(userId: Long, status: String, pageable: Pageable): Page<MentorshipResponse>
+}
+
+class MentorshipRequestService {
+  + createRequest(menteeId: Long, dto: MentorshipRequestCreateRequest): MentorshipRequestResponse
+  + cancelOwnPendingRequest(menteeId: Long, requestId: Long): void
+  + getSentRequests(menteeId: Long, pageable: Pageable): Page<MentorshipRequestResponse>
+  + getReceivedRequests(mentorId: Long, pageable: Pageable): Page<MentorshipRequestResponse>
+}
+
+class MatchingService {
+  + getTopMentors(menteeId: Long, keyword: String, maxDistanceKm: Double, availabilityDays: Set<DayOfWeek>, mentorshipDuration: Set<Integer>, minMatchScore: Integer, pageable: Pageable): Page<MentorMatchResponse>
+  + getTopMentorsList(menteeId: Long, keyword: String, availabilityDays: Set<DayOfWeek>, mentorshipDuration: Set<Integer>, minMatchScore: Integer): List<MentorMatchResponse>
+  + getCandidateMentees(mentorId: Long, keyword: String, pageable: Pageable): Page<MenteeCandidateResponse>
+}
+
+class MilestoneService {
+  + createMilestone(mentorshipId: Long, userId: Long, req: MilestoneCreateRequest): MilestoneDetailResponse
+  + updateMilestone(id: Long, userId: Long, req: MilestoneUpdateRequest): MilestoneDetailResponse
+  + addActionItem(milestoneId: Long, userId: Long, req: MilestoneActionItemCreateRequest): MilestoneActionItemResponse
+  + updateActionItem(id: Long, userId: Long, req: MilestoneActionItemUpdateRequest): MilestoneActionItemResponse
+}
+
+class BanService {
+  + getActiveBan(userId: Long): Optional<Ban>
+  + recordCancellation(userId: Long): Optional<Ban>
+  + imposeAdminBan(userId: Long, adminId: Long, reason: String, expiresAt: OffsetDateTime): Ban
+  + liftBan(banId: Long, adminId: Long): Ban
+  + listBansForUser(userId: Long): List<Ban>
+}
+
+class FeedReadService {
+  + forYouFeed(viewerId: Long, pageable: Pageable): Page<FeedPostListItem>
+  + followingFeed(viewerId: Long, pageable: Pageable): Page<FeedPostListItem>
+  + search(keyword: String, hashtag: String, since: OffsetDateTime, until: OffsetDateTime, lang: String, viewerId: Long, pageable: Pageable): Page<FeedPostListItem>
+  + postsByAuthor(authorId: Long, viewerId: Long, pageable: Pageable): Page<FeedPostListItem>
+}
+
+class FeedInteractionService {
+  + toggleLike(postId: Long, userId: Long): FeedPostInteractionState
+  + toggleBookmark(postId: Long, userId: Long): FeedPostInteractionState
+  + addComment(postId: Long, authorId: Long, body: String): FeedCommentResponse
+  + toggleCommentLike(commentId: Long, userId: Long): FeedCommentResponse
+  + recordShare(postId: Long, sharerId: Long): FeedPostInteractionState
+  + recordRepost(postId: Long, sharerId: Long, req: CreateRepostRequest): FeedPostInteractionState
+}
+
+class FollowRecommendationService {
+  + recommend(viewerId: Long, pageable: Pageable): Page<FollowRecommendationResponse>
+}
+
+class NotificationEventPublisher {
+  + publishRequestReceived(recipientId: Long, menteeFirstName: String): void
+  + publishRequestAccepted(recipientId: Long, mentorFirstName: String): void
+  + publishRequestRejected(recipientId: Long, mentorFirstName: String): void
+  + publishUserBanned(recipientId: Long, expiresAt: OffsetDateTime, reason: String, banCount: int): void
+  + publishBanLifted(recipientId: Long): void
+  + publish(event: NotificationCreatedEvent): void
+}
+
+class AuthService {
+  + register(req: RegisterRequest): UserResponse
+  + login(req: LoginRequest): AuthResponse
+  + verifyEmail(token: String): void
+  + forgotPassword(req: ForgotPasswordRequest): void
+  + resetPassword(req: ResetPasswordRequest): void
+}
+
+' Cross-service dependencies (selected)
+MentorshipService ..> NotificationEventPublisher
+MentorshipRequestService ..> BanService
+MentorshipRequestService ..> NotificationEventPublisher
+MatchingService ..> BanService
+MilestoneService ..> NotificationEventPublisher
+FeedInteractionService ..> NotificationEventPublisher
+BanService ..> NotificationEventPublisher
+
+@enduml

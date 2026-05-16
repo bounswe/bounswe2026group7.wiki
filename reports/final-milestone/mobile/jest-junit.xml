@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="29" failures="11" errors="0" time="12.198">
+  <testsuite name="ProfileScreen" errors="0" failures="4" skipped="0" timestamp="2026-05-16T14:29:14" time="4.488" tests="4">
+    <testcase classname="ProfileScreen renders mentee profile content and loads sent requests" name="ProfileScreen renders mentee profile content and loads sent requests" time="1.008">
+      <failure>Error: Unable to find an element with displayValue: Ovgu Afsar
+    at Object.findByDisplayValue (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/__tests__/profile.test.tsx:114:18)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+    at new Promise (&lt;anonymous&gt;)
+    at Object.&lt;anonymous&gt; (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+    at Promise.then.completed (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:231:10)
+    at _callCircusTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:316:40)
+    at _runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:252:3)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:126:9)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:121:9)
+    at run (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:71:3)
+    at runAndTransformResultsToJestFormat (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
+    at jestAdapter (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
+    at runTestInternal (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:367:16)
+    at runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:444:34)</failure>
+    </testcase>
+    <testcase classname="ProfileScreen renders mentor profile content with max mentee capacity" name="ProfileScreen renders mentor profile content with max mentee capacity" time="1.002">
+      <failure>Error: Unable to find an element with displayValue: Burak Ogut
+    at Object.findByDisplayValue (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/__tests__/profile.test.tsx:148:18)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+    at new Promise (&lt;anonymous&gt;)
+    at Object.&lt;anonymous&gt; (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+    at Promise.then.completed (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:231:10)
+    at _callCircusTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:316:40)
+    at _runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:252:3)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:126:9)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:121:9)
+    at run (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:71:3)
+    at runAndTransformResultsToJestFormat (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
+    at jestAdapter (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
+    at runTestInternal (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:367:16)
+    at runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:444:34)</failure>
+    </testcase>
+    <testcase classname="ProfileScreen clears session state and routes to login on logout" name="ProfileScreen clears session state and routes to login on logout" time="1.002">
+      <failure>Error: Unable to find an element with text: Log Out
+    at Object.findByText (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/__tests__/profile.test.tsx:177:32)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+    at new Promise (&lt;anonymous&gt;)
+    at Object.&lt;anonymous&gt; (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+    at Promise.then.completed (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:231:10)
+    at _callCircusTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:316:40)
+    at _runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:252:3)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:126:9)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:121:9)
+    at run (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:71:3)
+    at runAndTransformResultsToJestFormat (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
+    at jestAdapter (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
+    at runTestInternal (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:367:16)
+    at runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:444:34)</failure>
+    </testcase>
+    <testcase classname="ProfileScreen shows an alert if logout fails" name="ProfileScreen shows an alert if logout fails" time="1.006">
+      <failure>Error: SecureStore failure
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/__tests__/profile.test.tsx:198:17
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+    at new Promise (&lt;anonymous&gt;)
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+    at apply (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/__tests__/profile.test.tsx:205:6)
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-mock/build/index.js:397:39
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-mock/build/index.js:404:13
+    at mockConstructor (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-mock/build/index.js:148:19)
+    at Object.apply [as getItemAsync] (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/__tests__/profile.test.tsx:36:57)
+    at getItemAsync (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/app/(tabs)/profile.tsx:67:21)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+    at new Promise (&lt;anonymous&gt;)
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+    at apply (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/app/(tabs)/profile.tsx:65:28)
+    at logProfileSession (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/app/(tabs)/profile.tsx:79:10)
+    at Object.react-stack-bottom-frame (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:14062:20)
+    at runWithFiberInDEV (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:1574:13)
+    at commitHookEffectListMount (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:8376:29)
+    at commitHookPassiveMountEffects (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:8463:11)
+    at commitPassiveMountOnFiber (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:9782:13)
+    at recursivelyTraversePassiveMountEffects (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:9756:11)
+    at commitPassiveMountOnFiber (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:9794:11)
+    at flushPendingEffects (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:11528:11)
+    at performWorkOnRootViaSchedulerTask (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:2082:11)
+    at flushActQueue (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/react/cjs/react.development.js:566:34)
+    at Object.&lt;anonymous&gt;.process.env.NODE_ENV.exports.act (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/react/cjs/react.development.js:859:10)
+    at actImplementation (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@testing-library/react-native/src/act.ts:30:25)
+    at renderWithAct (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@testing-library/react-native/src/render-act.ts:13:11)
+    at renderInternal (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@testing-library/react-native/src/render.tsx:69:33)
+    at renderInternal (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@testing-library/react-native/src/render.tsx:44:10)
+    at Object.&lt;anonymous&gt; (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/__tests__/profile.test.tsx:227:34)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+    at new Promise (&lt;anonymous&gt;)
+    at Object.&lt;anonymous&gt; (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+    at Promise.then.completed (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:231:10)
+    at _callCircusTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:316:40)
+    at _runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:252:3)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:126:9)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:121:9)
+    at run (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:71:3)
+    at runAndTransformResultsToJestFormat (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
+    at jestAdapter (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
+    at runTestInternal (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:367:16)
+    at runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:444:34)</failure>
+      <failure>Error: Unable to find an element with text: Log Out
+    at Object.findByText (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/__tests__/profile.test.tsx:229:27)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+    at new Promise (&lt;anonymous&gt;)
+    at Object.&lt;anonymous&gt; (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+    at Promise.then.completed (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:231:10)
+    at _callCircusTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:316:40)
+    at _runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:252:3)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:126:9)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:121:9)
+    at run (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:71:3)
+    at runAndTransformResultsToJestFormat (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
+    at jestAdapter (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
+    at runTestInternal (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:367:16)
+    at runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:444:34)</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="MessagesScreen" errors="0" failures="3" skipped="0" timestamp="2026-05-16T14:29:19" time="3.084" tests="3">
+    <testcase classname="MessagesScreen loads mentorship conversations for mentees and opens a thread" name="MessagesScreen loads mentorship conversations for mentees and opens a thread" time="1.012">
+      <failure>TypeError: clearRole is not a function
+    at clearRole (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/components/useProtectedSession.ts:66:9)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)</failure>
+      <failure>Error: Unable to find an element with text: Aylin Mentor
+
+&lt;View&gt;
+  &lt;ActivityIndicator /&gt;
+&lt;/View&gt;
+    at Object.findByText (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/__tests__/messages.test.tsx:104:18)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+    at new Promise (&lt;anonymous&gt;)
+    at Object.&lt;anonymous&gt; (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+    at Promise.then.completed (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:231:10)
+    at _callCircusTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:316:40)
+    at _runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:252:3)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:126:9)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:121:9)
+    at run (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:71:3)
+    at runAndTransformResultsToJestFormat (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
+    at jestAdapter (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
+    at runTestInternal (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:367:16)
+    at runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:444:34)</failure>
+    </testcase>
+    <testcase classname="MessagesScreen shows the empty mentorship state when there are no conversations" name="MessagesScreen shows the empty mentorship state when there are no conversations" time="1.003">
+      <failure>TypeError: clearRole is not a function
+    at clearRole (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/components/useProtectedSession.ts:66:9)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)</failure>
+      <failure>Error: Unable to find an element with text: No conversations found
+
+&lt;View&gt;
+  &lt;ActivityIndicator /&gt;
+&lt;/View&gt;
+    at Object.findByText (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/__tests__/messages.test.tsx:128:18)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+    at new Promise (&lt;anonymous&gt;)
+    at Object.&lt;anonymous&gt; (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+    at Promise.then.completed (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:231:10)
+    at _callCircusTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:316:40)
+    at _runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:252:3)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:126:9)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:121:9)
+    at run (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:71:3)
+    at runAndTransformResultsToJestFormat (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
+    at jestAdapter (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
+    at runTestInternal (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:367:16)
+    at runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:444:34)</failure>
+    </testcase>
+    <testcase classname="MessagesScreen shows mentor peer inbox and directory options on the Mentor Network tab" name="MessagesScreen shows mentor peer inbox and directory options on the Mentor Network tab" time="1.002">
+      <failure>TypeError: clearRole is not a function
+    at clearRole (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/components/useProtectedSession.ts:66:9)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)</failure>
+      <failure>Error: Unable to find an element with text: Active Mentees
+
+&lt;View&gt;
+  &lt;ActivityIndicator /&gt;
+&lt;/View&gt;
+    at Object.findByText (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/__tests__/messages.test.tsx:191:18)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+    at new Promise (&lt;anonymous&gt;)
+    at Object.&lt;anonymous&gt; (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+    at Promise.then.completed (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:231:10)
+    at _callCircusTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:316:40)
+    at _runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:252:3)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:126:9)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:121:9)
+    at run (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:71:3)
+    at runAndTransformResultsToJestFormat (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
+    at jestAdapter (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
+    at runTestInternal (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:367:16)
+    at runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:444:34)</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="ConnectionProfileScreen" errors="0" failures="2" skipped="0" timestamp="2026-05-16T14:29:22" time="2.105" tests="2">
+    <testcase classname="ConnectionProfileScreen loads the shared goal and saves edits" name="ConnectionProfileScreen loads the shared goal and saves edits" time="1.015">
+      <failure>TypeError: clearRole is not a function
+    at clearRole (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/components/useProtectedSession.ts:66:9)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)</failure>
+      <failure>Error: Unable to find an element with text: Land a summer internship
+
+&lt;View&gt;
+  &lt;ActivityIndicator /&gt;
+&lt;/View&gt;
+    at Object.findByText (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/__tests__/connection-profile.test.tsx:92:18)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+    at new Promise (&lt;anonymous&gt;)
+    at Object.&lt;anonymous&gt; (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+    at Promise.then.completed (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:231:10)
+    at _callCircusTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:316:40)
+    at _runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:252:3)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:126:9)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:121:9)
+    at run (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:71:3)
+    at runAndTransformResultsToJestFormat (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
+    at jestAdapter (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
+    at runTestInternal (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:367:16)
+    at runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:444:34)</failure>
+    </testcase>
+    <testcase classname="ConnectionProfileScreen renders mentor milestones and toggles an action item" name="ConnectionProfileScreen renders mentor milestones and toggles an action item" time="1.003">
+      <failure>TypeError: clearRole is not a function
+    at clearRole (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/components/useProtectedSession.ts:66:9)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)</failure>
+      <failure>Error: Unable to find an element with text: Architecture Review
+
+&lt;View&gt;
+  &lt;ActivityIndicator /&gt;
+&lt;/View&gt;
+    at Object.findAllByText (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/__tests__/connection-profile.test.tsx:206:19)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+    at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+    at new Promise (&lt;anonymous&gt;)
+    at Object.&lt;anonymous&gt; (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+    at Promise.then.completed (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/utils.js:231:10)
+    at _callCircusTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:316:40)
+    at _runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:252:3)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:126:9)
+    at _runTestsForDescribeBlock (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:121:9)
+    at run (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/run.js:71:3)
+    at runAndTransformResultsToJestFormat (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
+    at jestAdapter (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
+    at runTestInternal (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:367:16)
+    at runTest (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/jest-runner/build/runTest.js:444:34)</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="SocialFeedScreen" errors="0" failures="1" skipped="0" timestamp="2026-05-16T14:29:24" time="1.459" tests="5">
+    <testcase classname="SocialFeedScreen loads the feed, shows unread count, and switches tabs" name="SocialFeedScreen loads the feed, shows unread count, and switches tabs" time="0.202">
+    </testcase>
+    <testcase classname="SocialFeedScreen marks the feed as read and refreshes the unread count" name="SocialFeedScreen marks the feed as read and refreshes the unread count" time="1.051">
+      <failure>Error: Found multiple elements with text: 0
+
+&lt;View&gt;
+  &lt;RCTScrollView&gt;
+    &lt;RCTRefreshControl /&gt;
+    &lt;View&gt;
+      &lt;View&gt;
+        &lt;Text&gt;
+          17:29
+        &lt;/Text&gt;
+        &lt;Text&gt;
+          ▲ ▮
+        &lt;/Text&gt;
+      &lt;/View&gt;
+      &lt;View&gt;
+        &lt;View
+          accessible={true}
+        &gt;
+          &lt;Text&gt;
+            ‹
+          &lt;/Text&gt;
+        &lt;/View&gt;
+        &lt;View&gt;
+          &lt;Text&gt;
+            SOCIAL FEED
+          &lt;/Text&gt;
+          &lt;Text&gt;
+            Your network, in one place.
+          &lt;/Text&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+      &lt;View&gt;
+        &lt;View&gt;
+          &lt;View&gt;
+            &lt;Text&gt;
+              Unread updates
+            &lt;/Text&gt;
+            &lt;Text&gt;
+              0
+            &lt;/Text&gt;
+          &lt;/View&gt;
+          &lt;View
+            accessibilityState={
+              {
+                &quot;disabled&quot;: false,
+              }
+            }
+            accessible={true}
+          &gt;
+            &lt;Text&gt;
+              Mark Feed Read
+            &lt;/Text&gt;
+          &lt;/View&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+      &lt;View&gt;
+        &lt;View
+          accessible={true}
+        &gt;
+          &lt;Text&gt;
+            For You
+          &lt;/Text&gt;
+        &lt;/View&gt;
+        &lt;View
+          accessible={true}
+        &gt;
+          &lt;Text&gt;
+            Following
+          &lt;/Text&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+      &lt;View&gt;
+        &lt;View&gt;
+          &lt;View
+            accessible={true}
+          &gt;
+            &lt;View&gt;
+              &lt;Text&gt;
+                AY
+              &lt;/Text&gt;
+            &lt;/View&gt;
+          &lt;/View&gt;
+          &lt;View
+            accessible={true}
+          &gt;
+            &lt;Text&gt;
+              Aylin
+            &lt;/Text&gt;
+            &lt;Text&gt;
+              6d ago
+            &lt;/Text&gt;
+          &lt;/View&gt;
+          &lt;View&gt;
+            &lt;Text&gt;
+              For You
+            &lt;/Text&gt;
+          &lt;/View&gt;
+        &lt;/View&gt;
+        &lt;Text&gt;
+          Building a better mentoring habit.
+        &lt;/Text&gt;
+        &lt;View&gt;
+          &lt;View&gt;
+            &lt;Text&gt;
+              #
+              mentoring
+            &lt;/Text&gt;
+          &lt;/View&gt;
+          &lt;View&gt;
+            &lt;Text&gt;
+              #
+              growth
+            &lt;/Text&gt;
+          &lt;/View&gt;
+        &lt;/View&gt;
+        &lt;View&gt;
+          &lt;View
+            accessibilityState={
+              {
+                &quot;disabled&quot;: false,
+              }
+            }
+            accessible={true}
+          &gt;
+            &lt;Text&gt;
+              ♡
+            &lt;/Text&gt;
+            &lt;Text&gt;
+              5
+            &lt;/Text&gt;
+          &lt;/View&gt;
+          &lt;View
+            accessible={true}
+          &gt;
+            &lt;Text&gt;
+              💬
+            &lt;/Text&gt;
+            &lt;Text&gt;
+              2
+            &lt;/Text&gt;
+          &lt;/View&gt;
+          &lt;View
+            accessible={true}
+          &gt;
+            &lt;Text&gt;
+              🔁
+            &lt;/Text&gt;
+            &lt;Text&gt;
+              0
+            &lt;/Text&gt;
+          &lt;/View&gt;
+          &lt;View
+            accessibilityState={
+              {
+                &quot;disabled&quot;: false,
+              }
+            }
+            accessible={true}
+          &gt;
+            &lt;Text&gt;
+              ☆
+            &lt;/Text&gt;
+          &lt;/View&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+    &lt;/View&gt;
+  &lt;/RCTScrollView&gt;
+&lt;/View&gt;
+    at Object.findByText (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/__tests__/social-feed.test.tsx:114:18)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)</failure>
+    </testcase>
+    <testcase classname="SocialFeedScreen shows the empty state when a tab has no posts" name="SocialFeedScreen shows the empty state when a tab has no posts" time="0.057">
+    </testcase>
+    <testcase classname="SocialFeedScreen shows the error state when feed loading fails" name="SocialFeedScreen shows the error state when feed loading fails" time="0.055">
+    </testcase>
+    <testcase classname="SocialFeedScreen returns to the previous screen when back is pressed" name="SocialFeedScreen returns to the previous screen when back is pressed" time="0.008">
+    </testcase>
+  </testsuite>
+  <testsuite name="LoginScreen" errors="0" failures="1" skipped="0" timestamp="2026-05-16T14:29:25" time="0.301" tests="5">
+    <testcase classname="LoginScreen does not submit until both fields are filled" name="LoginScreen does not submit until both fields are filled" time="0.02">
+    </testcase>
+    <testcase classname="LoginScreen submits credentials, clears stale session data, stores session data, and redirects on success" name="LoginScreen submits credentials, clears stale session data, stores session data, and redirects on success" time="0.06">
+      <failure>Error: expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+Expected: &quot;userRole&quot;, &quot;mentor&quot;
+Received
+       1: &quot;userId&quot;, &quot;42&quot;
+       2: &quot;userRole&quot;, &quot;MENTOR&quot;
+       3: &quot;userToken&quot;, &quot;session-token&quot;
+
+Number of calls: 3
+    at Object.toHaveBeenCalledWith (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/__tests__/login.test.tsx:83:38)
+    at Generator.next (&lt;anonymous&gt;)
+    at asyncGeneratorStep (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+    at _next (/Users/mehmetborasarioglu/Desktop/bounswe2026group7/mobile-app/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)</failure>
+    </testcase>
+    <testcase classname="LoginScreen shows an alert when login fails" name="LoginScreen shows an alert when login fails" time="0.061">
+    </testcase>
+    <testcase classname="LoginScreen routes banned users to the blocked screen instead of showing a generic login error" name="LoginScreen routes banned users to the blocked screen instead of showing a generic login error" time="0.06">
+    </testcase>
+    <testcase classname="LoginScreen cleans up partial session state when secure storage write fails" name="LoginScreen cleans up partial session state when secure storage write fails" time="0.058">
+    </testcase>
+  </testsuite>
+  <testsuite name="NotificationsScreen" errors="0" failures="0" skipped="0" timestamp="2026-05-16T14:29:26" time="0.205" tests="3">
+    <testcase classname="NotificationsScreen loads notifications and marks all unread items as read on first open" name="NotificationsScreen loads notifications and marks all unread items as read on first open" time="0.06">
+    </testcase>
+    <testcase classname="NotificationsScreen routes to messages when a message notification is opened" name="NotificationsScreen routes to messages when a message notification is opened" time="0.053">
+    </testcase>
+    <testcase classname="NotificationsScreen shows the empty state when there are no notifications" name="NotificationsScreen shows the empty state when there are no notifications" time="0.054">
+    </testcase>
+  </testsuite>
+  <testsuite name="ForgotPasswordScreen" errors="0" failures="0" skipped="0" timestamp="2026-05-16T14:29:26" time="0.174" tests="4">
+    <testcase classname="ForgotPasswordScreen does not submit for invalid email input" name="ForgotPasswordScreen does not submit for invalid email input" time="0.015">
+    </testcase>
+    <testcase classname="ForgotPasswordScreen shows the backend success message after requesting a reset link" name="ForgotPasswordScreen shows the backend success message after requesting a reset link" time="0.014">
+    </testcase>
+    <testcase classname="ForgotPasswordScreen navigates to reset-password after success when the CTA is pressed" name="ForgotPasswordScreen navigates to reset-password after success when the CTA is pressed" time="0.057">
+    </testcase>
+    <testcase classname="ForgotPasswordScreen shows the backend error message when the request fails" name="ForgotPasswordScreen shows the backend error message when the request fails" time="0.057">
+    </testcase>
+  </testsuite>
+  <testsuite name="ResetPasswordScreen" errors="0" failures="0" skipped="0" timestamp="2026-05-16T14:29:26" time="0.116" tests="3">
+    <testcase classname="ResetPasswordScreen validates the incoming token on mount and resets the password successfully" name="ResetPasswordScreen validates the incoming token on mount and resets the password successfully" time="0.026">
+    </testcase>
+    <testcase classname="ResetPasswordScreen shows the invalid-link state and can route to request a new link" name="ResetPasswordScreen shows the invalid-link state and can route to request a new link" time="0.054">
+    </testcase>
+    <testcase classname="ResetPasswordScreen keeps the form disabled for weak passwords" name="ResetPasswordScreen keeps the form disabled for weak passwords" time="0.006">
+    </testcase>
+  </testsuite>
+</testsuites>

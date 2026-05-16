@@ -1,0 +1,110 @@
+@startuml Class — Identity & Profile
+!theme plain
+skinparam shadowing false
+skinparam linetype ortho
+title Block 1 — Identity & Profile
+
+abstract class User {
+  - id: Long
+  - firstName: String
+  - lastName: String
+  - email: String
+  - passwordHash: String
+  - profilePhoto: String
+  - isEmailVerified: Boolean
+  - timezone: String
+  - isSuspectedBot: Boolean
+  - suspectedAt: OffsetDateTime
+  - city: String
+  - latitude: Double
+  - longitude: Double
+  - version: Long
+  - createdAt: OffsetDateTime
+  # onCreate(): void
+}
+
+class Mentor {
+  - profileVisibility: Boolean
+  - bio: String
+  - field: String
+  - fieldUri: String
+  - expertise: String
+  - expertiseUri: String
+  - affiliation: String
+  - preferredMenteeMajor: String
+  - preferredMenteeMajorUri: String
+  - mentoringGoals: String
+  - mentorshipDuration: Integer
+  - maxMenteeCapacity: int
+  - currentMenteeCount: int
+  - averageRating: BigDecimal
+  - ratingCount: int
+  - interests: List<TaggedTerm>
+  - preferredMenteeSkills: List<TaggedTerm>
+  + canAcceptNewMentee(): boolean
+}
+
+class Mentee {
+  - activeMentorId: Long
+  - profileVisibility: Boolean
+  - goals: String
+  - major: String
+  - majorUri: String
+  - careerInterest: String
+  - careerInterestUri: String
+  - backgroundInfo: String
+  - affiliation: String
+  - meetingFrequencyPreference: MeetingFrequency
+  - cancelCount: int
+  - interests: List<TaggedTerm>
+  - skills: List<TaggedTerm>
+  + hasActiveMentor(): boolean
+}
+
+class Admin {
+  ' inherits all fields from User
+}
+
+class TaggedTerm <<embeddable>> {
+  - displayLabel: String
+  - identifierUri: String
+}
+
+class PasswordResetToken {
+  - id: Long
+  - token: String
+  - userId: Long
+  - expiresAt: OffsetDateTime
+  - usedAt: OffsetDateTime
+}
+
+class VerificationToken {
+  - id: Long
+  - token: String
+  - userId: Long
+  - expiresAt: OffsetDateTime
+  - usedAt: OffsetDateTime
+}
+
+class UserNode <<Neo4j @Node>> {
+  - id: Long
+  - firstName: String
+}
+
+User <|-- Mentor
+User <|-- Mentee
+User <|-- Admin
+
+Mentor "1" *-- "0..*" TaggedTerm : interests / preferredSkills
+Mentee "1" *-- "0..*" TaggedTerm : interests / skills
+
+PasswordResetToken "0..*" --> "1" User
+VerificationToken "0..*" --> "1" User
+
+note bottom of UserNode
+  Mirror of User in Neo4j;
+  drives the follow-graph
+  Personalized PageRank.
+end note
+
+@enduml

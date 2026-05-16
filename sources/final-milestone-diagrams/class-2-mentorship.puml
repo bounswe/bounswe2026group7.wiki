@@ -1,0 +1,203 @@
+@startuml Class — Mentorship Lifecycle
+!theme plain
+skinparam shadowing false
+title Block 2 — Mentorship Lifecycle
+
+class MentorshipRequest {
+  - id: Long
+  - menteeId: Long
+  - mentorId: Long
+  - message: String
+  - status: MentorshipRequestStatus
+  - createdAt: OffsetDateTime
+}
+
+class Mentorship {
+  - id: Long
+  - mentorId: Long
+  - menteeId: Long
+  - mentorshipRequestId: Long
+  - startDate: OffsetDateTime
+  - endDate: OffsetDateTime
+  - duration: int
+  - status: MentorshipStatus
+  - sharedGoal: String
+  - terminatedAt: OffsetDateTime
+  - cancellationReason: String
+  + hasSharedGoal(): boolean
+}
+
+class MentorshipAuditLog {
+  - id: Long
+  - mentorshipId: Long
+  - fromStatus: MentorshipStatus
+  - toStatus: MentorshipStatus
+  - actorId: Long
+  - reason: String
+  - createdAt: OffsetDateTime
+}
+
+class Milestone {
+  - id: Long
+  - mentorshipId: Long
+  - title: String
+  - description: String
+  - targetDate: OffsetDateTime
+  - status: MilestoneStatus
+  - orderIndex: Integer
+  - completedAt: OffsetDateTime
+  - createdAt: OffsetDateTime
+}
+
+class MilestoneActionItem {
+  - id: Long
+  - milestoneId: Long
+  - text: String
+  - isCompleted: boolean
+  - orderIndex: Integer
+  - completedAt: OffsetDateTime
+  - completedById: Long
+  - createdById: Long
+  - createdAt: OffsetDateTime
+}
+
+class Meeting {
+  - id: Long
+  - mentorshipId: Long
+  - title: String
+  - startTime: OffsetDateTime
+  - endTime: OffsetDateTime
+  - meetingLink: String
+  - status: MeetingStatus
+  - type: MeetingType
+  - notes: String
+  - notesUpdatedAt: OffsetDateTime
+  - notesUpdatedById: Long
+  - createdById: Long
+}
+
+class MeetingActionItem {
+  - id: Long
+  - meetingId: Long
+  - text: String
+  - isCompleted: boolean
+  - completedById: Long
+  - createdById: Long
+}
+
+class MeetingRescheduleRequest {
+  - id: Long
+  - meetingId: Long
+  - requestedById: Long
+  - proposedStartTime: OffsetDateTime
+  - proposedEndTime: OffsetDateTime
+  - status: MeetingRescheduleStatus
+  - reason: String
+}
+
+class Task {
+  - id: Long
+  - mentorshipId: Long
+  - title: String
+  - description: String
+  - dueDate: OffsetDateTime
+  - status: TaskStatus
+  - createdById: Long
+}
+
+class TaskSubmission {
+  - id: Long
+  - taskId: Long
+  - submittedById: Long
+  - body: String
+  - submittedAt: OffsetDateTime
+  - feedbackBody: String
+  - feedbackOutcome: TaskSubmissionOutcome
+  - reviewedById: Long
+  - reviewedAt: OffsetDateTime
+}
+
+class AvailabilitySlot {
+  - id: Long
+  - mentorId: Long
+  - dayOfWeek: DayOfWeek
+  - startTime: LocalTime
+  - endTime: LocalTime
+}
+
+class MenteeAvailabilitySlot {
+  - id: Long
+  - menteeId: Long
+  - dayOfWeek: DayOfWeek
+  - startTime: LocalTime
+  - endTime: LocalTime
+}
+
+class MentorRating {
+  - id: Long
+  - mentorshipId: Long
+  - rating: int
+  - comment: String
+  - createdAt: OffsetDateTime
+}
+
+enum MentorshipStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+  TERMINATED
+}
+
+enum MentorshipRequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+}
+
+enum MilestoneStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum MeetingStatus {
+  PENDING_CONFIRMATION
+  SCHEDULED
+  CANCELLED
+  COMPLETED
+  AUTO_DECLINED
+}
+
+enum TaskStatus {
+  PENDING
+  SUBMITTED
+  REVIEWED
+  NEEDS_REVISION
+}
+
+Mentorship "1" --> "1" MentorshipRequest : request
+Mentorship "0..*" --> "1" Mentor : mentor
+Mentorship "0..*" --> "1" Mentee : mentee
+
+Mentorship "1" -- "0..*" MentorshipAuditLog : has (via mentorshipId)
+Mentorship "1" *-- "0..*" Milestone
+Mentorship "1" *-- "0..*" Meeting
+Mentorship "1" *-- "0..*" Task
+Mentorship "1" -- "0..1" MentorRating : final rating (via mentorshipId)
+
+Milestone "1" *-- "0..*" MilestoneActionItem
+Meeting "1" *-- "0..*" MeetingActionItem
+Meeting "1" *-- "0..*" MeetingRescheduleRequest
+Task "1" *-- "0..*" TaskSubmission
+
+Mentor "1" *-- "0..*" AvailabilitySlot
+Mentee "1" *-- "0..*" MenteeAvailabilitySlot
+
+Mentorship --> MentorshipStatus
+MentorshipRequest --> MentorshipRequestStatus
+Milestone --> MilestoneStatus
+Meeting --> MeetingStatus
+Task --> TaskStatus
+
+@enduml

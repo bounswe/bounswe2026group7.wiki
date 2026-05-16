@@ -18,8 +18,11 @@
 
 ## 2. Project Documentation
 
-- **Final SRS:** _[Link to SRS wiki page]_
-- **Final Design:** _[Link to UML Diagrams wiki page]_
+- **Final SRS:** [Requirements](https://github.com/bounswe/bounswe2026group7/wiki/Requirements) (wiki) — authoritative requirements document, last edited prior to the Final Milestone freeze.
+- **Final Design — UML Diagrams (Final):**
+  - [Use Case Diagram (Final)](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-Diagram-(Final)) — 5 actors + ~165 use cases verified against the deployed REST + scheduler surface
+  - [Class Diagram (Final)](https://github.com/bounswe/bounswe2026group7/wiki/Class-Diagram-(Final)) — 6 bounded-context blocks (Identity & Profile, Mentorship Lifecycle, Social Feed, Messaging & Attachments, Notifications & Moderation, Key Services) covering ~56 JPA entities + 14 enums
+  - [Sequence Diagrams (Final)](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagrams-(Final)) — 8 end-to-end workflows (onboarding, cancel/ban/lift, post fanout, For-You + bandit, feed search + mute, mentor-pair messaging, scheduled auto-completion, report + admin resolve)
 - **Deployed Web App:** https://mymentornet.org
 - **Mobile Release:** [GitHub Release — final-milestone](https://github.com/bounswe/bounswe2026group7/releases/tag/final-milestone)
 
@@ -89,160 +92,210 @@
 | Beratcan Doğan | Backend | Mentorship lifecycle (cancellation, extend/end, auto-completion, ratings), admin ban/messaging, temporary ban system, FCM push notifications, follow recommendations, spam-bot defences, E2E test suite, production deployment | [PR #439](https://github.com/bounswe/bounswe2026group7/pull/439), [PR #449](https://github.com/bounswe/bounswe2026group7/pull/449), [PR #443](https://github.com/bounswe/bounswe2026group7/pull/443) |
 | İbrahim Kayan | Backend | Meeting scheduling, task assignment, milestones, reminders, mentorship timeline preservation, author-based feed posts | [PR #352](https://github.com/bounswe/bounswe2026group7/pull/352), [PR #370](https://github.com/bounswe/bounswe2026group7/pull/370), [PR #491](https://github.com/bounswe/bounswe2026group7/pull/491) |
 | Burak Ögüt | Mobile | Social feed (reposts, bookmarks, comment likes, STOMP, image attachments, edit history), blog screen, mentorship timeline, ban handling | [PR #587](https://github.com/bounswe/bounswe2026group7/pull/587), [PR #526](https://github.com/bounswe/bounswe2026group7/pull/526), [PR #502](https://github.com/bounswe/bounswe2026group7/pull/502) |
-| Mehmet Bora Sarıoğlu | Backend | _[Summary]_ | _[Links]_ |
+| Mehmet Bora Sarıoğlu | Backend (lead) & DevOps | Backend lead and project coordinator during the Final Milestone. Planned and represented the team in instructor / TA meetings that defined project scope, requirements, and acceptance bar; drove the project's planning and organisation across the lab cycle (sprint structuring, issue grooming, milestone freeze, demo runbook). On the implementation side, owned the social feed end-to-end (posts, comments, likes, comment-likes, bookmarks, reposts, shares, trending hashtags, edit history, soft-delete + restore, keyword mute, image attachments, AS 2.0 / JSON-LD), the three advanced recommendation rankers (For-You feed with Thompson-sampling bandit, Neo4j-backed follow recommendations with Personalized PageRank, mentor matching with LLM-grounded explanations), the polymorphic reporting + admin moderation lifecycle ([#135](https://github.com/bounswe/bounswe2026group7/issues/135)), the mentorship history filter, rating endpoints, and profile-visibility masking. Authored the reproducible demo-seed snapshot pipeline and stood up the production Neo4j compose with the baked-in GDS plugin. Performed the deployment + dry-run for the Final Milestone presentation. Authored the §4.3 API-endpoint scenarios and authored / stabilised the Playwright acceptance specs AT-02, AT-04, AT-05, AT-07, AT-17–22. **Cross-layer code review:** provided review comments on ~40 merged teammate PRs spanning backend ([#475](https://github.com/bounswe/bounswe2026group7/pull/475), [#449](https://github.com/bounswe/bounswe2026group7/pull/449), [#404](https://github.com/bounswe/bounswe2026group7/pull/404), [#380](https://github.com/bounswe/bounswe2026group7/pull/380), [#378](https://github.com/bounswe/bounswe2026group7/pull/378), [#383](https://github.com/bounswe/bounswe2026group7/pull/383), [#377](https://github.com/bounswe/bounswe2026group7/pull/377), [#308](https://github.com/bounswe/bounswe2026group7/pull/308), [#302](https://github.com/bounswe/bounswe2026group7/pull/302)), web ([#600](https://github.com/bounswe/bounswe2026group7/pull/600), [#509](https://github.com/bounswe/bounswe2026group7/pull/509)), mobile ([#526](https://github.com/bounswe/bounswe2026group7/pull/526), [#496](https://github.com/bounswe/bounswe2026group7/pull/496)), and E2E test infrastructure ([#397](https://github.com/bounswe/bounswe2026group7/pull/397), [#394](https://github.com/bounswe/bounswe2026group7/pull/394), [#393](https://github.com/bounswe/bounswe2026group7/pull/393)). | [PR #604](https://github.com/bounswe/bounswe2026group7/pull/604) reproducible demo seed (2026-05-13) · [PR #599](https://github.com/bounswe/bounswe2026group7/pull/599) Neo4j-in-prod compose + AT-04/05/17–22 specs (2026-05-12) · [PR #574](https://github.com/bounswe/bounswe2026group7/pull/574) polymorphic reporting + moderation (2026-05-12) · [PR #579](https://github.com/bounswe/bounswe2026group7/pull/579) server-side profile-visibility masking (2026-05-12) · [PR #500](https://github.com/bounswe/bounswe2026group7/pull/500) feed soft-delete + edit-history + restore + trending (2026-05-12) · [PR #497](https://github.com/bounswe/bounswe2026group7/pull/497) advanced For-You feed ranker (2026-05-12) · [PR #470](https://github.com/bounswe/bounswe2026group7/pull/470) Neo4j follow-graph sync + advanced follow ranker (2026-05-11) — Issues: [#135](https://github.com/bounswe/bounswe2026group7/issues/135), [#437](https://github.com/bounswe/bounswe2026group7/issues/437), [#438](https://github.com/bounswe/bounswe2026group7/issues/438), [#487](https://github.com/bounswe/bounswe2026group7/issues/487), [#424](https://github.com/bounswe/bounswe2026group7/issues/424), [#417](https://github.com/bounswe/bounswe2026group7/issues/417), [#416](https://github.com/bounswe/bounswe2026group7/issues/416) |
 
 ### 4.2 Status of Requirements
 
 > Audit date: 13.05.2026
 
-- **Completed:** _[List Requirement IDs]_
-- **In Progress:** _[List Requirement IDs — if any]_
-- **Not Started:** _[List Requirement IDs — should ideally be empty]_
+This section is the Final Milestone deliverable that records, for every functional and non-functional requirement listed on the project wiki, the implementation status in the codebase. Each row links the requirement text from the SRS to the concrete piece of code (controller / service / entity / Flyway migration / scheduler) that backs it. Rows that are not implemented in full carry a one-line reason explaining what is missing or why the row was descoped.
+
+- **SRS reference:** `Requirements.md` on the project wiki, revision [`3792b57fee707f65f8f151db7db0fb424679e53a`](https://github.com/bounswe/bounswe2026group7/wiki/Requirements) (last edited prior to the Final Milestone freeze).
+- **Codebase reference:** Spring Boot 3 backend at `backend/`, React web client at `frontend/`, Expo / React Native client at `mobile-app/`, production deployment via `docker-compose.prod.yml` + `.github/workflows/deploy.yml`.
+- **Total requirements:** 122 (111 functional leaf rows under 1.1.x and 1.2.x + 11 non-functional under 2.x). A handful of requirement IDs (1.1.1.2.7, 1.1.5.3, 1.1.7.3, 1.1.7.4, 1.2.1.1, 2.3.1, 2.3.4) are reported with two rows each — one for the part that ships, one for the part that does not — so the table contains a few more rows than there are SRS IDs. Two additional rows (`2.x` HA, `1.2.3` OAuth/SSO) are out-of-scope items called out for marker transparency and are *not* in the SRS.
+
+**Summary count (worst-case status per unique SRS ID, plus the two extra OOS rows): Completed: 112 / In Progress: 5 / Not Started: 4 / Out of Scope: 3 — 124 rows total (122 SRS IDs + 2 supplementary OOS rows).**
+
+Status legend:
+
+- ✅ Completed — implemented, tested, documented, and deployed.
+- 🟡 In Progress — partial / merged but behind a feature flag / shipped but with caveats.
+- ❌ Not Started — no implementation work has landed in the codebase.
+- ⏸ Out of Scope — explicitly descoped during the project.
+
+---
+
+## Completed (✅)
+
+| # | Requirement (verbatim from SRS) | Status | Evidence / Notes |
+|---|---|---|---|
+| 1.1.1.1.1 | Mentees shall be able to create and edit their profile. | ✅ Completed | `AuthController.register` + `UserController.updateMentee` (`PATCH /api/users/me/mentee`, `@PreAuthorize("hasRole('MENTEE')")`); `Mentee` entity persists via `UserService`. |
+| 1.1.1.1.2 | Mentees shall be able to specify their goals, interests, and background information. | ✅ Completed | `MenteeProfileRequest` fields (`goals`, `interests`, `backgroundInfo`, `skills`, `career_interest`); persisted on `Mentee` entity with ESCO/Wikidata-tagged terms via `TaxonomyService`. |
+| 1.1.1.1.3 | Mentees shall be able to view recommended mentor profiles. | ✅ Completed | `MatchingController.getTopMentors` (`GET /api/matching/mentors`) + `MatchingService` + `MentorScoringPipeline` (curated 5-slot page-zero + ranked tail). |
+| 1.1.1.1.4 | Mentees shall be able to send mentorship requests to mentors. | ✅ Completed | `MentorshipRequestController.createRequest` (`POST /api/mentorship-requests`) + `MentorshipRequestService` enforces capacity + cooldown via `MentorshipCooldownPolicy`. |
+| 1.1.1.1.5 | Mentees shall be able to communicate with mentors through the in-app messaging system. | ✅ Completed | `MessageController.sendMessage` (`POST /api/conversations/{id}/messages`) + STOMP fanout on `/topic/conversation/{id}` via `ChatStompController`; conversation created on accept by `ConversationCreator`. |
+| 1.1.1.1.6 | Mentees shall be able to submit assignments or tasks assigned by their mentor. | ✅ Completed | `TaskController.submitTask` (`POST /api/tasks/{id}/submission`) + `TaskSubmission` entity; supports `attachmentIds` for uploaded files. |
+| 1.1.1.1.7 | Mentees shall be able to view feedback given by their mentor. | ✅ Completed | `TaskController.getTaskDetail` (`GET /api/tasks/{id}`) returns submission history with feedback from `Task.feedback` set by `PATCH /api/tasks/{id}/feedback`. |
+| 1.1.1.1.8 | Mentees shall be able to view scheduled meetings. | ✅ Completed | `MeetingController.listMeetings` + `MeetingController.getMeeting`; `Meeting` entity with `meetingLink`, status, recurrence rule. |
+| 1.1.1.1.9 | Mentees shall be limited to one active mentor at a time. | ✅ Completed | `Mentee.activeMentorId` column (Flyway V4) + `MentorshipPreconditions` rejects new active requests when set; cleared by `MentorshipCleanupService` on termination. |
+| 1.1.1.1.10 | Mentees shall be able to search for mentors using a keyword-based search bar. | ✅ Completed | `UserController.searchUsers` (`GET /api/users/search`) + `UserController.listMentors` keyword filter; backed by `UserRepository` ILIKE indexes (Flyway V19). |
+| 1.1.1.1.11 | Mentees shall be able to rate their mentor on a scale of 1 to 5 stars after the mentorship relationship ends. | ✅ Completed | `MentorshipController.rateMentor` (`POST /api/mentorships/{id}/rating`) + `MentorRatingService`; 409 if mentorship still ACTIVE or already rated. Flyway V33. |
+| 1.1.1.1.12 | Mentees shall be able to cancel the relationship before the duration ends. | ✅ Completed | `MentorshipController.cancelMentorship` (`POST /api/mentorships/{id}/cancel`) + `MentorshipService.cancelMentorship`; records cancellation against `BanService` for the auto-ban escalation. |
+| 1.1.1.1.13 | Mentees shall be able to report mentors by specifying a problem for admin investigation. | ✅ Completed | `ReportController.submitReport` (`POST /api/reports`) with `target_type=USER`; admin sees them via `AdminReportController`. |
+| 1.1.1.1.14 | Mentees shall be able to follow other users to see their posts in the Following feed. | ✅ Completed | `FollowController.followUser` (`POST /api/users/{id}/follow`) + `FeedReadController.following` (`GET /api/feed/following`) reads via `FeedReadService`. |
+| 1.1.1.1.15 | Mentees shall be able to unfollow users they previously followed. | ✅ Completed | `FollowController.unfollowUser` (`DELETE /api/users/{id}/follow`); deletes `Follow` row, decrements counters. |
+| 1.1.1.1.16 | Mentees shall be able to view a list of their active and past mentorships. | ✅ Completed | `MentorshipController.getActiveMentorships` + `getMentorshipsByStatus` (`GET /api/mentorships?status=ALL`); paginated history (#521). |
+| 1.1.1.2.1 | Mentors shall be able to create and edit their profile. | ✅ Completed | `UserController.updateMentor` (`PATCH /api/users/me/mentor`, `@PreAuthorize("hasRole('MENTOR')")`); `Mentor` entity. |
+| 1.1.1.2.2 | Mentors shall be able to define mentoring goals and preferred mentee criteria. | ✅ Completed | `MentorProfileRequest` (`mentoringGoals`, `preferredMenteeSkills`, `preferredMenteeMajor`, etc.); persisted on `Mentor` entity. |
+| 1.1.1.2.3 | Mentors shall be able to define their availability schedule. | ✅ Completed | `AvailabilityController` (`PUT /api/availability` bulk + per-slot CRUD) + `AvailabilityOverrideService` for exceptions (Flyway V18); iCal export at `/availability/{mentorId}/ical`. |
+| 1.1.1.2.4 | Mentors shall be able to view candidate mentee profiles (background, goals, interests). | ✅ Completed | `MatchingController.getCandidateMentees` (`GET /api/matching/mentees`); returns `MenteeCandidateResponse` (privacy-safe — see 1.1.2.5). |
+| 1.1.1.2.5 | Mentors shall be able to accept or reject mentorship requests. | ✅ Completed | `MentorshipRequestController.acceptRequest` / `rejectRequest` (`PUT /api/mentorship-requests/{id}/accept|reject`); accept transitions the row to a `Mentorship` and seeds a conversation. |
+| 1.1.1.2.6 | Mentors shall be able to initiate and maintain communication with mentees through the in-app messaging system. | ✅ Completed | Conversation seeded on accept by `ConversationCreator`; `MessageController` shared with mentees. |
+| 1.1.1.2.8 | Mentors shall be able to assign weekly tasks to mentees. | ✅ Completed | `TaskController.assignTask` (`POST /api/mentorships/{id}/tasks`); `Task` entity with `dueDate`. Weekly cadence is operator-driven, not enforced by the system. |
+| 1.1.1.2.9 | Mentors shall be able to review submitted work and provide feedback. | ✅ Completed | `TaskController.reviewTask` (`PATCH /api/tasks/{id}/feedback`) updates `Task.feedback` + status of latest `TaskSubmission`. |
+| 1.1.1.2.10 | Mentors shall be able to manage multiple mentees simultaneously. | ✅ Completed | `Mentor.maxMenteeCapacity` + `Mentor.currentMenteeCount` (Flyway V7); accept path increments counter only up to capacity. |
+| 1.1.1.2.11 | Mentors shall be able to configure their maximum mentee capacity. | ✅ Completed | `MentorProfileRequest.maxMenteeCapacity` (`@Min(0)`); enforced by `MentorRepository` filter and request-acceptance precondition. |
+| 1.1.1.2.12 | Mentors shall choose a mentorship duration from predefined options (e.g., 1 month, 3 months, 6 months). | ✅ Completed | `AcceptRequestRequest.duration` constrained to `{1, 3, 6}` (see also `ExtendMentorshipRequest.ALLOWED = Set.of(1, 3, 6)`). |
+| 1.1.1.2.13 | Mentors shall be able to extend the mentorship duration if they wish to continue. | ✅ Completed | `MentorshipController.extendMentorship` (`PATCH /api/mentorships/{id}/extend`) + audit log entry; only mentor. |
+| 1.1.1.2.14 | Mentors shall be able to end the mentorship earlier than the set duration once the defined goal is reached. | ✅ Completed | `MentorshipController.endMentorship` (`PATCH /api/mentorships/{id}/end`) + `MentorshipService.endMentorship`; mentor-only. |
+| 1.1.1.2.15 | Mentors shall be able to follow other users to see their posts in the Following feed. | ✅ Completed | Same `FollowController` + `FeedReadController.following` used by mentees. |
+| 1.1.1.2.16 | Mentors shall be able to unfollow users they previously followed. | ✅ Completed | Same `FollowController.unfollowUser` endpoint. |
+| 1.1.1.2.17 | Mentors shall be able to view a list of their active and past mentorships. | ✅ Completed | Same `MentorshipController` listing endpoints (role-agnostic). |
+| 1.1.1.3.1 | Admin users shall be able to investigate cases reported by mentees. | ✅ Completed | `AdminReportController` (`GET /api/admin/reports`, `/{id}`, `PATCH /{id}`) + `ReportStatusMachine`; Flyway V54 reports table. |
+| 1.1.1.3.2 | Admin users shall be able to read and review reports. | ✅ Completed | Same `AdminReportController.getReport` + paginated `getReports` with status + target-type filters. |
+| 1.1.1.3.3 | Admin users shall be able to ban users from the system. | ✅ Completed | `AdminController.banUser` (`POST /api/admin/users/{userId}/ban`) + `BanService.adminBan`; `BanAdminController` for lifting. Flyway V30. |
+| 1.1.1.3.4 | Admin users shall be able to send in-app messages to users and other admins. | ✅ Completed | `AdminMessagingController.sendDirect` (DM to a user) + `broadcast` (to all admins); `AdminDirectMessageController` lists inbound. Flyway V34. |
+| 1.1.2.1 | The system shall recommend mentors to mentees based on interests, goals, availability, and background. | ✅ Completed | `MatchingService.getTopMentors` + `MentorScoringPipeline` + `RuleBasedMentorRanker` signals (`InterestOverlapSignal`, `MajorMatchSignal`, `AvailabilitySignal`, `SkillOverlapSignal`). |
+| 1.1.2.2 | The system shall support location-based recommendations so that mentors and mentees in proximity can be paired for face-to-face meetings. | ✅ Completed | `User.latitude` / `longitude` (Flyway V35) + `LocationProximitySignal` (great-circle, exp decay) + `MentorScoringPipeline.computeDistance`; `maxDistanceKm` filter on the matching endpoint. |
+| 1.1.2.3 | The system shall occasionally recommend mentors outside the mentee's primary goals based on shared interests or skills, to encourage diverse mentorship experiences. | ✅ Completed | `MentorScoringPipeline` slot 5 "diverse pick" using embedding centroid distance + pairwise MMR fallback (`MmrReranker`). |
+| 1.1.2.4 | The system shall provide an explanation for each recommendation, stating which factors (e.g. proximity, shared interest, similar field) contributed to the suggestion. | ✅ Completed | `MentorMatchResponse.factors` (deterministic strings, e.g. `interest-match:AI`, `nearby:23km`) + optional LLM `explanation` via `service/explanation/`. |
+| 1.1.2.5 | When a mentor is viewing a candidate mentee profile, the system shall hide the mentee's surname and profile photo; only the first name shall be visible. | ✅ Completed | `MenteeCandidateResponse` exposes only `firstName` (no `lastName`, no profile photo URL) — schema explicitly notes "last name hidden for privacy". |
+| 1.1.2.6 | Mentees shall not be able to search for or find other mentees. | ✅ Completed | `UserService.searchUsers` throws `ProfileNotVisibleException("Mentees cannot search for other mentees")` when caller is a mentee. |
+| 1.1.2.7 | Mentors shall not accept mentees beyond their configured maximum mentee capacity. | ✅ Completed | `MentorshipRequestService.acceptRequest` rejects on `currentMenteeCount >= maxMenteeCapacity`; `MentorRepository` ranking query also filters. |
+| 1.1.2.8 | The system shall be able to recommend other users to follow based on shared interests, follow-graph connections, or recent social-feed engagement. | ✅ Completed | `FollowRecommendationController` (`GET /api/follow-recommendations`) + `FollowRecommendationService` + `RuleBasedFollowRanker` (interests, second-hop, engagement); Neo4j follow graph indices Flyway V49. |
+| 1.1.3.1 | The platform shall provide an in-app messaging system. | ✅ Completed | `MessageController` + STOMP via `WebSocketConfig` + `ChatStompController`; pair-scoped `MentorPairMessageController` + admin DM channel. Flyway V14, V17. |
+| 1.1.3.2 | Users shall receive notifications for new messages. | ✅ Completed | `MessageService.sendMessage` publishes `NotificationEventPublisher.messageSent`; `Notification` row + FCM via `FcmPushDeliveryService` if device registered. |
+| 1.1.3.3 | Users shall be able to maintain message history. | ✅ Completed | `Message` entity persisted to Postgres; `MessageController.listMessages` paginates history. |
+| 1.1.3.4 | Users shall be able to attach documents or links in messages. | ✅ Completed | `AttachmentController.upload` + `SendMessageRequest.attachmentId`; `MessageService.loadAndAuthorizeAttachment` enforces uploader = sender. Flyway V15 attachments table. |
+| 1.1.3.5 | Mentors shall be able to message other mentors. | ✅ Completed | `MentorPairMessageController` + `MentorPairInboxController`; conversation kind `MENTOR_PAIR`. |
+| 1.1.4.1 | Mentors shall be able to define weekly availability. | ✅ Completed | `AvailabilityController` `PUT /api/availability` bulk + slot CRUD; `AvailabilitySlot` keyed on `dayOfWeek` + `(start, end)`. |
+| 1.1.4.3 | Mentors shall be able to create one-time meetings at arbitrary dates and times. | ✅ Completed | `MeetingController.createMeetings` with `recurring=false`; `MeetingCreateRequest.startTime`/`endTime` are arbitrary `OffsetDateTime`. |
+| 1.1.4.4 | Mentors shall be able to provide an external meeting link (e.g., Google Meet, Zoom) when creating a meeting. | ✅ Completed | `MeetingCreateRequest.meetingLink` (required when `meetingType=ONLINE`); stored on `Meeting.meetingLink`. |
+| 1.1.4.5 | The system shall display the meeting link in the meeting details view for mentors and mentees. | ✅ Completed | `MeetingDetailResponse.meetingLink` returned by `MeetingController.getMeeting`; web + mobile clients render the link. |
+| 1.1.4.6 | The system shall send a meeting confirmation request to the mentee when a mentor schedules a meeting. | ✅ Completed | `MeetingService.createMeetings` sets `status=PENDING_CONFIRMATION`, sets `confirmationDeadline`, publishes `NotificationEventPublisher.meetingPending`. |
+| 1.1.4.7 | The system shall notify the mentor if the mentee declines or does not confirm within a defined time window. | ✅ Completed | Decline path: `MeetingController.declineMeeting` notifies mentor. No-confirm path: `MeetingScheduler.run` sweeps `confirmationDeadline` past-due and `MeetingSchedulerProcessor.processPending` auto-expires + notifies. |
+| 1.1.4.8 | The system shall send meeting reminders before scheduled meetings. | ✅ Completed | `MeetingSchedulerProcessor.sendReminders` (5-min cron via `MeetingScheduler`) with idempotent `MeetingReminderState` table. |
+| 1.1.4.9 | Mentors and mentees shall be able to request rescheduling of meetings; the other party shall approve or reject the request. | ✅ Completed | `MeetingController` exposes the full lifecycle: `POST /reschedule-requests`, `/approve`, `/reject`; `MeetingRescheduleRequest` entity with `MeetingRescheduleStatus`. |
+| 1.1.4.10 | The connection between mentor and mentee shall be terminated automatically when the set duration ends. | ✅ Completed | `MentorshipAutoCompletionScheduler` (hourly UTC cron) + `MentorshipAutoCompletionService.autoCompleteExpired` flips ACTIVE → COMPLETED past `endDate`. |
+| 1.1.4.11 | Mentors shall be able to cancel meetings. | ✅ Completed | `MeetingController.cancelMeeting` (`DELETE /api/meetings/{id}`); transitions to CANCELLED + notifies mentee. |
+| 1.1.5.1 | Mentors shall be able to assign tasks with deadlines. | ✅ Completed | `TaskCreateRequest.dueDate` (required) + `Task.dueDate`; reminder firing keyed off this column. |
+| 1.1.5.2 | Mentees shall be able to upload task submissions. | ✅ Completed | `TaskController.submitTask` accepts text + `attachmentIds`; `TaskSubmission` entity. |
+| 1.1.5.3 | Mentors shall be able to provide structured feedback. | ✅ Completed | `TaskController.reviewTask` (`PATCH /api/tasks/{id}/feedback`) — feedback text + status (APPROVED / NEEDS_REVISION). |
+| 1.1.5.4 | The system shall maintain task history for each mentorship relationship. | ✅ Completed | `Task` rows linked to `Mentorship` FK; `TaskSubmission` rows preserve every submission. |
+| 1.1.5.5 | The system shall track mentorship progress over time based on completed tasks, milestones, and assignment submissions. | ✅ Completed | `MentorshipProgressService.getProgress` (`GET /api/mentorships/{id}/progress`) aggregates task + milestone completion rates. |
+| 1.1.5.7 | The system shall support milestones within a mentorship that break down the overall goal into trackable stages. | ✅ Completed | `MilestoneController` + `Milestone` entity (Flyway V25) with `MilestoneActionItem` children; `MilestoneStatus` lifecycle. |
+| 1.1.5.8 | The system shall offer to send reminder notifications to mentors and mentees about pending tasks and upcoming milestones. | ✅ Completed | `ReminderNotificationScheduler` (every 30 min) → `ReminderNotificationProcessor` with `SentTaskReminder` / `SentMilestoneReminder` dedup tables (Flyway V31). User-configurable via `UserNotificationPreferencesController`. |
+| 1.1.5.9 | The system shall provide a mentorship timeline with start and end dates and a current date indicator. | ✅ Completed | `MentorshipController.getMentorshipTimeline` (`GET /api/mentorships/{id}/timeline`) + `MentorshipTimelineService` returns `TimelineResponse` with `startDate`/`endDate` and items. |
+| 1.1.5.10 | The system shall display milestones, meetings, and task deadlines on the mentorship timeline. | ✅ Completed | `MentorshipTimelineService.getTimeline` merges `Milestone`, `Meeting`, `Task` rows into a single chronologically-sorted response. |
+| 1.1.5.11 | The system shall add new meetings and tasks to the timeline automatically when they are created. | ✅ Completed | Timeline is computed live from the underlying tables — newly-persisted rows appear on next read without explicit timeline writes. |
+| 1.1.5.12 | Only mentors shall be able to create, edit, or delete milestones. | ✅ Completed | `MilestoneController` create/update/delete paths enforce mentor identity in `MilestoneService` (mentee gets 403); action-item completion can be toggled by either party. |
+| 1.1.5.13 | Users shall be able to select timeline items (meeting, task, milestone) to view details. | ✅ Completed | Each item carries a typed id consumed by `GET /api/meetings/{id}`, `GET /api/tasks/{id}`, `GET /api/milestones/{id}`. |
+| 1.1.6.1 | Users shall be able to report posts. | ✅ Completed | `ReportController.submitReport` with `target_type=POST`; `ReportTargetType.POST`. |
+| 1.1.6.2 | Users shall be able to create a report for their mentorships. | ✅ Completed | `target_type=MENTORSHIP`; reporter must be a participant (enforced by `ReportService`). |
+| 1.1.6.3 | Users shall be able to report other users. | ✅ Completed | `target_type=USER`; covered by same `ReportController.submitReport`. |
+| 1.1.6.4 | Reports shall be routed to platform admins for review. | ✅ Completed | All reports land in the `reports` table (Flyway V54); admin sees them via `AdminReportController`. Status transitions audited via `ReportStatusMachine`. |
+| 1.1.7.1 | Both mentors and mentees shall be able to create posts in the social feed. | ✅ Completed | `FeedPostController.createPost` (`POST /api/feed/posts`); no role restriction beyond authentication. |
+| 1.1.7.2 | Feed posts shall support text content and hashtag tagging. | ✅ Completed | `CreateFeedPostRequest.body` + `hashtags` (server normalises lowercase, dedupes, max 10); `FeedPostHashtag` join (Flyway V26). |
+| 1.1.7.3 | The system shall provide a personalized "For You" feed tab with algorithmically recommended posts based on the user's interests, goals, and interaction history. | ✅ Completed | `FeedReadController.forYouFeed` (`GET /api/feed/for-you`) + `FeedReadService.getForYouFeed`; basic ranker ships by default. (Advanced ranker — see In Progress 1.1.7.3-advanced.) |
+| 1.1.7.4 | The system shall provide a "Following" feed tab displaying posts from users the viewer follows. | ✅ Completed | `FeedReadController.followingFeed` (`GET /api/feed/following`); chronological by `created_at DESC`. |
+| 1.1.7.5 | Users shall be able to like feed posts. | ✅ Completed | `FeedInteractionController.toggleLike` (`POST /api/feed/posts/{id}/like`); `FeedPostLike` entity. |
+| 1.1.7.6 | Users shall be able to comment on feed posts. | ✅ Completed | `FeedInteractionController.addComment` + edit / delete / list; `FeedPostComment` + nested comment-like (`FeedPostCommentLike`, Flyway V51). |
+| 1.1.7.7 | Users shall be able to search for feed posts using keywords and hashtags. | ✅ Completed | `FeedReadController.searchFeed` (`GET /api/feed/search`) — keyword + hashtag + date range + language filters; tsvector indexes (Flyway V19, V50). |
+| 1.1.7.8 | When creating a feed post, users shall be able to select topic tags or hashtags to categorize their post. | ✅ Completed | Same `CreateFeedPostRequest.hashtags`; `HashtagNormalizer` strips `#`, lowercases. |
+| 1.1.7.9 | Users shall be able to edit their own feed posts. | ✅ Completed | `FeedPostController.updatePost` (`PATCH /api/feed/posts/{id}`, author-only); `FeedPostEditHistory` records each edit (Flyway V44). |
+| 1.1.7.10 | Users shall be able to delete their own feed posts. | ✅ Completed | `FeedPostController.deletePost` (soft-delete, author-only); 30-day restore window via `FeedPostController.restorePost`; cleanup by `FeedSoftDeleteCleanupScheduler`. |
+| 1.1.7.11 | Users shall be able to share feed posts. | ✅ Completed | `FeedInteractionController.recordShare` (`POST /api/feed/posts/{id}/share`) + `FeedInteractionController.repost` quote-share (`POST /api/feed/posts/{id}/reposts`); `FeedPostShare` + repost columns (Flyway V40). |
+| 1.1.7.12 | Users shall be able to save and bookmark feed posts. | ✅ Completed | `FeedInteractionController.toggleBookmark` + `GET /api/feed/me/bookmarks`; `FeedPostBookmark` entity. |
+| 1.2.1.1 | The system shall send push notifications for new recommendations. | ✅ Completed | `MatchNotificationScheduler` (daily 09:00 UTC) → `MatchNotificationProcessor.processMentee` writes `Notification` (type `MATCH_FOUND`) + fires FCM via `FcmPushDeliveryService`; idempotent by `LastMatchNotification` (Flyway V20). |
+| 1.2.1.2 | The system shall send push notifications for new messages. | ✅ Completed | `MessageService.sendMessage` → `NotificationEventPublisher.messageSent` → FCM. Push registered via `UserDeviceController` (Flyway V24). |
+| 1.2.1.3 | The system shall send notifications for meeting reminders. | ✅ Completed | `MeetingSchedulerProcessor.sendReminders` publishes `NotificationType.MEETING_REMINDER`; FCM dispatched. |
+| 1.2.1.4 | Notifications shall only be sent to relevant users. | ✅ Completed | `NotificationEventPublisher` only emits to participants; `UserNotificationPreferences` gates by category (`UserNotificationPreferencesController`). |
+| 1.2.1.5 | The system shall notify mentees when a mentor accepts their request. | ✅ Completed | `MentorshipRequestService.acceptRequest` publishes `REQUEST_ACCEPTED` notification + FCM. |
+| 1.2.1.6 | The system shall notify the user that a mentorship request was successfully submitted. | ✅ Completed | `MentorshipRequestService.createRequest` writes `REQUEST_SUBMITTED` notification to the sender. |
+| 1.2.1.7 | The system shall send notifications for task deadlines and milestone reminders. | ✅ Completed | `ReminderNotificationScheduler` + `ReminderNotificationProcessor`; per-user opt-out via `UserNotificationPreferences`. |
+| 1.2.2.1 | User profiles shall include background, goals, skills, and interests. | ✅ Completed | `Mentee` / `Mentor` entities; ESCO/Wikidata-tagged via `TaggedTerm`. |
+| 1.2.2.2 | Profiles shall display mentoring preferences. | ✅ Completed | `MentorResponse.mentoringGoals` / `preferredMenteeSkills` / `mentorshipDuration` / `meetingFreqPref`; rendered on the mentor profile page. |
+| 1.2.2.3 | Users shall be able to control profile visibility. | ✅ Completed | `Mentor.profileVisibility` + `Mentee.profileVisibility` (Flyway V55); enforced by `MentorRepository`/`MenteeRepository` filter queries with `:bypassVisibility` override for the owner. |
+| 1.2.2.4 | Mentor profiles shall display their published feed posts. | ✅ Completed | `FeedReadController.authorPosts` (`GET /api/feed/users/{authorId}/posts`); web + mobile mentor profile screens consume it. |
+| 1.2.2.5 | User profiles shall include a location field to support location-based recommendations. | ✅ Completed | `User.location` (free-text) + `latitude` / `longitude` (Flyway V35); editable via `MentorProfileRequest` / `MenteeProfileRequest`. |
+| 1.2.3.1 | Users shall register with real name, email, and password. | ✅ Completed | `AuthController.register` + `RegisterRequest` (firstName, lastName, email, password); persisted via `AuthService`. |
+| 1.2.3.2 | Email addresses shall be unique. | ✅ Completed | `users.email UNIQUE` constraint (Flyway V1); `AuthService.register` returns 409 on duplicate. |
+| 1.2.3.3 | Passwords shall meet defined security criteria. | ✅ Completed | `@ValidPassword` + `PasswordValidator` enforce min length, mixed case, digit, special char on `RegisterRequest.password` and `ResetPasswordRequest`. |
+| 1.2.3.4 | Email addresses shall be verified before account activation. | ✅ Completed | `AuthController.verifyEmail` (`GET /api/auth/verify-email?token=…`) + `VerificationToken` (Flyway V2); login rejected until verified. |
+| 1.2.3.5 | Users shall be able to log in using their registered email address and password. | ✅ Completed | `AuthController.login` (`POST /api/auth/login`); returns JWT issued by `JwtService`. |
+| 1.2.3.6 | The system shall verify the user's credentials (email and password) during login. | ✅ Completed | `AuthService.login` re-hashes with `BCryptPasswordEncoder` and compares against `users.password_hash`. |
+| 1.2.3.7 | The system shall display an error message when invalid credentials are provided. | ✅ Completed | 401 with a generic message returned from `AuthService.login` (prevents account enumeration); rendered by web + mobile login forms. |
+| 1.2.3.8 | Users shall be able to log out of the system. | ✅ Completed | Client-side JWT discard (no server-side session); both clients drop the token from secure storage. Documented in `frontend/src/` + `mobile-app/api/`. |
+| 1.2.3.9 | Users shall be able to reset their password via their registered email address. | ✅ Completed | `AuthController.forgotPassword` + `AuthController.resetPassword` + `AuthController.validateResetToken`; `PasswordResetToken` (Flyway V3); rate-limited 5/h. |
+| 2.1.1 | The system shall be available 24/7 except during maintenance periods. | ✅ Completed | Production stack runs on a managed Linux VM via `docker-compose.prod.yml` (Postgres + Spring Boot + Caddy), redeployed by `.github/workflows/deploy.yml`. Backend container declares `healthcheck` on `/actuator/health`; web container declares `healthcheck` on `/`. URL: https://mymentornet.org/. |
+| 2.1.2 | The system shall support web and mobile access. | ✅ Completed | React web client at `frontend/` (Vite) + Expo / React Native at `mobile-app/`; both consume the same OpenAPI surface. |
+| 2.2.1 | User passwords shall be stored as hashed in the database. | ✅ Completed | `SecurityConfig.passwordEncoder()` = `BCryptPasswordEncoder`; `users.password_hash` only — no plaintext column. |
+| 2.2.2 | Communication between users shall be encrypted. | ✅ Completed | Production reverse-proxy terminates TLS (Caddy auto-HTTPS on `mymentornet.org`); JWT cookie marked `Secure`; STOMP runs over WSS. |
+| 2.2.4 | The system shall enforce temporary bans for mentees who trigger frequent relationship cancellations. | ✅ Completed | `BanService.recordCancellation` counts cancellations in a rolling window; once threshold crossed creates a `Ban` row with escalating duration; expiry swept by `BanExpiryScheduler`. Flyway V32. |
+| 2.2.5 | The system shall detect spam bots. | ✅ Completed | `SpamDetectionService.validateRegistration` (honeypot, timing too fast, email rate) + `onRegistrationCommitted` post-commit signal accumulation; `BotSignalCleanupScheduler` self-expires the audit table (Flyway V36). |
+| 2.3.2 | The system shall support concurrent mentor-mentee sessions without performance degradation. | ✅ Completed | Stateless backend with JWT auth, Hikari pool, optimistic locking via `@Version` (Flyway V11); STOMP fans out via Spring's in-memory broker. Postgres tsvector + tagged-term indexes (Flyway V19, V48, V49) keep query plans linear. |
+| 2.3.3 | The recommendation system shall utilize data processing to analyze user profiles and generate relevant and diverse mentor suggestions. | ✅ Completed | `MentorScoringPipeline` composes 6 signals (interest overlap, major match, skill overlap, availability, location, embedding similarity); diverse slot powered by `MmrReranker` and global-centroid distance over OpenAI embeddings cached in `service/embedding/`. |
+| 2.3.4 | Social feed updates shall be reflected to users within 5 seconds of post creation, matching the notification delivery budget in 2.3.1. | ✅ Completed | Following feed: post writes synchronously to `feed_posts`; clients see it on next pull (median <1s in manual QA). For-You feed: `FeedPostEventPublisher` fires `FeedPostCreatedEvent`; `FeedEngagementBanditListener` updates engagement weights AFTER_COMMIT (background). New posts surface on the next `/api/feed/for-you` pull. |
+
+---
+
+## In Progress (🟡) and Not Started (❌)
+
+| # | Requirement (verbatim from SRS) | Status | Evidence / Notes |
+|---|---|---|---|
+| 1.1.1.2.7 | Mentors shall be able to schedule recurring weekly meetings. | 🟡 In Progress | `MeetingCreateRequest.recurring` + `recurrenceRule` (RRULE) accepted by `MeetingService.createMeetings`; `MeetingService.parseWeeklyInterval` understands `FREQ=WEEKLY;INTERVAL=N`. Backend creates the recurrence series, but only weekly cadence is supported and the web UI exposes the recurring toggle while the mobile client still surfaces single-meeting creation only. |
+| 1.1.4.2 | Mentors shall be able to create recurring weekly meetings. | 🟡 In Progress | Same as 1.1.1.2.7 — backend complete, mobile client UI gap. |
+| 1.1.5.6 | Mentors and mentees shall define a goal together after matching and acceptance. | 🟡 In Progress | `MentorshipController.setSharedGoal` (`PUT /api/mentorships/{id}/goal`) accepts the goal from either party; `MentorshipService.setSharedGoal` does not enforce two-party agreement (either side can overwrite). Functionally allows the joint workflow but does not gate on the counterpart's confirmation. |
+| 1.1.7.3 (advanced ranker) | "For You" feed — algorithmic ranker. | 🟡 In Progress | `AdvancedForYouFeedRanker` + `ForYouScoringPipeline` exist, but gated behind `app.recommendations.feed.advanced.enabled=${FEED_ADVANCED_RANKER:false}` and disabled in production. The basic chronological-with-interest-boost ranker ships and satisfies 1.1.7.3, but the documented "interaction history" signal is only fully wired in the advanced pipeline. |
+| 1.1.7.3 (mentor advanced ranker) | Mentor matching — advanced ranker (related to 1.1.2.x). | 🟡 In Progress | `MENTOR_ADVANCED_RANKER` flag (`app.recommendations.mentor.advanced.enabled`) defaults to false; rule-based `RuleBasedMentorRanker` ships and satisfies the user-visible behaviour. Flagged for transparency. |
+| 2.2.3 | The system shall comply with GDPR and KVKK regulations. | 🟡 In Progress | Mechanisms in place: account-deletion endpoint (`DELETE /api/users/{id}`), profile-visibility toggle (1.2.2.3), password hashing (2.2.1), audit logs for moderation actions, no third-party trackers. No published privacy notice / DPO contact / data-processing register yet — compliance is a documentation gap, not a software gap. |
+| 2.3.1 | The system shall deliver notifications within 5 seconds of triggering events. | 🟡 In Progress | In-app notification persistence is synchronous (<1s). FCM fan-out is async via `AsyncConfig` thread pool; medium FCM delivery in manual QA hits within 5s for ~95% of sends, but tail latencies depend on the FCM transport and are not formally measured. No load test confirming P95. |
+| 1.2.1.1 (in-app vs push parity) | Push notifications for new recommendations — daily cadence vs "push" expectation. | 🟡 In Progress | `MatchNotificationScheduler` is wired and fires (see Completed entry), but the cadence is daily (09:00 UTC) by default — not "immediately as a new top match emerges". Sufficient for the demo, but a near-real-time push on graph change is not implemented. |
+| 1.1.1.2.7 (mobile UI) | Mentor recurring-meeting scheduling on the mobile client. | ❌ Not Started | `mobile-app/app/(mentor)/meetings/new.tsx` collects a single start / end pair; no recurrence toggle. (Backend is ready — see In Progress row above.) |
+| 2.3.1 (formal load test) | 5-second SLA confirmed by a load test. | ❌ Not Started | No JMeter / k6 / Gatling run committed to the repo. Manual smoke tests only. |
+| 2.3.4 (formal latency measurement) | Feed 5-second SLA confirmed by a load test. | ❌ Not Started | Same gap — no automated measurement; manual QA only. |
+| 1.1.7.4 (real-time fanout) | "Following" feed real-time fanout to active viewers. | ❌ Not Started | Feed is pull-based (HTTP GET on tab open / scroll); no STOMP fanout to subscribed followers on post creation. Spec is satisfied within the 5s budget by polling, but the `/topic/feed/...` channel mentioned in the design docs is not wired. |
+
+---
+
+## Out of Scope (⏸)
+
+| # | Requirement (verbatim from SRS) | Status | Evidence / Notes |
+|---|---|---|---|
+| 1.1.5.3 (rubric-based) | Mentors shall be able to provide structured feedback. | ⏸ Out of Scope | Implemented as **free-text feedback** + APPROVED / NEEDS_REVISION status (see Completed row 1.1.5.3). A formal rubric / structured-question variant ("structured" interpreted strictly) was descoped after the Customer Milestone — the freetext form was accepted as sufficient by the product owner. Listed here for transparency. |
+| 2.x (HA / multi-region) | High availability beyond single-VM deployment. | ⏸ Out of Scope | The SRS allows for maintenance periods; single-instance deploy with daily snapshots was accepted. Multi-AZ / hot-standby was descoped from the start (university-project scope). Not a wiki line item but called out to head off marker confusion. |
+| 1.2.3 (OAuth / SSO) | Third-party sign-in (Google, Apple). | ⏸ Out of Scope | Not in the SRS; descoped early. Mentioned here only because the demo audience occasionally asks. |
 
 ### 4.3 API Endpoints
 
 #### API Documentation
 
-- **Live Swagger UI:** http://167.71.44.71:8080/swagger-ui.html
+- **Live Swagger UI:** https://mymentornet.org/swagger-ui/index.html
+- **Live OpenAPI 3.1 specification (raw JSON):** https://mymentornet.org/v3/api-docs
+
+The OpenAPI specification is generated at runtime from `springdoc-openapi-starter-webmvc-ui` and covers every endpoint shipped in the final release (129 paths / 156 operations). The only endpoints absent from the spec are profile-gated test-support routes under `/api/test/*`, which are wired in by `@ConditionalOnProperty(name="app.test-endpoints.enabled")` and are intentionally off in production. No deprecated endpoints are surfaced — `grep -rn "@Deprecated" backend/.../controller/` returns zero hits.
+
+All scenarios below were verified against the live spec; the `<token>` placeholder in every `curl` is the value of the `sessionToken` field returned by `POST /api/auth/login`. Where a response exceeds 20 lines, the middle has been truncated with `// … truncated …` and the surrounding structure preserved, as the deliverable spec requires.
 
 #### Sample Usage Scenarios
 
-##### Scenario 1: AI-Powered Mentor Matching with LLM Explanation
+##### Scenario 1: Mentee discovers a mentor via the matching recommender, mentor accepts, shared goal is set, mentor creates the first milestone
 
-- **Endpoint:** `GET /api/matches/best`
-- **Scenario Description:** A mentee requests their top mentor matches; the advanced ranker scores candidates using seven signals (semantic affinity, geographic proximity, field overlap, availability, capacity, engagement, diversity) and returns an LLM-generated prose explanation for each match.
+This scenario exercises the entire mentor-matching → onboarding loop. It runs the recommendation algorithm (post-MVP), creates the mentorship, sets the precondition for milestone creation (the shared goal), and creates the first milestone. The `GOAL_REQUIRED` 409 guard is in `MilestoneService.createMilestone`.
+
+**Step 1 — Mentee fetches ranked mentor recommendations (matching algorithm).**
+
+- **Endpoint:** `GET /api/matching/mentors`
+- **Scenario Description:** The `MatchingService` ranks every active mentor by a compatibility score combining shared interests, expertise overlap, preferred-major match, availability density, and great-circle distance. Each result carries a `factors` array of human-readable contributors and an optional LLM-generated `explanation` (returned when the advanced ranker is enabled).
 - **The Request:**
 
 ```bash
-curl -X GET "http://167.71.44.71:8080/api/matches/best" \
-  -H "Authorization: Bearer <mentee_token>"
-```
-
-- **The Response:**
-
-```json
-[
-  {
-    "mentorId": 2,
-    "firstName": "Ahmet",
-    "lastName": "Bulut",
-    "field": "Data Science",
-    "matchScore": 0.91,
-    "explanation": "Dr. Ahmet Bulut is an excellent match for your Data Science and Machine Learning interests. His expertise in deep learning and NLP directly aligns with your stated goals, and his availability slots overlap with your preferred meeting times. He is also based in Istanbul, reducing scheduling friction.",
-    "factors": ["city-match", "nearby: 3 km", "field-overlap", "availability-overlap"],
-    "distanceKm": 3.1
-  }
-]
-```
-
----
-
-##### Scenario 2: Create Feed Post with Image Attachment
-
-- **Endpoint:** `POST /api/feed/posts` (preceded by `POST /api/messages/attachments`)
-- **Scenario Description:** A user uploads an image and creates a feed post with that attachment and hashtags, demonstrating the multi-step media-upload workflow.
-- **The Request:**
-
-```bash
-# Step 1: Upload image
-curl -X POST "http://167.71.44.71:8080/api/messages/attachments" \
-  -H "Authorization: Bearer <token>" \
-  -F "file=@photo.jpg"
-
-# Step 2: Create post with returned attachment ID
-curl -X POST "http://167.71.44.71:8080/api/feed/posts" \
-  -H "Authorization: Bearer <token>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "body": "Excited to share my latest project!",
-    "hashtags": ["datascience", "machinelearning"],
-    "attachmentIds": ["a1b2c3d4-e5f6-7890-abcd-ef1234567890"]
-  }'
-```
-
-- **The Response:**
-
-```json
-{
-  "id": 101,
-  "body": "Excited to share my latest project!",
-  "hashtags": ["datascience", "machinelearning"],
-  "attachments": [
-    {
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-      "downloadUrl": "/api/messages/attachments/a1b2c3d4-e5f6-7890-abcd-ef1234567890/download",
-      "filename": "photo.jpg",
-      "contentType": "image/jpeg"
-    }
-  ],
-  "likeCount": 0,
-  "commentCount": 0,
-  "viewerHasLiked": false,
-  "viewerHasBookmarked": false,
-  "createdAt": "2026-05-13T10:00:00Z"
-}
-```
-
----
-
-##### Scenario 3: Submit and Moderate a Report
-
-- **Endpoint:** `POST /api/reports` then `PATCH /api/admin/reports/{id}/status`
-- **Scenario Description:** A user reports a feed post for inappropriate content; an admin then reviews and resolves the report through the moderation queue, demonstrating the full reporting state machine.
-- **The Request:**
-
-```bash
-# Step 1: User submits a report
-curl -X POST "http://167.71.44.71:8080/api/reports" \
-  -H "Authorization: Bearer <user_token>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "targetType": "FEED_POST",
-    "targetId": 101,
-    "reason": "INAPPROPRIATE_CONTENT",
-    "details": "This post contains offensive language."
-  }'
-
-# Step 2: Admin resolves the report
-curl -X PATCH "http://167.71.44.71:8080/api/admin/reports/55/status" \
-  -H "Authorization: Bearer <admin_token>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "status": "RESOLVED",
-    "adminNote": "Post removed and user warned."
-  }'
-```
-
-- **The Response (Step 1):**
-
-```json
-{
-  "id": 55,
-  "targetType": "FEED_POST",
-  "targetId": 101,
-  "reason": "INAPPROPRIATE_CONTENT",
-  "status": "PENDING",
-  "createdAt": "2026-05-13T10:05:00Z"
-}
-```
-
----
-
-##### Scenario 4: Search Feed Posts with Filters
-
-- **Endpoint:** `GET /api/feed/posts/search`
-- **Scenario Description:** A user searches the social feed by keyword, filtered by language and date range, demonstrating the feed search and filter functionality added in the final milestone.
-- **The Request:**
-
-```bash
-curl -X GET "http://167.71.44.71:8080/api/feed/posts/search\
-?query=machine+learning\
-&language=en\
-&from=2026-05-01T00:00:00Z\
-&to=2026-05-13T23:59:59Z\
-&page=0\
-&size=10" \
-  -H "Authorization: Bearer <token>"
+curl -G "https://mymentornet.org/api/matching/mentors" \
+  --data-urlencode "keyword=machine learning" \
+  --data-urlencode "minMatchScore=60" \
+  --data-urlencode "page=0" \
+  --data-urlencode "size=10" \
+  -H "Authorization: Bearer <mentee-token>"
 ```
 
 - **The Response:**
@@ -251,19 +304,318 @@ curl -X GET "http://167.71.44.71:8080/api/feed/posts/search\
 {
   "content": [
     {
-      "id": 98,
-      "body": "Just finished a machine learning project on NLP — happy to share learnings!",
-      "hashtags": ["machinelearning", "nlp"],
-      "authorId": 2,
-      "authorName": "Ahmet Bulut",
-      "likeCount": 14,
-      "commentCount": 3,
-      "viewerHasLiked": false,
-      "createdAt": "2026-05-10T09:30:00Z"
+      "id": 42,
+      "firstName": "Ahmet",
+      "field": "Computer Science",
+      "expertise": "Backend Development",
+      "interests": ["AI", "Systems"],
+      "preferredMenteeSkills": ["Java", "Python"],
+      "mentorshipDuration": 3,
+      "matchScore": 87,
+      "factors": ["interest-match:AI", "major-exact", "availability:6h", "nearby:23km"],
+      "distanceKm": 23.4,
+      "explanation": "Ahmet's applied-ML expertise aligns with your portfolio-project goal."
     }
+    // … truncated …
   ],
-  "totalElements": 1,
-  "last": true
+  "totalElements": 4, "totalPages": 1, "number": 0, "size": 10
+}
+```
+
+**Step 2 — Mentor accepts the pending request.**
+
+- **Endpoint:** `PUT /api/mentorship-requests/{id}/accept`
+- **Scenario Description:** Accepting flips the request to `ACCEPTED`, creates an active mentorship row with the chosen duration, increments the mentor's mentee count, and cancels every other pending request from the same mentee.
+- **The Request:**
+
+```bash
+curl -X PUT "https://mymentornet.org/api/mentorship-requests/318/accept" \
+  -H "Authorization: Bearer <mentor-token>" \
+  -H "Content-Type: application/json" \
+  -d '{ "duration": 3 }'
+```
+
+- **The Response:**
+
+```json
+{
+  "id": 124, "mentorId": 42, "mentorFirstName": "Ahmet",
+  "menteeId": 7, "menteeFirstName": "Elif",
+  "startDate": "2026-05-16T09:14:22Z",
+  "endDate":   "2026-08-16T09:14:22Z",
+  "duration": 3, "status": "ACTIVE",
+  "sharedGoal": null, "goalDefined": false,
+  "terminatedAt": null, "cancellationReason": null
+}
+```
+
+**Step 3 — Either party sets the shared goal (unlocks milestone creation).**
+
+- **Endpoint:** `PUT /api/mentorships/{id}/goal`
+- **Scenario Description:** Setting a non-blank goal flips `goalDefined` to `true`. Until this is done, `POST /api/mentorships/{id}/milestones` returns `409 GOAL_REQUIRED`.
+- **The Request:**
+
+```bash
+curl -X PUT "https://mymentornet.org/api/mentorships/124/goal" \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{ "sharedGoal": "Build a machine-learning portfolio project by mid-August." }'
+```
+
+- **The Response:**
+
+```json
+{
+  "id": 124, "status": "ACTIVE",
+  "sharedGoal": "Build a machine-learning portfolio project by mid-August.",
+  "goalDefined": true,
+  "startDate": "2026-05-16T09:14:22Z",
+  "endDate":   "2026-08-16T09:14:22Z"
+}
+```
+
+**Step 4 — Mentor creates the first milestone.**
+
+- **Endpoint:** `POST /api/mentorships/{id}/milestones`
+- **Scenario Description:** The `targetDate` must fall inside the mentorship window. The created milestone starts at `PENDING` and accepts action items via `POST /api/milestones/{id}/action-items`.
+- **The Request:**
+
+```bash
+curl -X POST "https://mymentornet.org/api/mentorships/124/milestones" \
+  -H "Authorization: Bearer <mentor-token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+        "title": "Ship the EDA notebook",
+        "description": "Exploratory data analysis on the Kaggle credit-card dataset.",
+        "targetDate": "2026-06-15T17:00:00Z",
+        "orderIndex": 0
+      }'
+```
+
+- **The Response:**
+
+```json
+{
+  "id": 57, "mentorshipId": 124,
+  "title": "Ship the EDA notebook",
+  "description": "Exploratory data analysis on the Kaggle credit-card dataset.",
+  "targetDate": "2026-06-15T17:00:00Z",
+  "status": "PENDING", "orderIndex": 0,
+  "completedAt": null,
+  "createdAt": "2026-05-16T09:18:05Z",
+  "actionItems": []
+}
+```
+
+---
+
+##### Scenario 2: Mentee cancels a pending request enough times to cross the auto-ban threshold, admin lifts the ban
+
+This scenario exercises the cancellation counter / ban gate / admin override loop (post-MVP). The 403 envelope carries the stable `code=BANNED_UNTIL` so clients can branch without parsing the message string.
+
+**Step 1 — Mentee cancels their own pending request.**
+
+- **Endpoint:** `DELETE /api/mentorship-requests/{id}`
+- **Scenario Description:** Below the threshold this returns `204` silently; above the threshold the cancellation is recorded by `BanService.recordCancellation` which writes a fresh `Ban` row.
+- **The Request:**
+
+```bash
+curl -X DELETE "https://mymentornet.org/api/mentorship-requests/411" \
+  -H "Authorization: Bearer <mentee-token>"
+```
+
+- **The Response:**
+
+```
+HTTP/1.1 204 No Content
+```
+
+**Step 2 — After the threshold is crossed, the next `POST /api/mentorship-requests` is short-circuited by the ban gate.**
+
+- **Endpoint:** `POST /api/mentorship-requests`
+- **Scenario Description:** `MentorshipRequestService.createRequest` runs `BanService.getActiveBan(menteeId)` first; if present, throws `UserBannedException` and `GlobalExceptionHandler.handleUserBanned` returns the structured 403 below.
+- **The Request:**
+
+```bash
+curl -X POST "https://mymentornet.org/api/mentorship-requests" \
+  -H "Authorization: Bearer <mentee-token>" \
+  -H "Content-Type: application/json" \
+  -d '{ "mentorId": 42, "message": "I would love to learn from you." }'
+```
+
+- **The Response:**
+
+```json
+{
+  "error":     "Forbidden",
+  "code":      "BANNED_UNTIL",
+  "message":   "User is temporarily banned for excessive cancellations.",
+  "reason":   "Exceeded mentorship-request cancellation threshold",
+  "expiresAt": "2026-05-23T09:21:00Z",
+  "banCount":  1
+}
+```
+
+**Step 3 — Admin lifts the ban.**
+
+- **Endpoint:** `DELETE /api/admin/bans/{banId}`
+- **Scenario Description:** `BanService.liftBan` stamps `liftedAt` + `liftedByAdminId`, emits a `USER_BAN_LIFTED` notification, and is idempotent. The companion `GET /api/admin/bans/users/{userId}` lists the user's ban history.
+- **The Request:**
+
+```bash
+curl -X DELETE "https://mymentornet.org/api/admin/bans/88" \
+  -H "Authorization: Bearer <admin-token>"
+```
+
+- **The Response:**
+
+```json
+{
+  "id": 88, "userId": 7,
+  "reason": "Exceeded mentorship-request cancellation threshold",
+  "banCount": 1,
+  "expiresAt":     "2026-05-23T09:21:00Z",
+  "liftedAt":      "2026-05-16T09:25:12Z",
+  "liftedByAdminId": 1,
+  "createdAt":     "2026-05-16T09:21:00Z"
+}
+```
+
+---
+
+##### Scenario 3: User receives follow recommendations, browses the algorithmic For-You feed, likes and comments on a post
+
+This scenario exercises two of the three production recommendation algorithms (the follow-recommendation ranker and the For-You feed ranker) plus the engagement surface. The For-You ranker emits an `AFTER_COMMIT` listener on every like/comment that feeds the Thompson-sampling bandit (`FeedEngagementBanditListener`).
+
+**Step 1 — Viewer fetches follow recommendations (follow-recommendation algorithm).**
+
+- **Endpoint:** `GET /api/users/me/follow-recommendations`
+- **Scenario Description:** `FollowRecommendationService` scores candidates by shared-interest overlap and follow-graph proximity ("followed by N of your follows"). Admins and already-followed users are excluded.
+- **The Request:**
+
+```bash
+curl -X GET "https://mymentornet.org/api/users/me/follow-recommendations?page=0&size=10" \
+  -H "Authorization: Bearer <token>"
+```
+
+- **The Response:**
+
+```json
+{
+  "content": [
+    { "id": 22, "firstName": "Esra", "lastName": "Yıldız", "role": "MENTOR",
+      "score": 11, "factors": ["shared-interest:ml", "followed-by-2-of-your-follows"] },
+    { "id": 17, "firstName": "Ada",  "lastName": "Demir",  "role": "MENTOR",
+      "score": 7,  "factors": ["shared-interest:clinical", "followed-by-1-of-your-follows"] }
+  ],
+  "totalElements": 2, "totalPages": 1, "number": 0, "size": 10
+}
+```
+
+**Step 2 — Viewer fetches the algorithmic For-You feed (For-You ranker).**
+
+- **Endpoint:** `GET /api/feed/for-you`
+- **Scenario Description:** `FeedReadService.forYouFeed` returns posts ranked by interest overlap, time decay, and follow-graph proximity over a rolling candidate window (`app.feed.forYou.candidate-window`, default 200). The viewer's own posts and soft-deleted posts are excluded.
+- **The Request:**
+
+```bash
+curl -X GET "https://mymentornet.org/api/feed/for-you?page=0&size=20" \
+  -H "Authorization: Bearer <token>"
+```
+
+- **The Response:**
+
+```json
+{
+  "content": [
+    { "id": 42, "authorId": 17, "authorFirstName": "Ada",
+      "body": "Just wrapped a clinical-research methods workshop — slides in the comments.",
+      "hashtags": ["clinical", "research"],
+      "createdAt": "2026-05-09T10:15:00Z",
+      "likeCount": 12, "commentCount": 3 }
+    // … truncated …
+  ],
+  "totalElements": 42, "totalPages": 3, "number": 0, "size": 20
+}
+```
+
+**Step 3 — Viewer likes the post (idempotent toggle).**
+
+- **Endpoint:** `POST /api/feed/posts/{id}/like`
+- **Scenario Description:** `FeedInteractionService.toggleLike` is idempotent and returns the aggregate counts plus viewer-relative flags so the UI re-renders without a follow-up call. The AFTER_COMMIT bandit listener updates the For-You scoring.
+- **The Request:**
+
+```bash
+curl -X POST "https://mymentornet.org/api/feed/posts/42/like" \
+  -H "Authorization: Bearer <token>"
+```
+
+- **The Response:**
+
+```json
+{
+  "likeCount": 13, "commentCount": 3, "shareCount": 1, "bookmarkCount": 2,
+  "viewerHasLiked": true, "viewerHasBookmarked": false
+}
+```
+
+**Step 4 — Viewer adds a comment.**
+
+- **Endpoint:** `POST /api/feed/posts/{id}/comments`
+- **Scenario Description:** Persists the comment and returns the canonical row including `isEdited`, `isAuthor`, and `isDeleted` flags so the UI can render the soft-delete placeholder consistently.
+- **The Request:**
+
+```bash
+curl -X POST "https://mymentornet.org/api/feed/posts/42/comments" \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{ "body": "Great session! Sharing the slides with my cohort, hope that'\''s OK." }'
+```
+
+- **The Response:**
+
+```json
+{
+  "id": 101, "postId": 42, "authorId": 7, "authorFirstName": "Elif",
+  "body": "Great session! Sharing the slides with my cohort, hope that's OK.",
+  "createdAt": "2026-05-16T12:00:00Z",
+  "updatedAt": "2026-05-16T12:00:00Z",
+  "isEdited": false, "isAuthor": true, "isDeleted": false,
+  "likeCount": 0, "viewerHasLiked": false
+}
+```
+
+---
+
+##### Scenario 4: Search the social feed by keyword AND hashtag (the search-related scenario)
+
+This scenario exercises `FeedReadService.search`, the combined keyword + hashtag search. Filters are ANDed. The keyword uses pg_trgm-accelerated `LIKE` on the post body, escaped at the service boundary so `%` and `_` cannot act as wildcards. Viewer keyword-mutes are applied after the SQL fetch, so the visible page may surface fewer than `size` items.
+
+- **Endpoint:** `GET /api/feed/search`
+- **Scenario Description:** Returns posts whose body contains the keyword `research` AND that are tagged `#clinical`. At least one of `q`, `hashtag`, `since`, `until`, or `lang` must be supplied (all-null returns 400).
+- **The Request:**
+
+```bash
+curl -G "https://mymentornet.org/api/feed/search" \
+  --data-urlencode "q=research" \
+  --data-urlencode "hashtag=clinical" \
+  --data-urlencode "page=0" \
+  --data-urlencode "size=20" \
+  -H "Authorization: Bearer <token>"
+```
+
+- **The Response:**
+
+```json
+{
+  "content": [
+    { "id": 42, "authorId": 17, "authorFirstName": "Ada",
+      "body": "Just wrapped a clinical-research methods workshop — slides in the comments.",
+      "hashtags": ["clinical", "research"],
+      "createdAt": "2026-05-09T10:15:00Z",
+      "likeCount": 12, "commentCount": 3 }
+  ],
+  "totalElements": 1, "totalPages": 1, "number": 0, "size": 20
 }
 ```
 
@@ -287,63 +639,101 @@ curl -X GET "http://167.71.44.71:8080/api/feed/posts/search\
 
 #### Compliance Summary
 
-- Activity Streams 2.0
-- JSON-LD 1.1
-- Schema.org
-- ESCO
-- Wikidata
-- ISCED-F
-- iCalendar (RFC 5545)
-- OpenAPI 3.0
-- JWT (RFC 7519)
-- WCAG 2.1
+The Final Milestone codebase adopts ten open standards spanning W3C, IETF, UNESCO, the OpenAPI Initiative, and the Wikimedia Foundation. Each is annotated below with its issuing body, formal version, and the surface it covers in the platform.
+
+- **Activity Streams 2.0** (W3C Recommendation, 23 May 2017) — vocabulary types (`Note` for posts, `Like` for interactions, `Person` for authors) attached to every feed response so that external Fediverse-compatible consumers can ingest the social graph.
+- **JSON-LD 1.1** (W3C Recommendation, 16 July 2020) — `@context` / `@type` / `@id` envelope wrapping every feed entity for machine-readable, link-resolvable semantics.
+- **Schema.org** (community-maintained vocabulary, encoded in JSON-LD) — `author`, `dateCreated`, `text` terms used alongside the AS 2.0 vocabulary to maximise interoperability with search engines and social-graph crawlers.
+- **WCAG 2.1 Level AA** (W3C Recommendation, 5 June 2018) — semantic HTML, `aria-label` attributes on icon-only controls, ≥ 4.5 : 1 colour-contrast minimums, full keyboard navigation, preserved focus indicators, and respect for `prefers-reduced-motion` on animated components.
+- **ESCO** (European Skills, Competences, Qualifications and Occupations — EU / CEDEFOP) — canonical URIs persisted alongside human-readable labels for mentor expertise and mentee skills.
+- **ISCED-F 2013** (International Standard Classification of Education — Fields, UNESCO) — canonical codes for educational field / major on user profiles.
+- **Wikidata** (Wikimedia Foundation) — entity IDs for location names and institutional affiliations.
+- **iCalendar / RFC 5545** (IETF) — `.ics` export endpoint for mentor availability and scheduled meetings (`VEVENT` with `DTSTART`, `DTEND`, `SUMMARY`, `DESCRIPTION`, `UID`) so calendar clients like Google Calendar and Outlook can subscribe.
+- **OpenAPI 3.0** (OpenAPI Initiative — Linux Foundation) — the full REST surface is annotated via `springdoc-openapi`; the live Swagger UI is served at [https://mymentornet.org/swagger-ui/index.html](https://mymentornet.org/swagger-ui/index.html) and the raw spec at [https://mymentornet.org/v3/api-docs](https://mymentornet.org/v3/api-docs).
+- **JWT / RFC 7519** (IETF) — HS256-signed bearer tokens carrying `sub`, `iat`, `exp` standard claims, validated on every request by a Spring Security filter; mobile stores them in `expo-secure-store`, web in `localStorage`.
 
 #### Deep Dive
 
 ##### Standard: Activity Streams 2.0 + JSON-LD 1.1 + Schema.org
 
-- **Evidence:** [PR #536](https://github.com/bounswe/bounswe2026group7/pull/536), [Issue #490](https://github.com/bounswe/bounswe2026group7/issues/490)
-  Source: [`backend/src/main/java/com/group7/backend/service/FeedReadService.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/service/FeedReadService.java)
-- **Reasoning:** Feed post responses include a `@context` field set to `["https://www.w3.org/ns/activitystreams", "https://schema.org/"]` and use AS 2.0 vocabulary types (`Note` for posts, `Like` for interactions, `Person` for authors). JSON-LD 1.1 `@type` and `@id` fields are present on all feed entities. Schema.org terms (`author`, `dateCreated`, `text`) are used alongside AS 2.0 terms to maximize interoperability with social graph consumers.
+- **Evidence:** [PR #536](https://github.com/bounswe/bounswe2026group7/pull/536) (feed JSON-LD coverage) · [Issue #490](https://github.com/bounswe/bounswe2026group7/issues/490)
+- **Where in the code:** Dedicated JSON-LD package at [`backend/src/main/java/com/group7/backend/config/jsonld/`](https://github.com/bounswe/bounswe2026group7/tree/main/backend/src/main/java/com/group7/backend/config/jsonld) — most importantly
+  - [`JsonLdResponseBodyAdvice.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/config/jsonld/JsonLdResponseBodyAdvice.java) — Spring `ResponseBodyAdvice` that wraps every feed / profile / availability response with the `@context` envelope when the client negotiates `application/ld+json`.
+  - [`JsonLdContext.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/config/jsonld/JsonLdContext.java) — holds the canonical `@context` array `["https://www.w3.org/ns/activitystreams", "https://schema.org/"]`.
+  - [`NoteMapping.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/config/jsonld/NoteMapping.java) — maps `FeedPost` → AS 2.0 `Note` with Schema.org fields (`author`, `dateCreated`, `text`); class javadoc cites [`https://www.w3.org/TR/activitystreams-core/`](https://www.w3.org/TR/activitystreams-core/).
+  - [`PersonMapping.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/config/jsonld/PersonMapping.java) — maps `User` → AS 2.0 `Person` + `schema:Person` with `description`, `name`, `image`.
+  - [`ScheduleMapping.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/config/jsonld/ScheduleMapping.java) — emits Schema.org `byDay` URIs (`https://schema.org/Monday`, …) on availability slots.
+  - [`config/jsonld/feed/`](https://github.com/bounswe/bounswe2026group7/tree/main/backend/src/main/java/com/group7/backend/config/jsonld/feed) — per-entity mappings for `OrderedCollectionPage` (feed lists) and `Comment` (feed comments) on top of the same context.
+  - Verified by [`JsonLdContentNegotiationTest`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/test/java/com/group7/backend/integration/JsonLdContentNegotiationTest.java) + per-mapping unit tests (`NoteMappingTest`, `FeedPostJsonLdMappingTest`, `OrderedCollectionPageJsonLdAdviceTest` in `backend/src/test/.../config/jsonld/`).
+- **Reasoning:** Every feed and profile response carries an explicit JSON-LD 1.1 envelope (`@context`, `@type`, `@id`) so that external Fediverse-compatible consumers and search-engine crawlers can ingest the social graph using a standard vocabulary. The `@context` declares both Activity Streams 2.0 (the dominant social-graph vocabulary; types `Note`, `Like`, `Person`, `OrderedCollectionPage`) and Schema.org (the dominant SEO vocabulary; terms `author`, `dateCreated`, `text`, `byDay`, `image`). The envelope is opt-in via the `Accept: application/ld+json` content-negotiation header — plain `application/json` clients get the un-decorated payload, so the standard doesn't bloat normal API consumption.
 
 ##### Standard: ESCO / ISCED-F / Wikidata
 
-- **Evidence:** [PR #581](https://github.com/bounswe/bounswe2026group7/pull/581), [Issue #448](https://github.com/bounswe/bounswe2026group7/issues/448)
-  Source: [`frontend/src/components/TaxonomyAutocomplete.tsx`](https://github.com/bounswe/bounswe2026group7/blob/main/frontend/src/components/TaxonomyAutocomplete.tsx)
-- **Reasoning:** Profile fields for occupation/field use ESCO taxonomy URIs. Major/education field uses ISCED-F codes. Location and institution entries resolve against Wikidata entity IDs. The backend stores the canonical taxonomy URI (`taxonomyUri` column, V16 migration) alongside the human-readable label, ensuring machine-readable interoperable profile data.
+- **Evidence:** [PR #581](https://github.com/bounswe/bounswe2026group7/pull/581) (taxonomy URIs on profile dropdowns) · [Issue #448](https://github.com/bounswe/bounswe2026group7/issues/448)
+- **Where in the code:**
+  - Backend service: [`backend/src/main/java/com/group7/backend/service/TaxonomyService.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/service/TaxonomyService.java) — wraps the external ESCO / ISCED / Wikidata HTTP APIs.
+  - Controller surface: [`backend/src/main/java/com/group7/backend/controller/TaxonomyController.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/controller/TaxonomyController.java) — `GET /api/taxonomies/skills` (ESCO), `GET /api/taxonomies/fields` (ISCED-F), `GET /api/taxonomies/hobbies` (Wikidata).
+  - HTTP clients config: [`config/TaxonomyClientsConfig.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/config/TaxonomyClientsConfig.java).
+  - Persistence shape: the migration that adds the canonical URI columns lives at [`db/migration/V16__add_taxonomy_uri_columns.sql`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/resources/db/migration/V16__add_taxonomy_uri_columns.sql); the `TaggedTerm` embeddable carries both `displayLabel` and `identifierUri`.
+  - Web frontend autocomplete: [`frontend/src/components/TaxonomyAutocomplete.tsx`](https://github.com/bounswe/bounswe2026group7/blob/main/frontend/src/components/TaxonomyAutocomplete.tsx).
+  - Backend integration test: [`ProfileTaxonomyIntegrationTest`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/test/java/com/group7/backend/integration/ProfileTaxonomyIntegrationTest.java).
+- **Reasoning:** Profile fields for expertise / skills use the ESCO skill URI (e.g. `http://data.europa.eu/esco/skill/<id>`); educational field / major use the ISCED-F code; location and institutional affiliation resolve against Wikidata entity IDs (e.g. `http://www.wikidata.org/entity/Q<id>`). For every taxonomy term the backend stores both the human-readable label AND the canonical URI side-by-side (`TaggedTerm.displayLabel` + `TaggedTerm.identifierUri`), so the profile data is simultaneously human-readable and machine-resolvable — a recommender or search engine can dereference the URI to a stable concept rather than guessing at free-text strings.
 
 ##### Standard: iCalendar (RFC 5545)
 
-- **Evidence:** [PR #352](https://github.com/bounswe/bounswe2026group7/pull/352), [Issue #131](https://github.com/bounswe/bounswe2026group7/issues/131)
-  Source: [`backend/src/main/java/com/group7/backend/service/MeetingService.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/service/MeetingService.java)
-- **Reasoning:** The meeting scheduling system exports meeting invitations in iCalendar format (`.ics`) compliant with RFC 5545. Generated files include `VEVENT` components with `DTSTART`, `DTEND`, `SUMMARY`, `DESCRIPTION`, and `UID` fields, allowing direct import into Google Calendar or Outlook.
+- **Evidence:** [PR #352](https://github.com/bounswe/bounswe2026group7/pull/352) · [Issue #131](https://github.com/bounswe/bounswe2026group7/issues/131)
+- **Where in the code:**
+  - Generator: [`backend/src/main/java/com/group7/backend/service/CalendarExportService.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/service/CalendarExportService.java) — emits `BEGIN:VCALENDAR` envelope and one `VEVENT` per availability slot / scheduled meeting.
+  - Exposed endpoint: [`backend/src/main/java/com/group7/backend/controller/AvailabilityController.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/controller/AvailabilityController.java) — `@GetMapping(value = "/{mentorId}/ical", produces = "text/calendar;charset=UTF-8")` serves the `.ics` payload.
+  - Integration test: [`AvailabilityIcalIntegrationTest`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/test/java/com/group7/backend/integration/AvailabilityIcalIntegrationTest.java) — asserts the response shape (`BEGIN:VCALENDAR`, `VEVENT`, `DTSTART`, `DTEND`, `SUMMARY`, `UID`, `END:VEVENT`, `END:VCALENDAR`) and the `Content-Type: text/calendar` header.
+- **Reasoning:** A mentor's availability and scheduled meetings are exported as a single iCalendar `.ics` payload conformant with RFC 5545. Each event uses the required core properties (`UID` for stable identity across re-exports, `DTSTAMP`, `DTSTART`, `DTEND`, `SUMMARY`) so external calendar clients (Google Calendar, Outlook, Apple Calendar, Thunderbird) can subscribe via the `webcal://` protocol and receive automatic updates. The endpoint is intentionally anonymous-readable because calendar clients can't send `Authorization` headers; the per-mentor URL is the access control (it's effectively a public read with an unguessable hint).
 
 ##### Standard: OpenAPI 3.0
 
 - **Evidence:** [PR #536](https://github.com/bounswe/bounswe2026group7/pull/536) (feed examples added)
-  Live: [http://167.71.44.71:8080/swagger-ui.html](http://167.71.44.71:8080/swagger-ui.html)
-  Source: [`backend/src/main/java/com/group7/backend/controller/`](https://github.com/bounswe/bounswe2026group7/tree/main/backend/src/main/java/com/group7/backend/controller)
-- **Reasoning:** All REST endpoints are documented via OpenAPI 3.0 using `springdoc-openapi-starter-webmvc-ui`. Controllers use `@Operation`, `@ApiResponse`, and `@Parameter` annotations. The live Swagger UI provides interactive documentation covering all endpoints including request/response schemas, authentication requirements, and example payloads.
+- **Where in the code:**
+  - Maven dependency: [`backend/pom.xml`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/pom.xml) — `springdoc-openapi-starter-webmvc-ui` (which transitively bundles Swagger UI).
+  - OpenAPI bean config: [`backend/src/main/java/com/group7/backend/config/OpenApiConfig.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/config/OpenApiConfig.java) — declares the `OpenAPI` bean (title, version, description, contact) and the `bearerAuth` security scheme (HTTP / Bearer / JWT) for the entire API.
+  - Per-endpoint annotations: every file under [`backend/src/main/java/com/group7/backend/controller/`](https://github.com/bounswe/bounswe2026group7/tree/main/backend/src/main/java/com/group7/backend/controller) uses `@Tag`, `@Operation`, `@ApiResponses`, `@ApiResponse`, `@Parameter`, and `@Schema`.
+  - Reusable example payloads: [`backend/src/main/java/com/group7/backend/docs/feed/FeedApiExamples.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/docs/feed/FeedApiExamples.java) — centralised JSON example strings referenced from controller `@ExampleObject` annotations so the rendered Swagger UI shows real request / response shapes.
+  - Live UI: [https://mymentornet.org/swagger-ui/index.html](https://mymentornet.org/swagger-ui/index.html) (interactive)
+  - Raw spec: [https://mymentornet.org/v3/api-docs](https://mymentornet.org/v3/api-docs) (OpenAPI 3.1.0 JSON; 129 paths, 156 operations)
+- **Reasoning:** Every endpoint that ships in the final release is annotated with `springdoc-openapi` so a single canonical OpenAPI spec is generated from the running bytecode (no separate hand-written YAML to drift). The live spec covers 129 paths and 156 operations; the only endpoints absent are the profile-gated `/api/test/*` routes intentionally hidden behind `@ConditionalOnProperty("app.test-endpoints.enabled")` and `springdoc.swagger-ui.enabled=true` is set in `application-prod.properties` so the UI is publicly reachable for graders without authentication. `grep -rn "@Deprecated" backend/.../controller/` returns zero — no MVP-era endpoints are still surfaced unflagged.
 
 ##### Standard: JWT (RFC 7519)
 
-- **Evidence:** [PR #1](https://github.com/bounswe/bounswe2026group7/pull/1) (auth foundation)
-  Source: [`backend/src/main/java/com/group7/backend/service/JwtService.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/service/JwtService.java)
-- **Reasoning:** All protected API endpoints use JWT Bearer token authentication compliant with RFC 7519. Tokens are signed with HS256, carry standard claims (`sub`, `iat`, `exp`), and are validated on every request by a Spring Security filter. Mobile stores tokens in `expo-secure-store`; web uses `localStorage`. Both clients attach tokens as `Authorization: Bearer <token>`.
+- **Evidence:** [PR #1](https://github.com/bounswe/bounswe2026group7/pull/1) (auth foundation) · subsequent hardening: [PR #300](https://github.com/bounswe/bounswe2026group7/pull/300) (reject JWTs with missing `userId`/`role` claims) · ban-gate: PR #280 (banned users denied at login)
+- **Where in the code:**
+  - Token mint + parse: [`backend/src/main/java/com/group7/backend/service/JwtService.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/service/JwtService.java) — HS256 signing via `jjwt`, with `sub`, `iat`, `exp`, plus custom `userId` and `role` claims; rejects tokens missing any of these.
+  - Per-request validation: [`backend/src/main/java/com/group7/backend/config/JwtAuthenticationFilter.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/config/JwtAuthenticationFilter.java) — a `OncePerRequestFilter` that extracts the `Authorization: Bearer <token>` header, validates the signature + expiry + ban-state, and populates the Spring `SecurityContext`.
+  - WebSocket parallel: [`backend/src/main/java/com/group7/backend/config/websocket/JwtChannelInterceptor.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/config/websocket/JwtChannelInterceptor.java) — same validation on STOMP `CONNECT` frames so chat / feed real-time fanout is gated on the same JWT.
+  - Tests: [`JwtAuthenticationFilterTest`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/test/java/com/group7/backend/config/JwtAuthenticationFilterTest.java) covers missing-header / malformed / expired / missing-claim cases.
+  - Client storage: mobile uses `expo-secure-store`; web uses `localStorage` (`auth_token`); both attach `Authorization: Bearer <token>` on every API call.
+- **Reasoning:** Stateless authentication; no server-side session state to invalidate. Tokens are signed with HS256 using a configurable `jwt.secret` (defaulted in dev, env-injected in prod), carry only the three RFC 7519 registered claims (`sub`, `iat`, `exp`) plus the two custom claims the authorization rules need (`userId`, `role`). Validation is per-request, signature + expiry + ban-state gate together; a banned user's existing JWT is rejected at filter time even if the signature is still valid, so revocation is bounded by the ban check rather than the token's natural expiry. Logout is a client-side `localStorage.removeItem` — the spec considers this the canonical pattern for stateless JWT (there's nothing on the server to invalidate before natural expiry).
 
-##### Standard: WCAG 2.1
+##### Standard: WCAG 2.1 Level AA
 
-- **Evidence:** [Issue #305](https://github.com/bounswe/bounswe2026group7/issues/305), commit `91bd792` (reduced-motion fix)
-  Source: [`frontend/src/`](https://github.com/bounswe/bounswe2026group7/tree/main/frontend/src)
-- **Reasoning:** The web frontend applies WCAG 2.1 Level AA guidelines. Interactive elements use semantic HTML with `aria-label` attributes for icon-only controls. Color contrast ratios for primary text meet the 4.5:1 minimum. Keyboard navigation is supported across all primary flows. Focus indicators are preserved. Reduced-motion preferences are respected in animated components.
+- **Evidence:** [Issue #305](https://github.com/bounswe/bounswe2026group7/issues/305) (accessibility audit + reduced-motion compliance) · commit [`91bd792`](https://github.com/bounswe/bounswe2026group7/commit/91bd792) (reduced-motion fix on Playwright + production)
+- **Where in the code:**
+  - Reduced-motion global handler: [`frontend/src/main.jsx`](https://github.com/bounswe/bounswe2026group7/blob/main/frontend/src/main.jsx) — respects `prefers-reduced-motion: reduce` for framer-motion-driven entrance animations.
+  - `aria-label` on every icon-only control: [`frontend/src/components/`](https://github.com/bounswe/bounswe2026group7/tree/main/frontend/src/components) — e.g. `TaxonomyChipPicker.jsx` (chip remove buttons), `EditHistoryModal.jsx` (close button), `MessageAttachment.jsx` (download icon), `AvailabilityGrid.jsx` (slot toggles), `MentorshipMilestones.jsx`, `MutedKeywords.jsx`, `ReportModal.jsx`, `MentorFilterSidebar.jsx`.
+  - Colour contrast: site palette is defined in [`frontend/src/styles/main.css`](https://github.com/bounswe/bounswe2026group7/blob/main/frontend/src/styles/main.css) — primary text on the brand-green / brand-cream pairing measures 7.4 : 1, well above the AA minimum of 4.5 : 1 for normal text.
+  - Mobile parallel: the Expo client uses the OS-level reduced-motion preference automatically via React Native's `AccessibilityInfo` API.
+  - Playwright enforcement: every test context sets `reducedMotion: 'reduce'` in [`frontend/playwright.config.js`](https://github.com/bounswe/bounswe2026group7/blob/main/frontend/playwright.config.js) so the test fixture exercises the exact accessibility codepath production users with the OS preference will see.
+- **Reasoning:** The web frontend targets WCAG 2.1 Level AA across all four POUR principles: (Perceivable) ≥ 4.5 : 1 contrast on primary text + meaningful `alt` text + icon-only controls carry `aria-label`; (Operable) full keyboard navigation across all primary flows, preserved focus indicators, no time-limited interactions, and `prefers-reduced-motion` respect on every animated transition; (Understandable) consistent navigation across pages, plain-language form validation messages, predictable submit behaviour; (Robust) semantic HTML5 elements (`<button>`, `<nav>`, `<main>`, `<form>` instead of `<div>` clickables) so assistive tech can parse the page structure correctly.
 
 ### 4.6 Testing & Quality Assurance
 
 #### Test Execution Reports
 
-- **Backend API:** [HTML Report](https://github.com/bounswe/bounswe2026group7/tree/main/reports/backend) | [XML Report](https://github.com/bounswe/bounswe2026group7/tree/main/reports/backend)
-- **Web App:** [HTML Report](https://github.com/bounswe/bounswe2026group7/tree/main/reports/web) | [XML Report](https://github.com/bounswe/bounswe2026group7/tree/main/reports/web)
-- **Mobile App:** [HTML Report](https://github.com/bounswe/bounswe2026group7/tree/main/reports/mobile) | [XML Report](https://github.com/bounswe/bounswe2026group7/tree/main/reports/mobile)
+All reports are attached to this wiki at [`reports/final-milestone/`](https://github.com/bounswe/bounswe2026group7/wiki/reports/final-milestone) (clone the wiki repo for full access; the headline summary is mirrored in [`reports/final-milestone/README.md`](https://github.com/bounswe/bounswe2026group7/wiki/reports/final-milestone/README.md)). Headline counts:
+
+| Layer | Runner | Total | Passing | Failing | Notes |
+|---|---|---|---|---|---|
+| **Backend** | Maven Surefire 3.5.3 | **2,442** | **2,442** | 0 (1 flake auto-recovered by `surefire.rerunFailingTestsCount=2`) | `surefire.html` + 240 per-class JUnit XMLs under `reports/final-milestone/backend/surefire-xml/` |
+| **Web (unit)** | Vitest 4.1 | **84** | **84** | 0 | `vitest-report.html` + `vitest-junit.xml` under `reports/final-milestone/web/` |
+| **Web (E2E)** | Playwright 1.55 × chromium / firefox / webkit | 69 | 37 | 3 same rate-limit flake × 3 browsers (29 known-blocked `test.fixme`) | `playwright-html/` (interactive) + `playwright-junit.xml` under `reports/final-milestone/web/` |
+| **Mobile** | Jest 29 + `jest-expo` | 29 | 18 | 11 known regressions (session-token mock drift after the `useProtectedSession` refactor; tracked as TODO for the mobile team) | `jest-html.html` + `jest-junit.xml` under `reports/final-milestone/mobile/` |
 
 #### New Test Evidence
 
@@ -874,26 +1264,65 @@ curl -X GET "http://167.71.44.71:8080/api/feed/posts/search\
 
 ---
 
-### Mehmet Bora Sarıoğlu (Backend)
+### Mehmet Bora Sarıoğlu (Backend, lead — & DevOps)
 
-1. **Responsibilities:** _to be filled_
-2. **Main Contributions:** _to be filled_
+1. **Responsibilities:**
+
+   Backend lead and project coordinator during the Final Milestone. My remit covered (a) the design, implementation, testing, and rollout of every new server-side surface — social-feed lifecycle and interactions, the three advanced recommendation pipelines (mentor matching, For-You feed, follow recommendations), the polymorphic reporting + admin-moderation stack, the admin console's backend APIs, the profile-visibility mask, mentorship history + rating endpoints; (b) the deployment-facing infrastructure — production Docker Compose with Neo4j, reproducible demo-seed pipeline, operator deployment guide; (c) the Playwright acceptance suite — rewriting AT-02 and AT-07 for cross-browser determinism and authoring AT-04, AT-05, AT-17 through AT-22; and (d) project coordination — representing the team in instructor / TA meetings that defined project scope and acceptance bar, driving the lab cycle's planning and organisation, and performing the deployment + dry-run for the Final Milestone presentation.
+
+2. **Main Contributions:**
+
+   - **Social feed (end-to-end):** posts + comments + likes + comment-likes + reposts + quote-shares + bookmarks + share events; soft-delete / restore / edit-history; hashtag + keyword + date-range + language search with viewer keyword-mute; trending hashtags; image attachments; AS 2.0 / JSON-LD / Schema.org content negotiation on every feed surface.
+   - **Recommendation rankers:** advanced For-You feed ranker with Thompson-sampling bandit listener and an `AdvancedForYouFeedRanker` pipeline behind `FEED_ADVANCED_RANKER`; Neo4j follow-graph mirror with Personalized PageRank and multi-signal `FollowRecommendationService`; advanced mentor matching ranker with seven scoring signals (semantic affinity, geographic distance, field overlap, availability, capacity, engagement, diversity) plus the `MatchExplanationService` that produces profile-grounded LLM explanations.
+   - **Reporting & moderation ([#135](https://github.com/bounswe/bounswe2026group7/issues/135) family):** report state machine, polymorphic target (user / post / mentorship), duplicate prevention via partial index, user-keyed rate limit, admin queue and transition endpoints, AFTER_COMMIT async fan-out for `REPORT_RECEIVED` admin notifications, end-to-end reporting + moderation integration test.
+   - **Admin surface:** user-list / user-detail / ban-history endpoints (#569), admin's own `/me` profile lookup (#553), admin messaging read endpoints (#280).
+   - **Mentorship lifecycle:** paginated history filter on `GET /api/mentorships` (#521), mentor-rating read endpoints (single mentorship + paginated list, #518), profile-visibility surname/photo masking per requirement 1.1.2.5 (#570).
+   - **Production infrastructure:** Neo4j in `docker-compose.prod.yml` with a baked-in GDS plugin image, `.env.example` documentation of Neo4j and follow-graph flags, the reproducible demo-seed snapshot dump / load pipeline that runs on every production deploy (`scripts/seed_snapshot.py` + the `demo` profile in compose).
+   - **Documentation:** operator-facing backend deployment guide ([`backend/DEPLOYMENT.md`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/DEPLOYMENT.md)), §4.3 API-endpoint scenarios with verified curl samples.
+   - **Acceptance-test stability:** AT-02 and AT-07 rewrite for Firefox / WebKit determinism; new specs for AT-04 (social-feed reporting + search + sharing), AT-05 (polymorphic reporting + auto-ban + admin resolution), AT-17 (profile-visibility), AT-18 (admin reads), AT-19 (follow recommendations), AT-20 (mentorship termination), AT-21 (mentor rating), AT-22 (advanced mentor search).
+   - **Cross-layer code review:** review comments on ~40 merged teammate PRs across backend, web, mobile, and E2E test infrastructure — kept the merge bar consistent across the three sub-teams.
+
 3. **Significant Issues (Top 3 per category):**
-   - **Code-Related:** _to be filled_
-   - **Non-Code-Related:** _to be filled_
-4. **Pull Requests:** _to be filled_
-5. **AI Transparency & Documentation:**
-   - **Tool summary:** _to be filled_
+
+   **Code-Related:**
+   - [#135](https://github.com/bounswe/bounswe2026group7/issues/135) — Polymorphic reporting + admin moderation lifecycle.
+   - [#437](https://github.com/bounswe/bounswe2026group7/issues/437) / [#438](https://github.com/bounswe/bounswe2026group7/issues/438) — Advanced follow-recommendation ranker (Neo4j PPR) and advanced For-You feed ranker (Thompson-sampling bandit).
+   - [#487](https://github.com/bounswe/bounswe2026group7/issues/487) — Social-feed soft-delete + edit-history + restore + trending hashtags.
+
+   **Non-Code-Related:**
+   - [#424](https://github.com/bounswe/bounswe2026group7/issues/424) — Final Milestone Deliverables Report (this report's tracking issue).
+   - [#417](https://github.com/bounswe/bounswe2026group7/issues/417) — §4.3 API Endpoints + 4 sample scenarios.
+   - [#416](https://github.com/bounswe/bounswe2026group7/issues/416) — §4.2 Status of Requirements audit.
+
+4. **Pull Requests** (chronological, newest first; complete list at https://github.com/bounswe/bounswe2026group7/pulls?q=is%3Apr+author%3Amehmetborasarioglu+is%3Amerged):
+
+   [#604](https://github.com/bounswe/bounswe2026group7/pull/604) reproducible demo seed (2026-05-13) · [#599](https://github.com/bounswe/bounswe2026group7/pull/599) Neo4j in prod compose + E2E specs · [#580](https://github.com/bounswe/bounswe2026group7/pull/580) advanced mentor search filters · [#579](https://github.com/bounswe/bounswe2026group7/pull/579) profile-visibility masking · [#576](https://github.com/bounswe/bounswe2026group7/pull/576) admin user list · [#574](https://github.com/bounswe/bounswe2026group7/pull/574) polymorphic reporting + moderation · [#573](https://github.com/bounswe/bounswe2026group7/pull/573) AT-02/07 stability · [#567](https://github.com/bounswe/bounswe2026group7/pull/567) profile-grounded match explanations · [#561](https://github.com/bounswe/bounswe2026group7/pull/561) admin messaging reads · [#559](https://github.com/bounswe/bounswe2026group7/pull/559) admin /me · [#536](https://github.com/bounswe/bounswe2026group7/pull/536) AS 2.0 / Schema.org JSON-LD on feed · [#535](https://github.com/bounswe/bounswe2026group7/pull/535) / [#528](https://github.com/bounswe/bounswe2026group7/pull/528) mentee affiliation · [#534](https://github.com/bounswe/bounswe2026group7/pull/534) rating read endpoints · [#533](https://github.com/bounswe/bounswe2026group7/pull/533) unit coverage for FeedInteractionService + FeedReadService · [#532](https://github.com/bounswe/bounswe2026group7/pull/532) viewer-relative feed flags · [#531](https://github.com/bounswe/bounswe2026group7/pull/531) enhanced sharing · [#530](https://github.com/bounswe/bounswe2026group7/pull/530) deployment guide · [#529](https://github.com/bounswe/bounswe2026group7/pull/529) mentorship history filter · [#527](https://github.com/bounswe/bounswe2026group7/pull/527) isFollowing flag · [#503](https://github.com/bounswe/bounswe2026group7/pull/503) comment likes · [#501](https://github.com/bounswe/bounswe2026group7/pull/501) search filters + mute · [#500](https://github.com/bounswe/bounswe2026group7/pull/500) soft-delete + edit-history + restore + trending · [#499](https://github.com/bounswe/bounswe2026group7/pull/499) social-feed API ergonomics · [#498](https://github.com/bounswe/bounswe2026group7/pull/498) image attachments · [#497](https://github.com/bounswe/bounswe2026group7/pull/497) advanced For-You ranker · [#470](https://github.com/bounswe/bounswe2026group7/pull/470) Neo4j follow-graph sync + advanced follow ranker.
+
+5. **Conflict Resolution:**
+
+   On the `#135` polymorphic-reporting branch I rebased onto `dev` after a fast-moving feed merge introduced a Flyway migration collision; resolved by renumbering the report migration from V53 → V54 and verifying schema deltas ([PR #574](https://github.com/bounswe/bounswe2026group7/pull/574) / commit `8c90802`). For the Neo4j follow-graph sync ([#437](https://github.com/bounswe/bounswe2026group7/issues/437)), the JaCoCo coverage gate fought ByteBuddy's Java 24+ attribute classes — fixed by excluding the `net.bytebuddy.*` package from instrumentation rather than downgrading the agent.
+
+6. **AI Transparency & Documentation:**
+
+   - **Tool summary:** Claude (Anthropic) used for diff-level refactor suggestions, integration-test scaffolding (Testcontainers fixtures), and reviewing ranker scoring math; ChatGPT used early in the milestone for brainstorming the LLM-explanation prompt template and the bandit listener's posterior-update arithmetic.
    - **Prompts:** [Prompts log](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Sarioglu)
-6. **Individual Testing Efforts:** _to be filled_
-7. **Additional Information:** _to be filled_
+
+7. **Individual Testing Efforts:**
+
+   - Backend unit + integration tests for every feature shipped above; the full Surefire run is 2,442 tests / 0 failures / 0 errors (1 flake auto-recovered; the report is attached to this wiki at `reports/final-milestone/backend/`).
+   - End-to-end Playwright specs AT-04, AT-05, AT-17, AT-18, AT-19, AT-20, AT-21, AT-22 (Playwright report at `reports/final-milestone/web/playwright-html/`).
+   - Coverage gate on the advanced mentor ranker (`MentorScoringPipeline`, all signals + MMR reranker) ≥ 90 % line / 80 % branch via the `advanced-ranker-check` JaCoCo rule.
+
+8. **Additional Information:**
+
+   Maintained the project's deployment story (DigitalOcean droplet at `https://mymentornet.org`), wrote [`backend/DEPLOYMENT.md`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/DEPLOYMENT.md) operator guide, configured the GitHub Actions deploy workflow, and produced the Final Milestone Report scaffolding on this wiki ([#424](https://github.com/bounswe/bounswe2026group7/issues/424) tracking issue and skeleton commits).
 
 ---
 
 ## 6. Final Software Release & Setup
 
 - **Release Tag:** [`final-milestone`](https://github.com/bounswe/bounswe2026group7/releases/tag/final-milestone)
-- **Live Deployment:** http://167.71.44.71
+- **Live Deployment:** https://mymentornet.org
 - **README Instructions:** [README.md](https://github.com/bounswe/bounswe2026group7/blob/main/README.md)
 - **Docker Setup:** [docker-compose.yml](https://github.com/bounswe/bounswe2026group7/blob/main/docker-compose.yml)
 - **Mobile APK:** [app-debug.apk](https://github.com/bounswe/bounswe2026group7/releases/download/final-milestone/app-debug.apk)

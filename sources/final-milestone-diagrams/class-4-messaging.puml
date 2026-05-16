@@ -1,0 +1,60 @@
+@startuml Class — Messaging & Attachments
+!theme plain
+skinparam shadowing false
+title Block 4 — Messaging & Attachments
+
+class Conversation {
+  - id: Long
+  - kind: ConversationKind
+  - mentorshipId: Long
+  - createdAt: OffsetDateTime
+}
+
+class ConversationParticipant <<composite-id>> {
+  - conversationId: Long
+  - userId: Long
+  - lastReadAt: OffsetDateTime
+}
+
+class Message {
+  - id: Long
+  - conversationId: Long
+  - senderId: Long
+  - body: String
+  - createdAt: OffsetDateTime
+  - readAt: OffsetDateTime
+}
+
+class Attachment {
+  - id: UUID
+  - uploaderId: Long
+  - filename: String
+  - contentType: String
+  - sizeBytes: Long
+  - storagePath: String
+  - postId: Long
+  - messageId: Long
+  - createdAt: OffsetDateTime
+}
+
+enum ConversationKind {
+  MENTORSHIP
+  MENTOR_PAIR
+  ADMIN_DIRECT
+  ADMIN_BROADCAST
+}
+
+Conversation "1" *-- "0..*" ConversationParticipant : participants
+Conversation "1" *-- "0..*" Message : messages
+Conversation --> ConversationKind
+
+Message "0..*" --> "0..*" Attachment : attachments
+
+note bottom of Attachment
+  Same row backs both feed-post
+  attachments (postId) and chat
+  attachments (messageId); orphan
+  rows are cleaned by AttachmentOrphanCleanupScheduler.
+end note
+
+@enduml

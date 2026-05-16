@@ -1,0 +1,51 @@
+@startuml Scenario 3 — Post creation + fanout
+!theme plain
+skinparam shadowing false
+title Scenario 3 — Authenticated post creation with hashtag extraction + attachment fanout
+
+actor User
+participant "Client" as Cli
+participant "FeedPostController" as FPC
+participant "RateLimitFilter" as RLF
+participant "FeedPostService" as FPS
+participant "HashtagNormalizer" as HN
+participant "AttachmentService" as AS
+participant "FeedPostRepository" as FPRepo
+participant "ApplicationEventPublisher" as AEP
+participant "FeedFanoutListener" as FFL
+participant "STOMP\n(/topic/feed.*)" as STOMP
+participant "NotificationEventPublisher" as NEP
+
+User -> Cli : compose post, click Publish
+Cli -> RLF ++ : POST /api/feed/posts {body, hashtags[], attachmentIds[]}
+RLF -> RLF : tryConsume(feed-post-create bucket, userId, 1)
+alt bucket empty
+  RLF --> Cli : 429 Too Many Requests
+end
+RLF -> FPC ++ : (forward)
+FPC -> FPS ++ : createPost(authorId, dto)
+FPS -> HN : normalize(rawHashtags)
+HN --> FPS : List<String> (lowercased, deduped)
+FPS -> AS : linkAttachmentsToPost(attachmentIds, postId=null)
+AS --> FPS : List<Attachment>
+FPS -> FPRepo : save(FeedPost)
+FPRepo --> FPS : saved
+FPS -> FPRepo : saveAll(FeedPostHashtag rows)
+FPS -> AS : updateAttachmentPostId(postId)
+FPS -> AEP : publishEvent(FeedPostCreatedEvent)
+FPS --> FPC -- : FeedPostResponse
+FPC --> RLF -- : 201 Created
+RLF --> Cli -- : 201 Created
+note right of AEP: Transaction commits
+
+== AFTER_COMMIT fanout ==
+AEP -> FFL ++ : onFeedPostCreated (@Async, AFTER_COMMIT)
+FFL -> FFL : findFollowers(authorId)
+loop for each follower
+  FFL -> STOMP : send /topic/feed.{followerId} {newPostId}
+end
+FFL -> NEP : publishFeedPostToFollowers (if subscribed)
+FFL -> FFL : update last_feed_read_at watermark
+deactivate FFL
+
+@enduml

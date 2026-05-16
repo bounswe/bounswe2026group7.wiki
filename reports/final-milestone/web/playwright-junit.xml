@@ -1,0 +1,635 @@
+<testsuites id="" name="" tests="69" failures="3" skipped="29" errors="0" time="53.882404">
+<testsuite name="at01-auth-profile.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="1" failures="0" skipped="0" time="3.345" errors="0">
+<testcase name="AT-01 full auth + profile + reset flow" classname="at01-auth-profile.spec.js" time="3.345">
+</testcase>
+</testsuite>
+<testsuite name="at02-mentorship-blog.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.858" errors="0">
+<testcase name="AT-02 mentorship lifecycle + blog publish" classname="at02-mentorship-blog.spec.js" time="1.858">
+</testcase>
+</testsuite>
+<testsuite name="at03-smoke.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="4" failures="0" skipped="0" time="1.513" errors="0">
+<testcase name="home loads @smoke" classname="at03-smoke.spec.js" time="0.504">
+</testcase>
+<testcase name="login form renders @smoke" classname="at03-smoke.spec.js" time="0.489">
+</testcase>
+<testcase name="register form renders @smoke" classname="at03-smoke.spec.js" time="0.512">
+</testcase>
+<testcase name="backend health is up @smoke" classname="at03-smoke.spec.js" time="0.008">
+</testcase>
+</testsuite>
+<testsuite name="at04-feed-reporting-sharing.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="1" failures="0" skipped="0" time="0.604" errors="0">
+<testcase name="AT-04 social-feed reporting + search + sharing lifecycle" classname="at04-feed-reporting-sharing.spec.js" time="0.604">
+</testcase>
+</testsuite>
+<testsuite name="at04a-community-create.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="AT-04a community create + join + leave (blocked by #281)" classname="at04a-community-create.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at04b-posts-voting.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="AT-04b post + comment + vote (blocked by #347 merge + feed UI)" classname="at04b-posts-voting.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at04c-feed-ranking.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="AT-04c feed ranking + pagination + infinite scroll (blocked by #350 merge + feed UI)" classname="at04c-feed-ranking.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at04d-moderation.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="AT-04d moderation: mute / remove / pin (blocked by #281 community + missing mod endpoints)" classname="at04d-moderation.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at05-abuse-mitigation.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="1" failures="0" skipped="0" time="0.481" errors="0">
+<testcase name="AT-05 polymorphic reporting + admin resolution + ban round-trip" classname="at05-abuse-mitigation.spec.js" time="0.481">
+</testcase>
+</testsuite>
+<testsuite name="at06-messaging-notifications.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="2" failures="0" skipped="1" time="1.403" errors="0">
+<testcase name="AT-06 mentor↔mentee messaging in real time + meeting reminder" classname="at06-messaging-notifications.spec.js" time="1.403">
+</testcase>
+<testcase name="AT-06 push notification delivery via service worker (blocked: no frontend SW + no device registration)" classname="at06-messaging-notifications.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at07-nfr.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="3" failures="1" skipped="2" time="0.189" errors="0">
+<testcase name="AT-07 rate-limit middleware emits 429 with documented headers @nfr" classname="at07-nfr.spec.js" time="0.189">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-chromium/error-context.md]]
+
+[[ATTACHMENT|../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-chromium-retry1/error-context.md]]
+
+[[ATTACHMENT|../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-chromium-retry1/trace.zip]]
+
+[[ATTACHMENT|../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-chromium-retry2/error-context.md]]
+]]>
+</system-out>
+<failure message="11th login attempt should be rate-limited; got 401" type="expect.toBe">
+<![CDATA[  [chromium] › at07-nfr.spec.js:50:1 › AT-07 rate-limit middleware emits 429 with documented headers @nfr 
+
+    Error: 11th login attempt should be rate-limited; got 401
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 429
+    Received: 401
+
+      71 |     last.status(),
+      72 |     `11th login attempt should be rate-limited; got ${last.status()}`,
+    > 73 |   ).toBe(429);
+         |     ^
+      74 |
+      75 |   const headers = last.headers();
+      76 |   expect(headers['retry-after'], 'Retry-After header missing').toBeDefined();
+        at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/frontend/e2e/specs/at07-nfr.spec.js:73:5
+
+    Error Context: ../../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-chromium/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: 11th login attempt should be rate-limited; got 401
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 429
+    Received: 401
+
+      71 |     last.status(),
+      72 |     `11th login attempt should be rate-limited; got ${last.status()}`,
+    > 73 |   ).toBe(429);
+         |     ^
+      74 |
+      75 |   const headers = last.headers();
+      76 |   expect(headers['retry-after'], 'Retry-After header missing').toBeDefined();
+        at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/frontend/e2e/specs/at07-nfr.spec.js:73:5
+
+    Error Context: ../../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-chromium-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-chromium-retry1/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-chromium-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: 11th login attempt should be rate-limited; got 401
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 429
+    Received: 401
+
+      71 |     last.status(),
+      72 |     `11th login attempt should be rate-limited; got ${last.status()}`,
+    > 73 |   ).toBe(429);
+         |     ^
+      74 |
+      75 |   const headers = last.headers();
+      76 |   expect(headers['retry-after'], 'Retry-After header missing').toBeDefined();
+        at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/frontend/e2e/specs/at07-nfr.spec.js:73:5
+
+    Error Context: ../../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-chromium-retry2/error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="AT-07 security headers cover CSP, HSTS, XFO, X-Content-Type-Options @nfr" classname="at07-nfr.spec.js">
+<skipped>
+</skipped>
+</testcase>
+<testcase name="AT-07 meeting-reminder notification is delivered within the SLA budget @nfr" classname="at07-nfr.spec.js">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at17-profile-visibility.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="1" failures="0" skipped="0" time="2.757" errors="0">
+<testcase name="AT-17 server-side profile visibility + 1.1.2.5 mask" classname="at17-profile-visibility.spec.js" time="2.757">
+</testcase>
+</testsuite>
+<testsuite name="at18-admin-reads.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="1" failures="0" skipped="0" time="0.657" errors="0">
+<testcase name="AT-18 admin user list + detail + report queue" classname="at18-admin-reads.spec.js" time="0.657">
+</testcase>
+</testsuite>
+<testsuite name="at19-follow-recommendation.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="1" failures="0" skipped="0" time="0.53" errors="0">
+<testcase name="AT-19 follow + unfollow + Following feed + follow-recommendations" classname="at19-follow-recommendation.spec.js" time="0.53">
+</testcase>
+</testsuite>
+<testsuite name="at20-mentorship-termination.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="1" failures="0" skipped="0" time="0.794" errors="0">
+<testcase name="AT-20 mentee cancel + mentor end-early + mentor extend" classname="at20-mentorship-termination.spec.js" time="0.794">
+</testcase>
+</testsuite>
+<testsuite name="at21-mentor-rating.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="1" failures="0" skipped="0" time="0.578" errors="0">
+<testcase name="AT-21 mentor rating after mentorship terminates" classname="at21-mentor-rating.spec.js" time="0.578">
+</testcase>
+</testsuite>
+<testsuite name="at22-search-filters.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="chromium" tests="1" failures="0" skipped="0" time="4.703" errors="0">
+<testcase name="AT-22 advanced mentor search filter parameters" classname="at22-search-filters.spec.js" time="4.703">
+</testcase>
+</testsuite>
+<testsuite name="at01-auth-profile.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="1" failures="0" skipped="0" time="2.725" errors="0">
+<testcase name="AT-01 full auth + profile + reset flow" classname="at01-auth-profile.spec.js" time="2.725">
+</testcase>
+</testsuite>
+<testsuite name="at02-mentorship-blog.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="1" failures="0" skipped="0" time="2.441" errors="0">
+<testcase name="AT-02 mentorship lifecycle + blog publish" classname="at02-mentorship-blog.spec.js" time="2.441">
+</testcase>
+</testsuite>
+<testsuite name="at03-smoke.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="4" failures="0" skipped="4" time="0" errors="0">
+<testcase name="home loads @smoke" classname="at03-smoke.spec.js">
+<properties>
+<property name="skip" value="@smoke is chromium-only by design">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="login form renders @smoke" classname="at03-smoke.spec.js">
+<properties>
+<property name="skip" value="@smoke is chromium-only by design">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="register form renders @smoke" classname="at03-smoke.spec.js">
+<properties>
+<property name="skip" value="@smoke is chromium-only by design">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="backend health is up @smoke" classname="at03-smoke.spec.js">
+<properties>
+<property name="skip" value="@smoke is chromium-only by design">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at04-feed-reporting-sharing.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="1" failures="0" skipped="0" time="0.603" errors="0">
+<testcase name="AT-04 social-feed reporting + search + sharing lifecycle" classname="at04-feed-reporting-sharing.spec.js" time="0.603">
+</testcase>
+</testsuite>
+<testsuite name="at04a-community-create.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="AT-04a community create + join + leave (blocked by #281)" classname="at04a-community-create.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at04b-posts-voting.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="AT-04b post + comment + vote (blocked by #347 merge + feed UI)" classname="at04b-posts-voting.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at04c-feed-ranking.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="AT-04c feed ranking + pagination + infinite scroll (blocked by #350 merge + feed UI)" classname="at04c-feed-ranking.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at04d-moderation.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="AT-04d moderation: mute / remove / pin (blocked by #281 community + missing mod endpoints)" classname="at04d-moderation.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at05-abuse-mitigation.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="1" failures="0" skipped="0" time="0.443" errors="0">
+<testcase name="AT-05 polymorphic reporting + admin resolution + ban round-trip" classname="at05-abuse-mitigation.spec.js" time="0.443">
+</testcase>
+</testsuite>
+<testsuite name="at06-messaging-notifications.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="2" failures="0" skipped="1" time="1.616" errors="0">
+<testcase name="AT-06 mentor↔mentee messaging in real time + meeting reminder" classname="at06-messaging-notifications.spec.js" time="1.616">
+</testcase>
+<testcase name="AT-06 push notification delivery via service worker (blocked: no frontend SW + no device registration)" classname="at06-messaging-notifications.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at07-nfr.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="3" failures="1" skipped="2" time="0.303" errors="0">
+<testcase name="AT-07 rate-limit middleware emits 429 with documented headers @nfr" classname="at07-nfr.spec.js" time="0.303">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-firefox/error-context.md]]
+
+[[ATTACHMENT|../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-firefox-retry1/error-context.md]]
+
+[[ATTACHMENT|../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-firefox-retry1/trace.zip]]
+
+[[ATTACHMENT|../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-firefox-retry2/error-context.md]]
+]]>
+</system-out>
+<failure message="11th login attempt should be rate-limited; got 401" type="expect.toBe">
+<![CDATA[  [firefox] › at07-nfr.spec.js:50:1 › AT-07 rate-limit middleware emits 429 with documented headers @nfr 
+
+    Error: 11th login attempt should be rate-limited; got 401
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 429
+    Received: 401
+
+      71 |     last.status(),
+      72 |     `11th login attempt should be rate-limited; got ${last.status()}`,
+    > 73 |   ).toBe(429);
+         |     ^
+      74 |
+      75 |   const headers = last.headers();
+      76 |   expect(headers['retry-after'], 'Retry-After header missing').toBeDefined();
+        at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/frontend/e2e/specs/at07-nfr.spec.js:73:5
+
+    Error Context: ../../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-firefox/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: 11th login attempt should be rate-limited; got 401
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 429
+    Received: 401
+
+      71 |     last.status(),
+      72 |     `11th login attempt should be rate-limited; got ${last.status()}`,
+    > 73 |   ).toBe(429);
+         |     ^
+      74 |
+      75 |   const headers = last.headers();
+      76 |   expect(headers['retry-after'], 'Retry-After header missing').toBeDefined();
+        at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/frontend/e2e/specs/at07-nfr.spec.js:73:5
+
+    Error Context: ../../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-firefox-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-firefox-retry1/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-firefox-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: 11th login attempt should be rate-limited; got 401
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 429
+    Received: 401
+
+      71 |     last.status(),
+      72 |     `11th login attempt should be rate-limited; got ${last.status()}`,
+    > 73 |   ).toBe(429);
+         |     ^
+      74 |
+      75 |   const headers = last.headers();
+      76 |   expect(headers['retry-after'], 'Retry-After header missing').toBeDefined();
+        at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/frontend/e2e/specs/at07-nfr.spec.js:73:5
+
+    Error Context: ../../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-firefox-retry2/error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="AT-07 security headers cover CSP, HSTS, XFO, X-Content-Type-Options @nfr" classname="at07-nfr.spec.js">
+<skipped>
+</skipped>
+</testcase>
+<testcase name="AT-07 meeting-reminder notification is delivered within the SLA budget @nfr" classname="at07-nfr.spec.js">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at17-profile-visibility.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="1" failures="0" skipped="0" time="0.663" errors="0">
+<testcase name="AT-17 server-side profile visibility + 1.1.2.5 mask" classname="at17-profile-visibility.spec.js" time="0.663">
+</testcase>
+</testsuite>
+<testsuite name="at18-admin-reads.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="1" failures="0" skipped="0" time="0.666" errors="0">
+<testcase name="AT-18 admin user list + detail + report queue" classname="at18-admin-reads.spec.js" time="0.666">
+</testcase>
+</testsuite>
+<testsuite name="at19-follow-recommendation.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="1" failures="0" skipped="0" time="0.539" errors="0">
+<testcase name="AT-19 follow + unfollow + Following feed + follow-recommendations" classname="at19-follow-recommendation.spec.js" time="0.539">
+</testcase>
+</testsuite>
+<testsuite name="at20-mentorship-termination.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="1" failures="0" skipped="0" time="0.758" errors="0">
+<testcase name="AT-20 mentee cancel + mentor end-early + mentor extend" classname="at20-mentorship-termination.spec.js" time="0.758">
+</testcase>
+</testsuite>
+<testsuite name="at21-mentor-rating.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="1" failures="0" skipped="0" time="0.561" errors="0">
+<testcase name="AT-21 mentor rating after mentorship terminates" classname="at21-mentor-rating.spec.js" time="0.561">
+</testcase>
+</testsuite>
+<testsuite name="at22-search-filters.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="firefox" tests="1" failures="0" skipped="0" time="0.604" errors="0">
+<testcase name="AT-22 advanced mentor search filter parameters" classname="at22-search-filters.spec.js" time="0.604">
+</testcase>
+</testsuite>
+<testsuite name="at01-auth-profile.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="1" failures="0" skipped="0" time="3.743" errors="0">
+<testcase name="AT-01 full auth + profile + reset flow" classname="at01-auth-profile.spec.js" time="3.743">
+</testcase>
+</testsuite>
+<testsuite name="at02-mentorship-blog.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="1" failures="0" skipped="0" time="2.084" errors="0">
+<testcase name="AT-02 mentorship lifecycle + blog publish" classname="at02-mentorship-blog.spec.js" time="2.084">
+</testcase>
+</testsuite>
+<testsuite name="at03-smoke.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="4" failures="0" skipped="4" time="0" errors="0">
+<testcase name="home loads @smoke" classname="at03-smoke.spec.js">
+<properties>
+<property name="skip" value="@smoke is chromium-only by design">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="login form renders @smoke" classname="at03-smoke.spec.js">
+<properties>
+<property name="skip" value="@smoke is chromium-only by design">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="register form renders @smoke" classname="at03-smoke.spec.js">
+<properties>
+<property name="skip" value="@smoke is chromium-only by design">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="backend health is up @smoke" classname="at03-smoke.spec.js">
+<properties>
+<property name="skip" value="@smoke is chromium-only by design">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at04-feed-reporting-sharing.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="1" failures="0" skipped="0" time="0.555" errors="0">
+<testcase name="AT-04 social-feed reporting + search + sharing lifecycle" classname="at04-feed-reporting-sharing.spec.js" time="0.555">
+</testcase>
+</testsuite>
+<testsuite name="at04a-community-create.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="AT-04a community create + join + leave (blocked by #281)" classname="at04a-community-create.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at04b-posts-voting.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="AT-04b post + comment + vote (blocked by #347 merge + feed UI)" classname="at04b-posts-voting.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at04c-feed-ranking.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="AT-04c feed ranking + pagination + infinite scroll (blocked by #350 merge + feed UI)" classname="at04c-feed-ranking.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at04d-moderation.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="AT-04d moderation: mute / remove / pin (blocked by #281 community + missing mod endpoints)" classname="at04d-moderation.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at05-abuse-mitigation.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="1" failures="0" skipped="0" time="0.471" errors="0">
+<testcase name="AT-05 polymorphic reporting + admin resolution + ban round-trip" classname="at05-abuse-mitigation.spec.js" time="0.471">
+</testcase>
+</testsuite>
+<testsuite name="at06-messaging-notifications.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="2" failures="0" skipped="1" time="4.77" errors="0">
+<testcase name="AT-06 mentor↔mentee messaging in real time + meeting reminder" classname="at06-messaging-notifications.spec.js" time="4.77">
+</testcase>
+<testcase name="AT-06 push notification delivery via service worker (blocked: no frontend SW + no device registration)" classname="at06-messaging-notifications.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at07-nfr.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="3" failures="1" skipped="2" time="0.232" errors="0">
+<testcase name="AT-07 rate-limit middleware emits 429 with documented headers @nfr" classname="at07-nfr.spec.js" time="0.232">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-webkit/error-context.md]]
+
+[[ATTACHMENT|../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-webkit-retry1/error-context.md]]
+
+[[ATTACHMENT|../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-webkit-retry1/trace.zip]]
+
+[[ATTACHMENT|../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-webkit-retry2/error-context.md]]
+]]>
+</system-out>
+<failure message="11th login attempt should be rate-limited; got 401" type="expect.toBe">
+<![CDATA[  [webkit] › at07-nfr.spec.js:50:1 › AT-07 rate-limit middleware emits 429 with documented headers @nfr 
+
+    Error: 11th login attempt should be rate-limited; got 401
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 429
+    Received: 401
+
+      71 |     last.status(),
+      72 |     `11th login attempt should be rate-limited; got ${last.status()}`,
+    > 73 |   ).toBe(429);
+         |     ^
+      74 |
+      75 |   const headers = last.headers();
+      76 |   expect(headers['retry-after'], 'Retry-After header missing').toBeDefined();
+        at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/frontend/e2e/specs/at07-nfr.spec.js:73:5
+
+    Error Context: ../../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-webkit/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: 11th login attempt should be rate-limited; got 401
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 429
+    Received: 401
+
+      71 |     last.status(),
+      72 |     `11th login attempt should be rate-limited; got ${last.status()}`,
+    > 73 |   ).toBe(429);
+         |     ^
+      74 |
+      75 |   const headers = last.headers();
+      76 |   expect(headers['retry-after'], 'Retry-After header missing').toBeDefined();
+        at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/frontend/e2e/specs/at07-nfr.spec.js:73:5
+
+    Error Context: ../../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-webkit-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-webkit-retry1/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-webkit-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: 11th login attempt should be rate-limited; got 401
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 429
+    Received: 401
+
+      71 |     last.status(),
+      72 |     `11th login attempt should be rate-limited; got ${last.status()}`,
+    > 73 |   ).toBe(429);
+         |     ^
+      74 |
+      75 |   const headers = last.headers();
+      76 |   expect(headers['retry-after'], 'Retry-After header missing').toBeDefined();
+        at /Users/mehmetborasarioglu/Desktop/bounswe2026group7/frontend/e2e/specs/at07-nfr.spec.js:73:5
+
+    Error Context: ../../test-results/at07-nfr-AT-07-rate-limit--432a9-with-documented-headers-nfr-webkit-retry2/error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="AT-07 security headers cover CSP, HSTS, XFO, X-Content-Type-Options @nfr" classname="at07-nfr.spec.js">
+<skipped>
+</skipped>
+</testcase>
+<testcase name="AT-07 meeting-reminder notification is delivered within the SLA budget @nfr" classname="at07-nfr.spec.js">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="at17-profile-visibility.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="1" failures="0" skipped="0" time="0.658" errors="0">
+<testcase name="AT-17 server-side profile visibility + 1.1.2.5 mask" classname="at17-profile-visibility.spec.js" time="0.658">
+</testcase>
+</testsuite>
+<testsuite name="at18-admin-reads.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="1" failures="0" skipped="0" time="0.639" errors="0">
+<testcase name="AT-18 admin user list + detail + report queue" classname="at18-admin-reads.spec.js" time="0.639">
+</testcase>
+</testsuite>
+<testsuite name="at19-follow-recommendation.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="1" failures="0" skipped="0" time="0.539" errors="0">
+<testcase name="AT-19 follow + unfollow + Following feed + follow-recommendations" classname="at19-follow-recommendation.spec.js" time="0.539">
+</testcase>
+</testsuite>
+<testsuite name="at20-mentorship-termination.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="1" failures="0" skipped="0" time="0.771" errors="0">
+<testcase name="AT-20 mentee cancel + mentor end-early + mentor extend" classname="at20-mentorship-termination.spec.js" time="0.771">
+</testcase>
+</testsuite>
+<testsuite name="at21-mentor-rating.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="1" failures="0" skipped="0" time="0.572" errors="0">
+<testcase name="AT-21 mentor rating after mentorship terminates" classname="at21-mentor-rating.spec.js" time="0.572">
+</testcase>
+</testsuite>
+<testsuite name="at22-search-filters.spec.js" timestamp="2026-05-16T15:06:04.294Z" hostname="webkit" tests="1" failures="0" skipped="0" time="0.609" errors="0">
+<testcase name="AT-22 advanced mentor search filter parameters" classname="at22-search-filters.spec.js" time="0.609">
+</testcase>
+</testsuite>
+</testsuites>

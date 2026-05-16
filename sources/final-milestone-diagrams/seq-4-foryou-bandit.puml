@@ -1,0 +1,47 @@
+@startuml Scenario 4 — For-You + bandit
+!theme plain
+skinparam shadowing false
+title Scenario 4 — For-You feed read + AFTER_COMMIT bandit listener
+
+actor Viewer
+participant "Client" as Cli
+participant "FeedReadController" as FRC
+participant "FeedReadService" as FRS
+participant "FeedRanker\n(InterestOverlap / ForYouScoringPipeline)" as Ranker
+participant "FeedPostRepository" as FPRepo
+participant "FeedInteractionController" as FIC
+participant "FeedInteractionService" as FIS
+participant "FeedLikeRepository" as FLR
+participant "ApplicationEventPublisher" as AEP
+participant "FeedEngagementBanditListener" as Bandit
+participant "ThompsonSamplingService" as TS
+
+== Read For-You ==
+Viewer -> Cli : open For-You tab
+Cli -> FRC ++ : GET /api/feed/for-you?page&size
+FRC -> FRS ++ : forYouFeed(viewerId, pageable)
+FRS -> FPRepo : loadCandidateWindow(viewerId, windowSize=200)
+FPRepo --> FRS : List<FeedPost>
+FRS -> Ranker : rank(candidates, viewerId)
+Ranker --> FRS : List<FeedPostListItem> (scored, sliced)
+FRS --> FRC -- : Page<FeedPostListItem>
+FRC --> Cli -- : 200 OK Page
+
+== Viewer engages → AFTER_COMMIT bandit update ==
+Viewer -> Cli : tap Like
+Cli -> FIC ++ : POST /api/feed/posts/{id}/like
+FIC -> FIS ++ : toggleLike(postId, userId)
+FIS -> FLR : exists? insert : delete
+FIS -> AEP : publishEvent(FeedEngagementEvent{type=LIKE, ...})
+FIS --> FIC -- : FeedPostInteractionState
+FIC --> Cli -- : 200 OK
+note right of AEP: Transaction commits
+
+AEP -> Bandit ++ : onEngagement (@Async, AFTER_COMMIT, REQUIRES_NEW)
+note right of Bandit: Bandit listener opens its OWN tx\non a SECOND Hikari connection — this is\nwhy maximum-pool-size was raised to 20
+Bandit -> TS : recordEngagement(viewerId, hashtags[], type)
+TS -> TS : update alpha / beta posteriors per hashtag (ON CONFLICT DO UPDATE)
+TS --> Bandit : void
+deactivate Bandit
+
+@enduml

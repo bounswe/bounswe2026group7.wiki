@@ -1,0 +1,63 @@
+@startuml Scenario 2 — Cancel → Ban → Lift
+!theme plain
+skinparam shadowing false
+title Scenario 2 — Mentee cancels pending request → auto-ban → retry blocked → admin lifts
+
+actor Mentee
+participant "Mentee\nClient" as MCli
+participant "MentorshipRequestController" as MRC
+participant "MentorshipRequestService" as MRS
+participant "BanService" as BS
+participant "BanRepository" as BR
+participant "NotificationEventPublisher" as NEP
+participant "GlobalExceptionHandler" as GEH
+actor Admin
+participant "Admin\nClient" as ACli
+participant "BanAdminController" as BAC
+
+== Mentee cancels (counter increments) ==
+Mentee -> MCli : click "Cancel Request"
+MCli -> MRC ++ : DELETE /api/mentorship-requests/{id}
+MRC -> MRS ++ : cancelOwnPendingRequest(menteeId, requestId)
+MRS -> MRS : flip status → CANCELLED
+MRS -> BS ++ : recordCancellation(menteeId)
+BS -> BS : increment counter
+alt threshold crossed
+  BS -> BR : save(Ban{userId, expiresAt, reason, banCount++})
+  BS -> NEP : publishUserBanned(userId, expiresAt, reason, banCount)
+  BS --> MRS -- : Optional<Ban> (new ban)
+else below threshold
+  BS --> MRS : Optional.empty()
+end
+MRS --> MRC -- : void
+MRC --> MCli -- : 204 No Content
+
+== Retry blocked by 403 BANNED_UNTIL ==
+Mentee -> MCli : try to create a new request
+MCli -> MRC ++ : POST /api/mentorship-requests {mentorId, message}
+MRC -> MRS ++ : createRequest(menteeId, dto)
+MRS -> BS ++ : getActiveBan(menteeId)
+BS --> MRS -- : Optional<Ban>
+MRS --> MRC -- : throw UserBannedException
+MRC -> GEH : (exception propagates)
+GEH --> MCli -- : 403 {code=BANNED_UNTIL, expiresAt, reason, banCount}
+
+== Admin lifts ==
+Admin -> ACli : open user's ban history, click Lift
+ACli -> BAC ++ : GET /api/admin/bans/users/{userId}
+BAC -> BS ++ : listBansForUser(userId)
+BS -> BR : findByUserOrderByCreatedAtDesc
+BR --> BS : List<Ban>
+BS --> BAC -- : List<Ban>
+BAC --> ACli -- : 200 OK List<BanResponse>
+
+ACli -> BAC ++ : DELETE /api/admin/bans/{banId}
+BAC -> BS ++ : liftBan(banId, adminId)
+BS -> BR : findById
+BR --> BS : Ban
+BS -> BR : save(Ban{liftedAt=now, liftedByAdminId})
+BS -> NEP : publishBanLifted(userId)
+BS --> BAC -- : Ban (lifted)
+BAC --> ACli -- : 200 OK BanResponse
+
+@enduml

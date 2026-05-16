@@ -1,0 +1,262 @@
+@startuml MyMentorNet Use Case Diagram
+!theme plain
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam usecaseFontSize 11
+skinparam packageFontSize 13
+skinparam packageFontStyle bold
+skinparam shadowing false
+skinparam linetype ortho
+
+title MyMentorNet — Final Milestone Use Case Diagram
+
+' ─── Actors ──────────────────────────────────────────────────────────
+actor "Guest" as Guest
+actor "User\n(authenticated)" as User
+actor "Mentee" as Mentee
+actor "Mentor" as Mentor
+actor "Admin" as Admin
+actor "System /\nScheduler" as Sys
+
+User <|-- Mentee
+User <|-- Mentor
+User <|-- Admin
+
+' ─── Guest ───────────────────────────────────────────────────────────
+rectangle "Authentication & Account Lifecycle" {
+  usecase "Register account" as UC_Reg
+  usecase "Verify email" as UC_Verify
+  usecase "Resend verification" as UC_Resend
+  usecase "Log in" as UC_Login
+  usecase "Request password reset" as UC_Forgot
+  usecase "Validate reset token" as UC_VTok
+  usecase "Reset password" as UC_Reset
+  usecase "Fetch signup form token" as UC_FormTok
+}
+Guest --> UC_Reg
+Guest --> UC_Verify
+Guest --> UC_Resend
+Guest --> UC_Login
+Guest --> UC_Forgot
+Guest --> UC_VTok
+Guest --> UC_Reset
+Guest --> UC_FormTok
+
+' ─── Common User ─────────────────────────────────────────────────────
+rectangle "Profile & Account" {
+  usecase "View own profile" as UC_Own
+  usecase "View another user's profile" as UC_OtherProf
+  usecase "Edit own profile" as UC_EditProf
+  usecase "Upload / replace profile photo" as UC_UpPhoto
+  usecase "Delete profile photo" as UC_DelPhoto
+  usecase "Delete own account" as UC_DelAcct
+  usecase "View / update notification preferences" as UC_NotifPrefs
+  usecase "Register / unregister push device" as UC_PushDev
+  usecase "Search ESCO / ISCED / Wikidata taxonomies" as UC_Tax
+}
+
+rectangle "Follow Graph & Recommendations" {
+  usecase "Follow user" as UC_Follow
+  usecase "Unfollow user" as UC_Unfollow
+  usecase "View followers / following" as UC_Folls
+  usecase "Get follow recommendations" as UC_FollRec
+}
+
+rectangle "Social Feed" {
+  usecase "Create feed post" as UC_CrPost
+  usecase "Edit own post" as UC_EdPost
+  usecase "Soft-delete / restore own post" as UC_DelPost
+  usecase "View For-You feed" as UC_ForYou
+  usecase "View Following feed" as UC_Following
+  usecase "Search feed (keyword + hashtag)" as UC_Search
+  usecase "View trending hashtags" as UC_Trending
+  usecase "Like / comment / bookmark / share / repost" as UC_Interact
+  usecase "Like / edit / delete own comment" as UC_Comment
+  usecase "View / mark feed-read state" as UC_FeedRead
+  usecase "Upload attachment" as UC_Attach
+}
+
+rectangle "Moderation (user-facing)" {
+  usecase "Report user / post / mentorship" as UC_Report
+  usecase "List / add / remove keyword mute" as UC_Mute
+}
+
+rectangle "Notifications" {
+  usecase "List notifications" as UC_NotifList
+  usecase "Mark notification read" as UC_NotifMark
+  usecase "Mark all read" as UC_NotifAll
+}
+
+User --> UC_Own
+User --> UC_OtherProf
+User --> UC_EditProf
+User --> UC_UpPhoto
+User --> UC_DelPhoto
+User --> UC_DelAcct
+User --> UC_NotifPrefs
+User --> UC_PushDev
+User --> UC_Tax
+User --> UC_Follow
+User --> UC_Unfollow
+User --> UC_Folls
+User --> UC_FollRec
+User --> UC_CrPost
+User --> UC_EdPost
+User --> UC_DelPost
+User --> UC_ForYou
+User --> UC_Following
+User --> UC_Search
+User --> UC_Trending
+User --> UC_Interact
+User --> UC_Comment
+User --> UC_FeedRead
+User --> UC_Attach
+User --> UC_Report
+User --> UC_Mute
+User --> UC_NotifList
+User --> UC_NotifMark
+User --> UC_NotifAll
+
+' ─── Mentee ──────────────────────────────────────────────────────────
+rectangle "Mentor Discovery (Mentee)" {
+  usecase "Browse mentor matches\n(matching ranker)" as UC_Matches
+  usecase "Filter mentors\n(availability / duration / distance / score)" as UC_FiltMentors
+}
+
+rectangle "Mentorship — Mentee Side" {
+  usecase "Send mentorship request" as UC_SendReq
+  usecase "Cancel own pending request" as UC_CancelReq
+  usecase "View sent requests" as UC_SentReqs
+  usecase "Cancel active mentorship" as UC_CancelMen
+  usecase "Submit task work" as UC_SubmitTask
+  usecase "Toggle action item complete" as UC_ToggleAI
+  usecase "Rate mentor (after termination)" as UC_Rate
+  usecase "Configure own availability slots" as UC_MeAvail
+}
+
+Mentee --> UC_Matches
+Mentee --> UC_FiltMentors
+Mentee --> UC_SendReq
+Mentee --> UC_CancelReq
+Mentee --> UC_SentReqs
+Mentee --> UC_CancelMen
+Mentee --> UC_SubmitTask
+Mentee --> UC_ToggleAI
+Mentee --> UC_Rate
+Mentee --> UC_MeAvail
+
+' ─── Mentor ──────────────────────────────────────────────────────────
+rectangle "Mentee Discovery (Mentor)" {
+  usecase "Browse candidate mentees" as UC_Mentees
+}
+
+rectangle "Mentorship — Mentor Side" {
+  usecase "View received requests" as UC_RecvReqs
+  usecase "Accept request" as UC_Accept
+  usecase "Reject request" as UC_Reject
+  usecase "End active mentorship" as UC_End
+  usecase "Extend mentorship duration" as UC_Extend
+  usecase "Set / update shared goal" as UC_Goal
+  usecase "Create / update / delete milestone" as UC_Mile
+  usecase "Add / update / delete action item" as UC_AI
+  usecase "Assign task" as UC_AssignTask
+  usecase "Review submitted task" as UC_ReviewTask
+  usecase "Schedule meeting" as UC_Schedule
+  usecase "Configure availability + overrides" as UC_MtAvail
+  usecase "List peer-mentor inbox" as UC_PeerInbox
+  usecase "Send peer-mentor message" as UC_PeerMsg
+}
+
+Mentor --> UC_Mentees
+Mentor --> UC_RecvReqs
+Mentor --> UC_Accept
+Mentor --> UC_Reject
+Mentor --> UC_End
+Mentor --> UC_Extend
+Mentor --> UC_Goal
+Mentor --> UC_Mile
+Mentor --> UC_AI
+Mentor --> UC_AssignTask
+Mentor --> UC_ReviewTask
+Mentor --> UC_Schedule
+Mentor --> UC_MtAvail
+Mentor --> UC_PeerInbox
+Mentor --> UC_PeerMsg
+Mentee --> UC_Goal
+Mentee --> UC_AI
+
+' ─── Mentorship-pair shared ─────────────────────────────────────────
+rectangle "Active-mentorship surface (both)" {
+  usecase "Send mentorship chat message" as UC_ChatMsg
+  usecase "View timeline" as UC_Timeline
+  usecase "View progress" as UC_Progress
+  usecase "View audit trail" as UC_Audit
+  usecase "Confirm / decline / reschedule meeting" as UC_MeetTx
+  usecase "View task / milestone detail" as UC_TaskMile
+}
+Mentor --> UC_ChatMsg
+Mentee --> UC_ChatMsg
+Mentor --> UC_Timeline
+Mentee --> UC_Timeline
+Mentor --> UC_Progress
+Mentee --> UC_Progress
+Mentor --> UC_Audit
+Mentee --> UC_Audit
+Mentor --> UC_MeetTx
+Mentee --> UC_MeetTx
+Mentor --> UC_TaskMile
+Mentee --> UC_TaskMile
+
+' ─── Admin ───────────────────────────────────────────────────────────
+rectangle "Moderation (Admin)" {
+  usecase "List users + view detail (with ban history)" as UC_Users
+  usecase "Ban / unban user" as UC_Ban
+  usecase "Lift specific ban" as UC_Lift
+  usecase "Clear suspected-bot flag" as UC_BotFlag
+  usecase "List / resolve report queue" as UC_Queue
+  usecase "Send admin DM" as UC_AdmDM
+  usecase "Broadcast to admins" as UC_AdmBroad
+  usecase "View admin /me" as UC_AdmMe
+}
+Admin --> UC_Users
+Admin --> UC_Ban
+Admin --> UC_Lift
+Admin --> UC_BotFlag
+Admin --> UC_Queue
+Admin --> UC_AdmDM
+Admin --> UC_AdmBroad
+Admin --> UC_AdmMe
+
+' ─── System / Scheduler ─────────────────────────────────────────────
+rectangle "System / Scheduler" {
+  usecase "Auto-cancel unconfirmed meetings" as UC_AutoMeet
+  usecase "Auto-complete expired mentorships" as UC_AutoMen
+  usecase "Send reminders\n(meetings / milestones / tasks)" as UC_Remind
+  usecase "Prune orphan attachments" as UC_Prune
+  usecase "Refresh trending hashtags view" as UC_RefTrend
+  usecase "Fire match-changed notifications" as UC_MatchNotif
+  usecase "Expire bans" as UC_BanExp
+  usecase "Purge expired tokens / signals / soft-deletes" as UC_Purge
+  usecase "Impose auto-ban\n(excessive cancellations)" as UC_AutoBanCancel
+  usecase "Impose auto-ban\n(suspected bot signup)" as UC_AutoBanBot
+}
+Sys --> UC_AutoMeet
+Sys --> UC_AutoMen
+Sys --> UC_Remind
+Sys --> UC_Prune
+Sys --> UC_RefTrend
+Sys --> UC_MatchNotif
+Sys --> UC_BanExp
+Sys --> UC_Purge
+Sys --> UC_AutoBanCancel
+Sys --> UC_AutoBanBot
+
+' ─── include / extend relationships (only those backed by code) ────
+UC_CrPost ..> UC_Attach : <<include>>
+UC_ChatMsg ..> UC_Attach : <<include>>
+UC_AutoBanCancel ..> UC_CancelReq : <<extend>>
+UC_AutoBanCancel ..> UC_CancelMen : <<extend>>
+UC_AutoBanBot ..> UC_Reg : <<extend>>
+
+@enduml

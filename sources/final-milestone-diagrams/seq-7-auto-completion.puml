@@ -1,0 +1,34 @@
+@startuml Scenario 7 — Scheduled auto-completion
+!theme plain
+skinparam shadowing false
+title Scenario 7 — Mentorship auto-completion at term end (scheduled)
+
+participant "Cron\n(@Scheduled)" as Cron
+participant "MentorshipAutoCompletionScheduler" as Sch
+participant "MentorshipAutoCompletionService" as Svc
+participant "TransactionTemplate\n(REQUIRES_NEW)" as Tx
+participant "MentorshipRepository" as MRepo
+participant "MentorshipAuditLogRepository" as ALog
+participant "NotificationEventPublisher" as NEP
+
+Cron -> Sch ++ : sweep()
+Sch -> Svc ++ : sweepExpiredMentorships(now)
+Svc -> MRepo : findActiveWithEndDateBefore(now)
+MRepo --> Svc : List<Mentorship>
+loop for each expired mentorship
+  Svc -> Tx ++ : execute(REQUIRES_NEW)
+  Tx -> MRepo : save(Mentorship{status=COMPLETED, terminatedAt=now})
+  Tx -> ALog : save(ACTIVE → COMPLETED transition)
+  alt notifications enabled
+    Tx -> NEP : publishMentorshipAutoCompleted(mentorId, menteeFirstName)
+    Tx -> NEP : publishMentorshipAutoCompleted(menteeId, mentorFirstName)
+  end
+  Tx --> Svc -- : void
+  alt RuntimeException in per-row tx
+    note right of Svc: per-row tx rolls back;\nsweep continues with next row
+  end
+end
+Svc --> Sch -- : processed count
+Sch --> Cron -- : void (logs if > 0)
+
+@enduml

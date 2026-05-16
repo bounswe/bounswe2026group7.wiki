@@ -1,0 +1,121 @@
+@startuml Class — Social Feed
+!theme plain
+skinparam shadowing false
+title Block 3 — Social Feed
+
+class FeedPost {
+  - id: Long
+  - authorId: Long
+  - body: String
+  - language: String
+  - createdAt: OffsetDateTime
+  - updatedAt: OffsetDateTime
+  - deletedAt: OffsetDateTime
+}
+
+class FeedPostHashtag <<composite-id>> {
+  - postId: Long
+  - tag: String
+}
+
+class FeedPostEditHistory {
+  - id: Long
+  - postId: Long
+  - previousBody: String
+  - editedAt: OffsetDateTime
+}
+
+class FeedPostComment {
+  - id: Long
+  - postId: Long
+  - authorId: Long
+  - body: String
+  - createdAt: OffsetDateTime
+  - updatedAt: OffsetDateTime
+  - deletedAt: OffsetDateTime
+}
+
+class FeedPostCommentLike <<composite-id>> {
+  - commentId: Long
+  - userId: Long
+  - createdAt: OffsetDateTime
+}
+
+class FeedPostLike <<composite-id>> {
+  - postId: Long
+  - userId: Long
+  - createdAt: OffsetDateTime
+}
+
+class FeedPostBookmark <<composite-id>> {
+  - postId: Long
+  - userId: Long
+  - createdAt: OffsetDateTime
+}
+
+class FeedPostShare {
+  - id: Long
+  - postId: Long
+  - sharerId: Long
+  - isRepost: boolean
+  - commentary: String
+  - createdAt: OffsetDateTime
+}
+
+class Follow <<composite-id>> {
+  - followerId: Long
+  - followeeId: Long
+  - createdAt: OffsetDateTime
+}
+
+class FailedGraphSync {
+  - id: Long
+  - followerId: Long
+  - followeeId: Long
+  - changeType: ChangeType
+  - failureReason: String
+  - failedAt: OffsetDateTime
+  - resyncedAt: OffsetDateTime
+}
+
+class LastFeedReadAt {
+  - userId: Long
+  - readAt: OffsetDateTime
+}
+
+class UserKeywordMute {
+  - id: Long
+  - userId: Long
+  - keyword: String
+}
+
+class ViewerHashtagEngagement {
+  - viewerId: Long
+  - tag: String
+  - alpha: Double
+  - beta: Double
+  - updatedAt: OffsetDateTime
+}
+
+FeedPost "1" *-- "0..*" FeedPostHashtag : tagged
+FeedPost "1" -- "0..*" FeedPostEditHistory : history
+FeedPost "1" -- "0..*" FeedPostComment : comments
+FeedPost "1" -- "0..*" FeedPostLike : likes
+FeedPost "1" -- "0..*" FeedPostBookmark : bookmarks
+FeedPost "1" -- "0..*" FeedPostShare : shares
+
+FeedPostComment "1" -- "0..*" FeedPostCommentLike : likes
+
+note bottom of ViewerHashtagEngagement
+  Per-viewer Beta posterior used by
+  the For-You ranker / Thompson sampler.
+  Updated by FeedEngagementBanditListener
+  AFTER_COMMIT on like / comment events.
+end note
+
+note bottom of FailedGraphSync
+  Postgres outbox for Neo4j follow-graph
+  sync; replayed by FollowGraphResyncJob.
+end note
+
+@enduml

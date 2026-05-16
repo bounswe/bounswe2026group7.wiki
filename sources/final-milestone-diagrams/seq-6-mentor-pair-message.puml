@@ -1,0 +1,63 @@
+@startuml Scenario 6 — Mentor-pair messaging
+!theme plain
+skinparam shadowing false
+title Scenario 6 — Mentor-pair message send with attachment + STOMP fanout + read receipt
+
+actor Sender
+participant "Sender\nClient" as SCli
+participant "RateLimitFilter" as RLF
+participant "AttachmentController" as AC
+participant "AttachmentService" as AS
+participant "MentorPairMessageController" as MPC
+participant "MessageService" as MSGS
+participant "ConversationService" as CS
+participant "MessageRepository" as MRepo
+participant "ApplicationEventPublisher" as AEP
+participant "MessageBroadcastListener" as MBL
+participant "STOMP\n(/topic/mentor-pair.{convId})" as STOMP
+participant "NotificationEventPublisher" as NEP
+actor Recipient
+participant "Recipient\nClient" as RCli
+
+== Optional: upload attachment first ==
+Sender -> SCli : attach file
+SCli -> AC ++ : POST /api/messages/attachments (multipart)
+AC -> AS ++ : storeUpload(senderId, multipart)
+AS -> AS : enforce per-user-hourly quota
+AS -> AS : write to /app/uploads/attachments
+AS --> AC -- : Attachment (UUID)
+AC --> SCli -- : 201 {attachmentId}
+
+== Send message (rate-limited) ==
+SCli -> RLF ++ : POST /api/conversations/mentor-pair/{otherMentorId}/messages
+RLF -> RLF : tryConsume(mentor-pair-message-send bucket, userId, 1)
+alt bucket empty
+  RLF --> SCli : 429 Too Many Requests
+end
+RLF -> MPC ++ : (forward)
+MPC -> CS : findOrCreateForMentorPair(senderId, otherMentorId)
+CS --> MPC : Conversation
+MPC -> MSGS ++ : send(convId, senderId, body, attachmentIds[])
+MSGS -> AS : linkAttachmentsToMessage(attachmentIds, messageId)
+MSGS -> MRepo : save(Message)
+MSGS -> AEP : publishEvent(MessageCreatedEvent)
+MSGS --> MPC -- : MessageResponse
+MPC --> RLF -- : 201 Created
+RLF --> SCli -- : 201 Created
+note right of AEP: Transaction commits
+
+AEP -> MBL ++ : onMessageCreated (@Async, AFTER_COMMIT)
+MBL -> STOMP : send /topic/mentor-pair.{convId} {messageDto}
+STOMP --> RCli : MESSAGE frame
+MBL -> NEP : publishNewMessage(recipientId, senderName)
+deactivate MBL
+
+== Read receipt ==
+Recipient -> RCli : open thread
+RCli -> MPC ++ : PATCH /api/conversations/mentor-pair/{otherMentorId}/messages/read
+MPC -> MSGS ++ : markRead(convId, viewerId, upToMessageId)
+MSGS -> MRepo : update read_at for unread messages
+MSGS --> MPC -- : void
+MPC --> RCli -- : 204 No Content
+
+@enduml

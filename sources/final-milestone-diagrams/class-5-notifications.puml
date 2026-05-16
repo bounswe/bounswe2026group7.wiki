@@ -1,0 +1,116 @@
+@startuml Class — Notifications & Moderation
+!theme plain
+skinparam shadowing false
+title Block 5 — Notifications & Moderation
+
+class Notification {
+  - id: Long
+  - recipientId: Long
+  - type: NotificationType
+  - title: String
+  - body: String
+  - entityId: Long
+  - mentorshipId: Long
+  - isRead: boolean
+  - readAt: OffsetDateTime
+  - createdAt: OffsetDateTime
+}
+
+class UserNotificationPreferences {
+  - userId: Long
+  - requestsEnabled: boolean
+  - matchesEnabled: boolean
+  - meetingsEnabled: boolean
+  - tasksEnabled: boolean
+  - milestoneRemindersEnabled: boolean
+  - taskDeadlineRemindersEnabled: boolean
+  - messagesEnabled: boolean
+  - feedEngagementEnabled: boolean
+  - newFollowerEnabled: boolean
+  - updatedAt: OffsetDateTime
+  + isEnabledFor(type: NotificationType): boolean
+}
+
+class UserDevice {
+  - id: Long
+  - userId: Long
+  - pushToken: String
+  - platform: DevicePlatform
+  - createdAt: OffsetDateTime
+}
+
+class Report {
+  - id: Long
+  - reporterId: Long
+  - targetType: ReportTargetType
+  - targetId: Long
+  - problemType: ReportProblemType
+  - description: String
+  - status: ReportStatus
+  - createdAt: OffsetDateTime
+  - resolvedAt: OffsetDateTime
+  - resolvedByAdminId: Long
+  - adminNote: String
+}
+
+class Ban {
+  - id: Long
+  - userId: Long
+  - reason: String
+  - banCount: int
+  - source: BanSource
+  - expiresAt: OffsetDateTime
+  - liftedAt: OffsetDateTime
+  - liftedByAdminId: Long
+  - expiryNotified: boolean
+  - createdAt: OffsetDateTime
+}
+
+class BotSignal {
+  - id: Long
+  - userId: Long
+  - signalType: SignalType
+  - createdAt: OffsetDateTime
+}
+
+class ReportStatusMachine <<helper>> {
+  + {static} assertValid(from: ReportStatus, to: ReportStatus): void
+}
+
+enum NotificationType {
+  REQUEST_RECEIVED
+  REQUEST_ACCEPTED
+  REQUEST_REJECTED
+  ...
+  USER_BANNED
+  BAN_LIFTED
+  REPORT_RECEIVED
+}
+
+enum ReportStatus {
+  OPEN
+  UNDER_REVIEW
+  RESOLVED
+  DISMISSED
+}
+
+enum ReportTargetType {
+  POST
+  USER
+  MENTORSHIP
+}
+
+Notification "0..*" --> "1" User : recipient
+UserNotificationPreferences "1" -- "1" User : prefs (via userId)
+UserDevice "0..*" --> "1" User
+
+Report "0..*" --> "1" User : reporter
+Ban "0..*" --> "1" User
+BotSignal "0..*" --> "1" User
+
+Notification --> NotificationType
+Report --> ReportStatus
+Report --> ReportTargetType
+Report ..> ReportStatusMachine : status transitions
+
+@enduml

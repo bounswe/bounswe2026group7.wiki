@@ -1,0 +1,37 @@
+@startuml Scenario 5 — Feed search
+!theme plain
+skinparam shadowing false
+title Scenario 5 — Feed search with keyword + hashtag + viewer-side keyword mute
+
+actor Viewer
+participant "Client" as Cli
+participant "FeedReadController" as FRC
+participant "FeedReadService" as FRS
+participant "HashtagNormalizer" as HN
+participant "FeedPostRepository" as FPRepo
+participant "UserKeywordMuteService" as KMS
+
+Viewer -> Cli : type "research" + tag "clinical"
+Cli -> FRC ++ : GET /api/feed/search?q=research&hashtag=clinical
+FRC -> FRC : validate at least one filter present
+alt all filters null
+  FRC --> Cli : 400 Bad Request
+end
+FRC -> FRC : validate since < until (if both present)
+FRC -> FRS ++ : search(q, hashtag, since, until, lang, viewerId, pageable)
+FRS -> FRS : escapeLikeMetaChars(keyword) — % and _ literalised
+FRS -> HN : normalize(hashtag) → "clinical"
+alt hashtag normalisation fails
+  FRS --> FRC : Page.empty()
+end
+FRS -> FPRepo : pg_trgm-LIKE on body AND hashtag join AND filters
+FPRepo --> FRS : List<FeedPost>
+FRS -> KMS : filter(posts, viewerId)
+KMS -> KMS : load viewer keyword mutes
+KMS -> KMS : drop posts whose body contains any muted term (case-insensitive)
+KMS --> FRS : List<FeedPost> (possibly shorter than `size`)
+note right of FRS: visible page may surface fewer than `size` items
+FRS --> FRC -- : Page<FeedPostListItem>
+FRC --> Cli -- : 200 OK Page
+
+@enduml

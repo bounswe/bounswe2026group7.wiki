@@ -1,0 +1,76 @@
+@startuml Scenario 8 — Report + Admin Resolve
+!theme plain
+skinparam shadowing false
+title Scenario 8 — User reports a feed post → admin resolves → optional ban
+
+actor Reporter
+participant "ReporterClient" as RCli
+participant "ReportController" as RC
+participant "ReportService" as RS
+participant "UserRepository" as URepo
+participant "MentorshipRepository" as MRepo
+participant "FeedPostRepository" as FPRepo
+participant "ReportRepository" as RRepo
+participant "ApplicationEventPublisher" as AEP
+participant "ReportFanoutListener" as RFL
+participant "NotificationEventPublisher" as NEP
+actor Admin
+participant "AdminClient" as ACli
+participant "AdminReportController" as ARC
+participant "AdminController" as AC
+participant "BanService" as BS
+
+== Submit ==
+Reporter -> RCli : open report dialog on a post, submit
+RCli -> RC ++ : POST /api/reports {targetType=POST, targetId, problemType, description}
+RC -> RS ++ : createReport(reporterId, dto)
+alt self-report on USER target
+  RS --> RC : throw SelfReportException (400)
+end
+alt target=POST
+  RS -> FPRepo : findByIdAndDeletedAtIsNull(targetId)
+  alt missing
+    RS --> RC : throw ResourceNotFoundException (404)
+  end
+else target=USER
+  RS -> URepo : existsById(targetId)
+else target=MENTORSHIP
+  RS -> MRepo : findById(targetId) + participant check
+end
+RS -> RRepo : save(Report{status=OPEN, createdAt=now})
+alt duplicate report (partial-index violation)
+  RS --> RC : translate DIVException → DuplicateReportException (409)
+end
+RS -> AEP : publishEvent(ReportSubmittedEvent{reporterFirstName, ...})
+RS --> RC -- : ReportResponse
+RC --> RCli -- : 201 Created
+note right of AEP: Transaction commits
+
+AEP -> RFL ++ : onReportSubmitted (@Async, AFTER_COMMIT)
+RFL -> URepo : findAdminIds()
+loop for each admin
+  RFL -> NEP : publishReportReceived(adminId, reporterFirstName, targetType)
+end
+deactivate RFL
+
+== Admin resolves ==
+Admin -> ACli : open report queue, click Resolve
+ACli -> ARC ++ : PATCH /api/admin/reports/{id}/status {status=RESOLVED, adminNote}
+ARC -> RS ++ : transition(reportId, adminId, RESOLVED, note)
+RS -> RS : ReportStatusMachine.assertValid(OPEN → RESOLVED)
+alt invalid transition
+  RS --> ARC : throw IllegalStateException (409)
+end
+RS -> RRepo : save(Report{status=RESOLVED, resolvedAt, resolvedByAdminId, adminNote})
+RS --> ARC -- : ReportResponse
+ARC --> ACli -- : 200 OK
+
+== Optional follow-up: admin bans the reported user ==
+Admin -> ACli : (in detail view) click "Ban user"
+ACli -> AC ++ : POST /api/admin/users/{userId}/ban {reason, durationHours}
+AC -> BS ++ : imposeAdminBan(userId, adminId, reason, expiresAt)
+BS -> BS : save Ban row + publish USER_BANNED
+BS --> AC -- : BanResponse
+AC --> ACli -- : 200 OK
+
+@enduml

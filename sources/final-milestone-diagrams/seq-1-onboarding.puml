@@ -1,0 +1,100 @@
+@startuml Scenario 1 — Onboarding
+!theme plain
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 200
+title Scenario 1 — Mentor discovery → request → accept → shared goal → first milestone
+
+actor Mentee
+participant "Mentee\nWebClient" as MWC
+participant "MatchingController" as MC
+participant "MatchingService" as MS
+participant "MentorScoringPipeline" as Pipe
+participant "MentorshipRequestController" as MRC
+participant "MentorshipRequestService" as MRS
+participant "BanService" as BS
+participant "MentorshipCooldownPolicy" as CP
+participant "MentorshipRequestRepository" as MReqRepo
+participant "NotificationEventPublisher" as NEP
+actor Mentor
+participant "Mentor\nWebClient" as MtWC
+participant "MentorshipService" as MShipS
+participant "MentorshipRepository" as MRepo
+participant "MentorshipAuditLogRepository" as ALog
+participant "MilestoneController" as MilC
+participant "MilestoneService" as MilS
+participant "MilestoneRepository" as MilRepo
+
+== 1. Discovery ==
+Mentee -> MWC : open "Find a Mentor"
+MWC -> MC ++ : GET /api/matching/mentors?keyword&page&size
+MC -> MS ++ : getTopMentors(menteeId, keyword, ..., pageable)
+note right of MS: TransactionTemplate (readOnly) opens
+MS -> MS : loadEligibleMentee(menteeId)
+MS -> MS : rankMentorsFor(mentee, keyword, ...)
+MS -> Pipe ++ : rank(rawCandidates, mentee, slots, ...)
+Pipe --> MS -- : List<MentorMatchResponse> (scored, sliced)
+note right of MS: read-only tx closes BEFORE LLM prose attach
+MS --> MC -- : Page<MentorMatchResponse>
+MC --> MWC -- : 200 OK Page<MentorMatchResponse>
+
+== 2. Request creation ==
+Mentee -> MWC : pick mentor, click "Request"
+MWC -> MRC ++ : POST /api/mentorship-requests {mentorId, message}
+MRC -> MRS ++ : createRequest(menteeId, dto)
+MRS -> BS ++ : getActiveBan(menteeId)
+BS --> MRS -- : Optional.empty()
+alt mentee is banned
+  BS --> MRS : Optional<Ban>
+  MRS --> MRC : throw UserBannedException
+  MRC --> MWC : 403 BANNED_UNTIL {expiresAt, reason}
+end
+MRS -> CP : assertNotInCooldown(mentorId, menteeId)
+MRS -> MReqRepo : existsByMentee_IdAndMentor_IdAndStatus(PENDING)
+alt duplicate pending request
+  MRS --> MRC : throw MentorshipRequestException
+  MRC --> MWC : 409 "already have a pending request"
+end
+MRS -> MReqRepo : save(MentorshipRequest{status=PENDING})
+MReqRepo --> MRS : saved
+MRS -> NEP : publishRequestReceived(mentorId, menteeFirstName)
+MRS -> NEP : publishRequestSubmitted(menteeId, mentorFirstName)
+MRS --> MRC -- : MentorshipRequestResponse
+MRC --> MWC -- : 201 Created
+
+== 3. Mentor accepts ==
+Mentor -> MtWC : open "Received Requests", click Accept
+MtWC -> MRC ++ : PUT /api/mentorship-requests/{id}/accept {duration}
+MRC -> MShipS ++ : acceptRequest(mentorId, requestId, dto)
+MShipS -> MReqRepo : findById(requestId)
+MReqRepo --> MShipS : MentorshipRequest (PENDING)
+MShipS -> CP : assertNotInCooldown(mentorId, menteeId)
+MShipS -> MShipS : validate duration in {1,3,6}, capacity, no active mentor
+MShipS -> MRepo : save(Mentorship{status=ACTIVE})
+MShipS -> ALog : save(NULL → ACTIVE transition)
+MShipS -> MReqRepo : updateOtherPending(menteeId) → CANCELLED
+MShipS -> NEP : publishRequestAccepted(menteeId, mentorFirstName)
+MShipS --> MRC -- : MentorshipResponse
+MRC --> MtWC -- : 200 OK
+
+== 4. Set shared goal ==
+Mentor -> MtWC : enter shared goal
+MtWC -> MShipS ++ : PUT /api/mentorships/{id}/goal {sharedGoal}
+MShipS -> MRepo : findById + participant check
+MShipS -> MRepo : save(Mentorship{sharedGoal, goalDefined=true})
+MShipS --> MtWC -- : 200 OK MentorshipResponse
+
+== 5. Create first milestone ==
+Mentor -> MtWC : open milestones, click +Add
+MtWC -> MilC ++ : POST /api/mentorships/{id}/milestones {title, targetDate, ...}
+MilC -> MilS ++ : createMilestone(mentorshipId, mentorId, dto)
+MilS -> MilS : MentorshipPreconditions.requireSharedGoal
+alt goal NOT defined
+  MilS --> MilC : throw GoalRequiredException
+  MilC --> MtWC : 409 GOAL_REQUIRED
+end
+MilS -> MilRepo : save(Milestone{status=PENDING})
+MilS --> MilC -- : MilestoneDetailResponse
+MilC --> MtWC -- : 201 Created
+
+@enduml
