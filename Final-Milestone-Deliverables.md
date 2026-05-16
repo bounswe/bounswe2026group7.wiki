@@ -804,14 +804,41 @@ The Final Milestone codebase adopts ten open standards spanning W3C, IETF, UNESC
 
 #### Test Execution Reports
 
-All reports are attached to this wiki at [`reports/final-milestone/`](https://github.com/bounswe/bounswe2026group7/wiki/reports/final-milestone) (clone the wiki repo for full access; the headline summary is mirrored in [`reports/final-milestone/README.md`](https://github.com/bounswe/bounswe2026group7/wiki/reports/final-milestone/README.md)). Headline counts:
+All reports live in the wiki repo at `reports/final-milestone/` (the README mirroring the headline summary is [reports/final-milestone/README.md](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/README.md), or clone via `git clone https://github.com/bounswe/bounswe2026group7.wiki.git` to browse the whole tree). Headline counts:
 
-| Layer | Runner | Total | Passing | Failing | Notes |
+| Layer | Runner | Total | Passing | Failing | JUnit XML |
 |---|---|---|---|---|---|
-| **Backend** | Maven Surefire 3.5.3 | **2,442** | **2,442** | 0 (1 flake auto-recovered by `surefire.rerunFailingTestsCount=2`) | `surefire.html` + 240 per-class JUnit XMLs under `reports/final-milestone/backend/surefire-xml/` |
-| **Web (unit)** | Vitest 4.1 | **84** | **84** | 0 | `vitest-report.html` + `vitest-junit.xml` under `reports/final-milestone/web/` |
-| **Web (E2E)** | Playwright 1.55 × chromium / firefox / webkit | 69 | 37 | 3 same rate-limit flake × 3 browsers (29 known-blocked `test.fixme`) | `playwright-html/` (interactive) + `playwright-junit.xml` under `reports/final-milestone/web/` |
-| **Mobile** | Jest 29 + `jest-expo` | 29 | 18 | 11 known regressions (session-token mock drift after the `useProtectedSession` refactor; tracked as TODO for the mobile team) | `jest-html.html` + `jest-junit.xml` under `reports/final-milestone/mobile/` |
+| **Backend** | Maven Surefire 3.5.3 | **2,442** | **2,442** | 0 (1 flake auto-recovered by `surefire.rerunFailingTestsCount=2`) | 240 per-class XMLs — see “Direct JUnit XML downloads” below |
+| **Web (unit)** | Vitest 4.1 | **84** | **84** | 0 | [vitest-junit.xml](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/web/vitest-junit.xml) |
+| **Web (E2E)** | Playwright 1.55 × chromium / firefox / webkit | 69 | 37 | 3 same rate-limit flake × 3 browsers (29 known-blocked `test.fixme`) | [playwright-junit.xml](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/web/playwright-junit.xml) |
+| **Mobile** | Jest 29 + `jest-expo` | 29 | 18 | 11 known regressions (session-token mock drift after the `useProtectedSession` refactor; tracked as TODO for the mobile team) | [jest-junit.xml](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/mobile/jest-junit.xml) |
+
+#### Direct JUnit XML downloads
+
+GitHub's wiki sidebar only lists `.md` pages, so the JUnit XML reports do not appear in the wiki navigation — but every file is committed to the wiki repo and reachable via the raw URLs below. Aggregate audit of the 240 backend XMLs: **2,439 tests recorded, 0 failures, 0 errors, 0 skipped** (the 3-test gap vs. the 2,442 headline is rerun auto-recoveries that Surefire collapses into the rerun summary rather than the per-class XML).
+
+**Frontend / mobile (single-file, click to download):**
+
+- Web (Vitest): https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/web/vitest-junit.xml
+- Web (Playwright): https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/web/playwright-junit.xml
+- Mobile (Jest): https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/mobile/jest-junit.xml
+
+**Backend (240 XMLs — representative samples; full set via `git clone` of the wiki):**
+
+- End-to-end integration: https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/backend/surefire-xml/TEST-com.group7.backend.integration.EndToEndWorkflowTest.xml
+- Feed read service: https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/backend/surefire-xml/TEST-com.group7.backend.service.FeedReadServiceTest.xml
+- Advanced For-You ranker integration: https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/backend/surefire-xml/TEST-com.group7.backend.integration.AdvancedForYouFeedIntegrationTest.xml
+- Mentor scoring pipeline: https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/backend/surefire-xml/TEST-com.group7.backend.service.ranking.MentorScoringPipelineTest.xml
+- Neo4j follow-graph integration: https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/backend/surefire-xml/TEST-com.group7.backend.repository.graph.FollowGraphRepositoryIntegrationTest.xml
+- Meeting service: https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/backend/surefire-xml/TEST-com.group7.backend.service.MeetingServiceTest.xml
+- Task service: https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/backend/surefire-xml/TEST-com.group7.backend.service.TaskServiceTest.xml
+- Ban service: https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/backend/surefire-xml/TEST-com.group7.backend.service.BanServiceTest.xml
+
+To pull the complete 240-XML set in one go:
+
+```bash
+git clone https://github.com/bounswe/bounswe2026group7.wiki.git wiki && ls wiki/reports/final-milestone/backend/surefire-xml/
+```
 
 #### New Test Evidence
 
