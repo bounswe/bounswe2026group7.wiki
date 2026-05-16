@@ -87,7 +87,7 @@
 | Övgü Su Afşar | Mobile | _[Summary]_ | _[Links]_ |
 | Halis Tunay Aslan | _[Subgroup]_ | _[Summary]_ | _[Links]_ |
 | Muhammet Sami Çakmak | Web | Shared-goal flow, follow UI, feed interactions, profile fixes, seed data, notification UI, mentor capacity, dynamic dropdown | [PR #481](https://github.com/bounswe/bounswe2026group7/pull/481), [PR #505](https://github.com/bounswe/bounswe2026group7/pull/505), [PR #457](https://github.com/bounswe/bounswe2026group7/pull/457) |
-| Beratcan Doğan | Backend | _[Summary]_ | _[Links]_ |
+| Beratcan Doğan | Backend | Mentorship lifecycle (cancellation, extend/end, auto-completion, ratings), admin ban/messaging, temporary ban system, FCM push notifications, follow recommendations, spam-bot defences, E2E test suite, production deployment | [PR #439](https://github.com/bounswe/bounswe2026group7/pull/439), [PR #449](https://github.com/bounswe/bounswe2026group7/pull/449), [PR #443](https://github.com/bounswe/bounswe2026group7/pull/443) |
 | İbrahim Kayan | Backend | Meeting scheduling, task assignment, milestones, reminders, mentorship timeline preservation, author-based feed posts | [PR #352](https://github.com/bounswe/bounswe2026group7/pull/352), [PR #370](https://github.com/bounswe/bounswe2026group7/pull/370), [PR #491](https://github.com/bounswe/bounswe2026group7/pull/491) |
 | Burak Ögüt | Mobile | Social feed (reposts, bookmarks, comment likes, STOMP, image attachments, edit history), blog screen, mentorship timeline, ban handling | [PR #587](https://github.com/bounswe/bounswe2026group7/pull/587), [PR #526](https://github.com/bounswe/bounswe2026group7/pull/526), [PR #502](https://github.com/bounswe/bounswe2026group7/pull/502) |
 | Mehmet Bora Sarıoğlu | Backend | _[Summary]_ | _[Links]_ |
