@@ -806,12 +806,16 @@ The Final Milestone codebase adopts ten open standards spanning W3C, IETF, UNESC
 
 All reports live in the wiki repo at `reports/final-milestone/` (the README mirroring the headline summary is [reports/final-milestone/README.md](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/README.md), or clone via `git clone https://github.com/bounswe/bounswe2026group7.wiki.git` to browse the whole tree). Headline counts:
 
-| Layer | Runner | Total | Passing | Failing | JUnit XML |
-|---|---|---|---|---|---|
-| **Backend** | Maven Surefire 3.5.3 | **2,442** | **2,442** | 0 (1 flake auto-recovered by `surefire.rerunFailingTestsCount=2`) | 240 per-class XMLs — see “Direct JUnit XML downloads” below |
-| **Web (unit)** | Vitest 4.1 | **84** | **84** | 0 | [vitest-junit.xml](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/web/vitest-junit.xml) |
-| **Web (E2E)** | Playwright 1.55 × chromium / firefox / webkit | 69 | 37 | 3 same rate-limit flake × 3 browsers (29 known-blocked `test.fixme`) | [playwright-junit.xml](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/web/playwright-junit.xml) |
-| **Mobile** | Jest 29 + `jest-expo` | 29 | 18 | 11 known regressions (session-token mock drift after the `useProtectedSession` refactor; tracked as TODO for the mobile team) | [jest-junit.xml](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/mobile/jest-junit.xml) |
+Per the report rubric, every layer is published in both **JUnit XML** (machine-readable) and **HTML** (human-readable) form. Both formats live in the wiki repo and are linked directly from this section.
+
+| Layer | Runner | Total | Passing | Failing | JUnit XML | HTML report |
+|---|---|---|---|---|---|---|
+| **Backend** | Maven Surefire 3.5.3 (`mvn surefire-report:report-only`) | **2,442** | **2,442** | 0 (1 flake auto-recovered by `surefire.rerunFailingTestsCount=2`) | 240 per-class XMLs — see "Direct JUnit XML downloads" below | [surefire.html](https://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/backend/surefire.html) ([raw](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/backend/surefire.html)) |
+| **Web (unit)** | Vitest 4.1 (`xunit-viewer`-rendered HTML) | **84** | **84** | 0 | [vitest-junit.xml](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/web/vitest-junit.xml) | [vitest-report.html](https://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/web/vitest-report.html) ([raw](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/web/vitest-report.html)) |
+| **Web (E2E)** | Playwright 1.55 × chromium / firefox / webkit | 69 | 37 local · 46 CI ([Run 25793439063](https://github.com/bounswe/bounswe2026group7/actions/runs/25793439063)) | 3 same rate-limit flake × 3 browsers locally · 0 on CI · 29 / 23 known-blocked `test.fixme` | [playwright-junit.xml](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/web/playwright-junit.xml) | [playwright-html/index.html](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/web/playwright-html/index.html) (multi-file — `git clone` the wiki then open locally, or `npx playwright show-report reports/final-milestone/web/playwright-html`) |
+| **Mobile** | Jest 29 + `jest-expo` + `jest-html-reporters` | 29 | 18 | 11 known regressions (session-token mock drift after the `useProtectedSession` refactor; tracked as TODO for the mobile team) | [jest-junit.xml](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/mobile/jest-junit.xml) | [jest-html.html](https://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/mobile/jest-html.html) ([raw](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/mobile/jest-html.html)) |
+
+> Note on HTML rendering: GitHub serves raw `.html` files with `Content-Type: text/plain` (so a direct raw link shows source instead of rendering). The first link in each "HTML report" cell goes through [htmlpreview.github.io](https://htmlpreview.github.io/) which rewrites the response type so the report renders inline. The `(raw)` link is the unprocessed file if you'd rather download it. For the Playwright report (multi-file with embedded traces), htmlpreview can't follow relative subfolder fetches, so the canonical way to view it is to clone the wiki and run `npx playwright show-report` against the local folder.
 
 #### Direct JUnit XML downloads
 
@@ -838,6 +842,29 @@ To pull the complete 240-XML set in one go:
 
 ```bash
 git clone https://github.com/bounswe/bounswe2026group7.wiki.git wiki && ls wiki/reports/final-milestone/backend/surefire-xml/
+```
+
+#### Direct HTML report downloads
+
+The same HTML reports linked from the headline table, gathered in one place:
+
+| Layer | Renderer link (htmlpreview) | Raw file |
+|---|---|---|
+| Backend (Surefire) | [view rendered](https://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/backend/surefire.html) | [surefire.html](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/backend/surefire.html) (730 KB) |
+| Web — Vitest | [view rendered](https://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/web/vitest-report.html) | [vitest-report.html](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/web/vitest-report.html) (2.3 MB) |
+| Web — Playwright | multi-file — see note below | [playwright-html/index.html](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/web/playwright-html/index.html) (entry point of the folder) |
+| Mobile (Jest) | [view rendered](https://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/mobile/jest-html.html) | [jest-html.html](https://raw.githubusercontent.com/wiki/bounswe/bounswe2026group7/reports/final-milestone/mobile/jest-html.html) (3 KB) |
+
+For the Playwright report (the only multi-file one — the folder includes `data/` and `trace/` subdirectories with per-spec trace bundles), clone the wiki and open it locally:
+
+```bash
+git clone https://github.com/bounswe/bounswe2026group7.wiki.git wiki
+cd wiki/reports/final-milestone/web
+# Either open index.html directly in a browser:
+open playwright-html/index.html        # macOS
+xdg-open playwright-html/index.html    # Linux
+# …or use Playwright's built-in server if you have it installed (resolves trace links correctly):
+npx playwright show-report playwright-html
 ```
 
 #### New Test Evidence
