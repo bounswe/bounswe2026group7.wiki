@@ -1578,7 +1578,7 @@ All reports are attached to this wiki at [`reports/final-milestone/`](https://gi
 
 6. **AI Transparency & Documentation:**
 
-   - **Tool summary:** Claude (Anthropic) used in a four-step workflow: (1) ask Claude to draft an implementation plan for the issue; (2) review the plan personally and push back on any assumptions or scope drift; (3) have Claude write the code against the agreed plan; (4) review the generated code line-by-line before merging, then perform manual `curl`-based smoke testing against the running backend myself to confirm the actual HTTP request / response shapes match what the implementation claimed.
+   - **Tool summary:** Claude (Anthropic) used in a four-step workflow: (1) ask Claude to draft an implementation plan for the issue; (2) review the plan personally and push back on any assumptions or scope drift; (3) have Claude write the code against the agreed plan; (4) review the generated code line-by-line before merging, then perform manual `curl`-based smoke testing against the running backend myself to confirm the actual HTTP request / response shapes match what the implementation claimed. Unfortunaltely I don't have a ai logs myself.
 
 7. **Individual Testing Efforts:**
 
