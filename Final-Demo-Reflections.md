@@ -19,7 +19,6 @@ Below are the reflections the team agreed on afterwards.
 
 ## What went well
 
-- **The product itself was demo-able.** Every feature the team showed worked on the live deployment. No on-stage crashes, no failed network calls visible to the audience, no broken state requiring a refresh-and-retry.
 - **Cross-platform parity was visible.** Burak's mobile walkthrough of the feed, matching, and profile flows mirrored what the web client did, and the instructor could see at a glance that the team shipped both clients rather than just one.
 - **The high-level questions were handled cleanly.** When the instructor asked about the progress timeline, the recommendation logic, and the social-feed interaction model, the team gave coherent answers that traced from the user-visible behaviour down to the architectural choice (timeline as a unified aggregate of meetings + milestones + tasks; recommendation as a layered ranker; feed interactions as event-driven with AFTER_COMMIT fanout). No hand-waving.
 - **The feedback we received was specific.** "The social feed and messaging are appreciated", "the Explore tab could have been demonstrated more clearly", "the recommendation idea is acceptable" — these are concrete, actionable signals rather than a generic verdict.
@@ -33,6 +32,7 @@ Below are the reflections the team agreed on afterwards.
 - **We did not role-play the demo in advance.** A single end-to-end dry-run with one person playing the instructor's role — asking the obvious questions, watching the clock, flagging features that ran long — would have caught both the time over-run and the features that ended up not getting shown. We have done this in earlier milestones and it helps; we skipped it this time and it cost us.
 - **The demo exceeded the planned time limit.** This is the surface symptom of the three points above. The over-run reduced the impact of the features we did show (the audience was visibly losing attention by the end) and meant that several shipped features had no opportunity to be presented.
 - **Several shipped features were left out of the live presentation.** Admin panel, banning / moderation flows, end-mentorship flow, full task-assignment loop, file attachments. These are real features that exist on the deployed system. The screenshot evidence is preserved in §4.4 of the Final Milestone Report so the work is not lost, but a live demo where the customer can see those flows working in context is more valuable than a still image after the fact.
+- **Several shown features were not ready .** Several features had minimal testing and did were not ready for the presenation.
 
 ---
 
@@ -45,6 +45,8 @@ The five points above collapse into three lessons we want to carry forward:
 2. **Role-play and rehearse end-to-end before the customer sees it.** The earlier-milestone discipline of doing a full dry-run with one teammate playing the instructor's role caught problems we then never saw in front of the actual customer. We dropped that discipline for the Final Milestone and the consequences were visible. The takeaway is mechanical: at every future demo, no matter how stable the product, the team runs the entire scenario end-to-end at least once with someone playing the audience role and someone watching the clock.
 
 3. **Constant communication and constant feedback are how a team avoids on-stage surprises.** The late scenario revision, the lack of a shared understanding of the revised flow, and the late discovery that we were running long are all consequences of decisions being made by individuals rather than by the team. Specifically: if the scenario changes, the *whole team* needs to know within the same day, not the same hour; if a feature is at risk of being cut from the demo, the *whole team* needs to know in time to rearrange the order; if we're running long, the presenter needs to know *in the moment*, not after. This is fundamentally a process discipline problem, not a product problem, and it requires deliberate practice: short daily stand-ups close to a demo, a shared scenario document the whole team reads, and a designated time-keeper during the demo itself.
+
+4. Planning the implementation and being on the same page during the implementation stage is very important. We needed more continous and rigirous communication and everyone had to do work more regularly not close to th edeadline making the demo prep impossible and shipping features prematurely was the result.
 
 > See the published course schedule "CMPE 354 Milestones with Customer Demos — 2026 Fall" for context: the customer-demo format is the same one we used for Lab 7 (MVP demo) and the Final Milestone demo. Earlier in the term we had clean dry-runs and rehearsals; we know the format and we know what works. The Final Milestone demo's shortfall was a process regression, not a structural mismatch with the course format.
 
@@ -63,4 +65,4 @@ The five points above collapse into three lessons we want to carry forward:
 
 ## What the team takes forward
 
-The Final Milestone demo was a presentation problem, not a product problem, and the team agrees that the lessons are about process discipline: planning the demo, communicating about the demo, rehearsing the demo, and watching the clock during the demo. The product itself — the social feed, the recommendation surface, the mentorship lifecycle, the messaging surface, the admin panel, the deployment story — is solid, deployed, and demonstrable end-to-end. The job for any future presentation is to give that product the structured stage time it deserves.
+We need more planning and communication in general. We needed to evalutate the capabilities and the time people could spend on the project better.
