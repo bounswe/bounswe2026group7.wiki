@@ -1304,8 +1304,7 @@ All reports are attached to this wiki at [`reports/final-milestone/`](https://gi
 
 6. **AI Transparency & Documentation:**
 
-   - **Tool summary:** Claude (Anthropic) used for diff-level refactor suggestions, integration-test scaffolding (Testcontainers fixtures), and reviewing ranker scoring math; ChatGPT used early in the milestone for brainstorming the LLM-explanation prompt template and the bandit listener's posterior-update arithmetic.
-   - **Prompts:** [Prompts log](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Sarioglu)
+   - **Tool summary:** Claude (Anthropic) used in a four-step workflow: (1) ask Claude to draft an implementation plan for the issue; (2) review the plan personally and push back on any assumptions or scope drift; (3) have Claude write the code against the agreed plan; (4) review the generated code line-by-line before merging, then perform manual `curl`-based smoke testing against the running backend myself to confirm the actual HTTP request / response shapes match what the implementation claimed.
 
 7. **Individual Testing Efforts:**
 
