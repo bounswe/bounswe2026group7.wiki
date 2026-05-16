@@ -65,7 +65,7 @@
 
 ---
 
-## Customer Milestone
+## Final Milestone
 
 ### Bug: JWT NullPointerException Risk (#271)
 
