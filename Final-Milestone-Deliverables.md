@@ -92,7 +92,7 @@
 | Beratcan Doğan | Backend | Mentorship lifecycle (cancellation, extend/end, auto-completion, ratings), admin ban/messaging, temporary ban system, FCM push notifications, follow recommendations, spam-bot defences, E2E test suite, production deployment | [PR #439](https://github.com/bounswe/bounswe2026group7/pull/439), [PR #449](https://github.com/bounswe/bounswe2026group7/pull/449), [PR #443](https://github.com/bounswe/bounswe2026group7/pull/443) |
 | İbrahim Kayan | Backend | Meeting scheduling, task assignment, milestones, reminders, mentorship timeline preservation, author-based feed posts | [PR #352](https://github.com/bounswe/bounswe2026group7/pull/352), [PR #370](https://github.com/bounswe/bounswe2026group7/pull/370), [PR #491](https://github.com/bounswe/bounswe2026group7/pull/491) |
 | Burak Ögüt | Mobile | Social feed (reposts, bookmarks, comment likes, STOMP, image attachments, edit history), blog screen, mentorship timeline, ban handling | [PR #587](https://github.com/bounswe/bounswe2026group7/pull/587), [PR #526](https://github.com/bounswe/bounswe2026group7/pull/526), [PR #502](https://github.com/bounswe/bounswe2026group7/pull/502) |
-| Mehmet Bora Sarıoğlu | Backend (lead) & DevOps | Backend lead and project coordinator during the Final Milestone. Planned and represented the team in instructor / TA meetings that defined project scope, requirements, and acceptance bar; drove the project's planning and organisation across the lab cycle (sprint structuring, issue grooming, milestone freeze, demo runbook). On the implementation side, owned the social feed end-to-end (posts, comments, likes, comment-likes, bookmarks, reposts, shares, trending hashtags, edit history, soft-delete + restore, keyword mute, image attachments, AS 2.0 / JSON-LD), the three advanced recommendation rankers (For-You feed with Thompson-sampling bandit, Neo4j-backed follow recommendations with Personalized PageRank, mentor matching with LLM-grounded explanations), the polymorphic reporting + admin moderation lifecycle ([#135](https://github.com/bounswe/bounswe2026group7/issues/135)), the mentorship history filter, rating endpoints, and profile-visibility masking. Authored the reproducible demo-seed snapshot pipeline and stood up the production Neo4j compose with the baked-in GDS plugin. Performed the deployment + dry-run for the Final Milestone presentation. Authored the §4.3 API-endpoint scenarios and authored / stabilised the Playwright acceptance specs AT-02, AT-04, AT-05, AT-07, AT-17–22. **Cross-layer review and discussion:** submitted formal pull-request reviews on [#597](https://github.com/bounswe/bounswe2026group7/pull/597), [#479](https://github.com/bounswe/bounswe2026group7/pull/479), [#325](https://github.com/bounswe/bounswe2026group7/pull/325), [#214](https://github.com/bounswe/bounswe2026group7/pull/214), and [#173](https://github.com/bounswe/bounswe2026group7/pull/173) (Beratcan Doğan); engaged in PR-thread discussion on ~35 additional merged PRs across backend ([#475](https://github.com/bounswe/bounswe2026group7/pull/475), [#449](https://github.com/bounswe/bounswe2026group7/pull/449), [#404](https://github.com/bounswe/bounswe2026group7/pull/404), [#380](https://github.com/bounswe/bounswe2026group7/pull/380), [#378](https://github.com/bounswe/bounswe2026group7/pull/378), [#383](https://github.com/bounswe/bounswe2026group7/pull/383), [#377](https://github.com/bounswe/bounswe2026group7/pull/377), [#308](https://github.com/bounswe/bounswe2026group7/pull/308), [#302](https://github.com/bounswe/bounswe2026group7/pull/302)), web ([#600](https://github.com/bounswe/bounswe2026group7/pull/600), [#509](https://github.com/bounswe/bounswe2026group7/pull/509)), mobile ([#526](https://github.com/bounswe/bounswe2026group7/pull/526), [#496](https://github.com/bounswe/bounswe2026group7/pull/496)), and E2E test infrastructure ([#397](https://github.com/bounswe/bounswe2026group7/pull/397), [#394](https://github.com/bounswe/bounswe2026group7/pull/394), [#393](https://github.com/bounswe/bounswe2026group7/pull/393)). | [PR #604](https://github.com/bounswe/bounswe2026group7/pull/604) reproducible demo seed (2026-05-13) · [PR #599](https://github.com/bounswe/bounswe2026group7/pull/599) Neo4j-in-prod compose + AT-04/05/17–22 specs (2026-05-12) · [PR #574](https://github.com/bounswe/bounswe2026group7/pull/574) polymorphic reporting + moderation (2026-05-12) · [PR #579](https://github.com/bounswe/bounswe2026group7/pull/579) server-side profile-visibility masking (2026-05-12) · [PR #500](https://github.com/bounswe/bounswe2026group7/pull/500) feed soft-delete + edit-history + restore + trending (2026-05-12) · [PR #497](https://github.com/bounswe/bounswe2026group7/pull/497) advanced For-You feed ranker (2026-05-12) · [PR #470](https://github.com/bounswe/bounswe2026group7/pull/470) Neo4j follow-graph sync + advanced follow ranker (2026-05-11) — Issues: [#135](https://github.com/bounswe/bounswe2026group7/issues/135), [#437](https://github.com/bounswe/bounswe2026group7/issues/437), [#438](https://github.com/bounswe/bounswe2026group7/issues/438), [#487](https://github.com/bounswe/bounswe2026group7/issues/487), [#424](https://github.com/bounswe/bounswe2026group7/issues/424), [#417](https://github.com/bounswe/bounswe2026group7/issues/417), [#416](https://github.com/bounswe/bounswe2026group7/issues/416) |
+| Mehmet Bora Sarıoğlu | Backend (lead) & DevOps | Backend lead and project coordinator during the Final Milestone. Drove project planning and organisation across the lab cycle, represented the team in instructor and TA meetings, and performed the deployment plus dry-run for the Final Milestone presentation. Owned the implementation of the social feed end-to-end, the three advanced recommendation rankers (For-You feed bandit, Neo4j-backed follow-graph PageRank, mentor matching with LLM-grounded explanations), the polymorphic reporting and admin moderation lifecycle, the mentorship history and rating endpoints, profile-visibility masking, the reproducible demo-seed snapshot pipeline, and the production Neo4j compose. Authored the §4.3 API-endpoint scenarios and authored or stabilised the Playwright acceptance specs AT-02, AT-04, AT-05, AT-07, AT-17–22. Submitted formal pull-request reviews on backend changes and engaged in PR-thread discussion across backend, web, mobile, and E2E test infrastructure. | [PR #604](https://github.com/bounswe/bounswe2026group7/pull/604) reproducible demo seed (2026-05-13) · [PR #599](https://github.com/bounswe/bounswe2026group7/pull/599) Neo4j-in-prod compose + AT-04/05/17–22 specs (2026-05-12) · [PR #574](https://github.com/bounswe/bounswe2026group7/pull/574) polymorphic reporting + moderation (2026-05-12) · [PR #579](https://github.com/bounswe/bounswe2026group7/pull/579) server-side profile-visibility masking (2026-05-12) · [PR #500](https://github.com/bounswe/bounswe2026group7/pull/500) feed soft-delete + edit-history + restore + trending (2026-05-12) · [PR #497](https://github.com/bounswe/bounswe2026group7/pull/497) advanced For-You feed ranker (2026-05-12) · [PR #470](https://github.com/bounswe/bounswe2026group7/pull/470) Neo4j follow-graph sync + advanced follow ranker (2026-05-11) — Issues: [#135](https://github.com/bounswe/bounswe2026group7/issues/135), [#437](https://github.com/bounswe/bounswe2026group7/issues/437), [#438](https://github.com/bounswe/bounswe2026group7/issues/438), [#487](https://github.com/bounswe/bounswe2026group7/issues/487), [#424](https://github.com/bounswe/bounswe2026group7/issues/424), [#417](https://github.com/bounswe/bounswe2026group7/issues/417), [#416](https://github.com/bounswe/bounswe2026group7/issues/416) |
 
 ### 4.2 Status of Requirements
 
@@ -642,17 +642,76 @@ curl -G "https://mymentornet.org/api/feed/search" \
 
 #### Artifacts
 
-- **Frontend Code:** [frontend/src/](https://github.com/bounswe/bounswe2026group7/tree/main/frontend/src)
-- **Mobile Code:** [mobile-app/app/](https://github.com/bounswe/bounswe2026group7/tree/main/mobile-app/app)
-- **Screenshots** (new or significantly modified UIs since MVP):
-  - <img width="220" src="https://github.com/user-attachments/assets/7b0fd00c-379c-4f5b-956c-354a93481438" alt="Social feed" /> — Social feed with reposts, bookmarks, comment likes (mobile)
-  - _[Screenshot link]_ — Real-time feed STOMP pill and new-posts indicator (web)
-  - <img width="220" src="https://github.com/user-attachments/assets/6207d1b3-e861-4666-916d-30101aeee5e7" alt="AI mentor match" /> — AI mentor match with explanation and factor chips (mobile)
-  - _[Screenshot link]_ — Admin console: user moderation and report queue (web)
-  - <img width="220" src="https://github.com/user-attachments/assets/e9ccdb9a-effe-4f65-8615-f70bc7aac488" alt="User profile and report" /> — User profile with report flow (mobile)
-  - <img width="220" src="https://github.com/user-attachments/assets/c5ba8e0f-e690-49b6-adbe-c15a51d8dd28" alt="Meetings and sessions" /> — Meetings & sessions with join link (mobile)
-  - <img width="220" src="https://github.com/user-attachments/assets/92f3154a-cde2-4cc8-958a-22c938334cc6" alt="Mentorship chat" /> — Mentorship chat with shared post attachments (mobile)
-  - <img width="220" src="https://github.com/user-attachments/assets/89aa65d9-393f-489d-afb8-eb1154b54b7e" alt="Mentor profile editor" /> — Mentor profile editor: skills, interests, location, capacity (mobile)
+- **Web Frontend code:** [`frontend/src/`](https://github.com/bounswe/bounswe2026group7/tree/main/frontend/src)
+- **Mobile Frontend code:** [`mobile-app/app/`](https://github.com/bounswe/bounswe2026group7/tree/main/mobile-app/app)
+
+#### Screenshots — Web
+
+##### Discovery — Find a Mentor / Top-5 ranked matches
+
+Mentor-discovery surface as seen by a mentee. The first screen shows the full mentor catalogue with filter sidebar (availability days, mentorship duration, minimum match-score) and category tabs (All / Backend / Mobile / AI-ML / DevOps / Frontend / Data). The second shows the "Top 5 matches" view with each mentor card carrying a match-score badge, factor chips (e.g. "Strong content match", "Same major", "X km away"), and `Send Request` / `View Profile` actions. This is the user-visible output of the mentor-matching ranker described in §4.2 row 1.1.2.1.
+
+![Find a Mentor — browse](images/final-milestone/web-04-find-a-mentor-browse.png)
+![Find a Mentor — top 5 matches](images/final-milestone/web-05-find-a-mentor-top5.png)
+
+##### Social Feed — composer / feed view / bookmarks
+
+Three angles on the social-feed surface: the post composer with an `Add image` attachment button and hashtag-typing (e.g. `#myfirstpost`); the For-You feed showing a post card with image attachment, interaction counters and hashtag chips; and the Bookmarks page (`Posts you saved for later`) where saved posts retain their full interaction-counter row.
+
+![Feed — post composer](images/final-milestone/web-03-feed-composer.png)
+![Feed — For-You with post](images/final-milestone/web-02-feed-foryou-post.png)
+![Bookmarks page](images/final-milestone/web-06-bookmarks.png)
+
+##### Mentee Profile Editor
+
+Post-MVP profile-editor surface for the mentee: full-name + interests chips (with ESCO / Wikidata URIs persisted server-side), free-text background + goals, taxonomy-tagged skills, ISCED-F major, and the hybrid "Use current location" toggle for location entry. Privacy footnote on the location field is part of the WCAG 2.1 compliance described in §4.5.
+
+![Mentee profile editor](images/final-milestone/web-01-mentee-profile-editor.png)
+
+##### Active Mentorship — Detail, Milestones, Schedule, Tasks, Extend, Availability, Dashboard
+
+The mentor-side active-mentorship surface, end-to-end. First: the dashboard with active-mentees / capacity / available-slots / pending-requests headline counts. Second: the mentorship detail page with the shared-goal banner, mentorship-progress timeline (with `Today` marker and milestone chips), and the `3/5 tasks · 1/5 milestones · 27 meetings` rollup. Then the per-tab views: Milestones (status badges, overdue surfacing, `+ Add milestone`), Schedule (confirmed and pending meetings with reschedule / cancel actions), Tasks (Pending / Awaiting Feedback / Completed three-column layout). The `Extend mentorship` modal shows the duration-extension flow with calculated new end date. The `Edit Availability` page shows the weekly-grid editor where adjacent cells merge into one time range on save.
+
+![Mentor dashboard](images/final-milestone/web-14-mentor-dashboard.png)
+![Active mentorship detail — mentor view](images/final-milestone/web-08-mentorship-detail-mentor.png)
+![Mentorship milestones](images/final-milestone/web-09-mentorship-milestones.png)
+![Mentorship schedule](images/final-milestone/web-10-mentorship-schedule.png)
+![Mentorship tasks](images/final-milestone/web-11-mentorship-tasks.png)
+![Extend mentorship modal](images/final-milestone/web-12-mentorship-extend-modal.png)
+![Mentor availability editor](images/final-milestone/web-13-mentor-availability.png)
+
+##### Messaging — Mentorship Chat
+
+In-app mentorship chat between mentor and mentee with read-receipt timestamps and an attachment paperclip in the composer (used for chat file shares). Real-time delivery is via STOMP fanout on `/topic/conversation/{id}` (see §5 of the Final Milestone Report).
+
+![Mentorship chat](images/final-milestone/web-07-mentorship-chat.png)
+
+##### Reporting — User-facing Report Modal
+
+Free-text report modal opened from another user's public profile. Problem category dropdown (e.g. "Inappropriate behavior") and a 1000-character description textarea. Submits to `POST /api/reports` with `targetType=USER`.
+
+![Report user modal](images/final-milestone/web-19-report-user-modal.png)
+
+##### Admin Console — Users / Reports / Messages / Ban modal
+
+Admin-only `/admin` surface (the side-nav shows the `Admin` entry only for admin users). The Users tab lists all platform users with per-row `Ban` action (the second screenshot shows the modal: required reason textarea + duration-in-hours field, default 168 hours = 7 days). The Reports tab is the moderation queue with status filter and the three-state-machine transitions (`Mark Under Review / Resolve / Dismiss`) on each report card. The Messages tab is the admin-direct + admin-broadcast surface.
+
+![Admin Console — Users](images/final-milestone/web-15-admin-users.png)
+![Admin Console — Ban user modal](images/final-milestone/web-16-admin-ban-modal.png)
+![Admin Console — Reports queue](images/final-milestone/web-17-admin-reports.png)
+![Admin Console — Messages](images/final-milestone/web-18-admin-messages.png)
+
+#### Screenshots — Mobile
+
+The mobile client mirrors the major surfaces shown above. The six screenshots below were captured by Burak Ögüt during mobile-final QA and originally attached to [issue #418](https://github.com/bounswe/bounswe2026group7/issues/418).
+
+- <img width="220" src="https://github.com/user-attachments/assets/7b0fd00c-379c-4f5b-956c-354a93481438" alt="Social feed" /> — Social feed with reposts, bookmarks, comment likes (mobile)
+- <img width="220" src="https://github.com/user-attachments/assets/6207d1b3-e861-4666-916d-30101aeee5e7" alt="AI mentor match" /> — AI mentor match with explanation and factor chips (mobile)
+- <img width="220" src="https://github.com/user-attachments/assets/e9ccdb9a-effe-4f65-8615-f70bc7aac488" alt="User profile and report" /> — User profile with report flow (mobile)
+- <img width="220" src="https://github.com/user-attachments/assets/c5ba8e0f-e690-49b6-adbe-c15a51d8dd28" alt="Meetings and sessions" /> — Meetings & sessions with join link (mobile)
+- <img width="220" src="https://github.com/user-attachments/assets/92f3154a-cde2-4cc8-958a-22c938334cc6" alt="Mentorship chat" /> — Mentorship chat with shared post attachments (mobile)
+- <img width="220" src="https://github.com/user-attachments/assets/89aa65d9-393f-489d-afb8-eb1154b54b7e" alt="Mentor profile editor" /> — Mentor profile editor: skills, interests, location, capacity (mobile)
+
 
 ### 4.5 Utilised Standards
 
