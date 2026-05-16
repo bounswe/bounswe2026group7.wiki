@@ -1068,17 +1068,134 @@ git clone https://github.com/bounswe/bounswe2026group7.wiki.git wiki && ls wiki/
 
 ### Övgü Su Afşar (Mobile)
 
-1. **Responsibilities:** _to be filled_
-2. **Main Contributions:** _to be filled_
-3. **Significant Issues (Top 3 per category):**
-   - **Code-Related:** _to be filled_
-   - **Non-Code-Related:** _to be filled_
-4. **Pull Requests:** _to be filled_
+1. **Responsibilities:**
+
+   I worked as the second mobile developer (alongside Burak Ögüt) on the React Native / Expo mobile client across all milestones, co-owning the codebase and integrating screens with the production backend. My responsibilities included implementing user-facing mobile features, refining mobile UX after demo feedback, ensuring web–mobile parity on shared flows (auth recovery, messaging, social feed, mentorship lifecycle), establishing the mobile testing baseline, and running a mobile accessibility audit pass.
+
+   I also coordinated with Burak on shared mobile work — co-authoring the initial app bootstrap, push-notification setup, shared-goals/milestones flow, and the social-feed-tabs implementation — and self-merged a small number of PRs into `dev`/`main` when Burak was unavailable for review (PR #165 login + CI fixes, PR #368 chat attachments, PR #369 mentor-to-mentor messaging).
+
+2. **Main Contributions:**
+
+   **Mobile auth & session:**
+   - Auth recovery + email verification parity with web ([PR #306](https://github.com/bounswe/bounswe2026group7/pull/306)) — issue [#303](https://github.com/bounswe/bounswe2026group7/issues/303): forgot/reset password and email-verification screens brought to feature-parity with the web client.
+   - Mobile login screen fixes + CI repair ([PR #165](https://github.com/bounswe/bounswe2026group7/pull/165)).
+   - Auth session storage ordering fix ([PR #442](https://github.com/bounswe/bounswe2026group7/pull/442)) — resolved non-atomic SecureStore writes.
+   - Banned-user login response handling ([PR #577](https://github.com/bounswe/bounswe2026group7/pull/577)).
+
+   **Mobile messaging & chat:**
+   - Chat attachment support ([PR #368](https://github.com/bounswe/bounswe2026group7/pull/368)) — issue [#256](https://github.com/bounswe/bounswe2026group7/issues/256).
+   - Mentor-to-mentor messaging on mobile ([PR #369](https://github.com/bounswe/bounswe2026group7/pull/369)).
+   - Unread-state indicator in messaging ([PR #372](https://github.com/bounswe/bounswe2026group7/pull/372), [PR #402](https://github.com/bounswe/bounswe2026group7/pull/402)).
+
+   **Mobile social feed:**
+   - Post creation flow ([PR #396](https://github.com/bounswe/bounswe2026group7/pull/396)) — issue [#361](https://github.com/bounswe/bounswe2026group7/issues/361).
+   - Feed interactions — likes, comments ([PR #398](https://github.com/bounswe/bounswe2026group7/pull/398)) — issue [#362](https://github.com/bounswe/bounswe2026group7/issues/362).
+   - For-You / Following feed tabs ([PR #401](https://github.com/bounswe/bounswe2026group7/pull/401) — co-authored with Burak Ögüt) — issue [#360](https://github.com/bounswe/bounswe2026group7/issues/360).
+
+   **Mobile mentorship UI:**
+   - Mentor availability editor refinement ([PR #307](https://github.com/bounswe/bounswe2026group7/pull/307)) — issue [#141](https://github.com/bounswe/bounswe2026group7/issues/141).
+   - Mentorship progress timeline + meeting-notes screen + UX fixes ([PR #502](https://github.com/bounswe/bounswe2026group7/pull/502)).
+   - Shared goals + milestones flow ([PR #400](https://github.com/bounswe/bounswe2026group7/pull/400) — co-authored with Burak Ögüt) — issue [#260](https://github.com/bounswe/bounswe2026group7/issues/260).
+   - Task detail + feedback flow ([PR #395](https://github.com/bounswe/bounswe2026group7/pull/395)) — issue [#263](https://github.com/bounswe/bounswe2026group7/issues/263).
+   - Explore-screen pagination fix — load all mentors instead of first page only ([PR #496](https://github.com/bounswe/bounswe2026group7/pull/496)).
+
+   **Mobile testing infrastructure:**
+   - Jest setup + initial auth-flow tests ([PR #374](https://github.com/bounswe/bounswe2026group7/pull/374), ~2,773 LOC) — issue [#257](https://github.com/bounswe/bounswe2026group7/issues/257): the foundation the mobile test suite was built on.
+   - Critical-flow tests covering core mobile journeys ([PR #403](https://github.com/bounswe/bounswe2026group7/pull/403)).
+   - Screen-level tests for messages / profile / social-feed surfaces ([PR #444](https://github.com/bounswe/bounswe2026group7/pull/444), ~2,327 LOC) — issue [#318](https://github.com/bounswe/bounswe2026group7/issues/318).
+
+   **Mobile accessibility & polish:**
+   - Mobile accessibility audit ([PR #381](https://github.com/bounswe/bounswe2026group7/pull/381), ~3,011 LOC across components) — issue [#259](https://github.com/bounswe/bounswe2026group7/issues/259): aria/label coverage, focus indicators, OS reduced-motion respect.
+   - Native push notification setup ([PR #399](https://github.com/bounswe/bounswe2026group7/pull/399) — co-authored with Burak Ögüt) — issue [#249](https://github.com/bounswe/bounswe2026group7/issues/249).
+   - Final demo checklist for the mobile track ([PR #382](https://github.com/bounswe/bounswe2026group7/pull/382)) — issue [#269](https://github.com/bounswe/bounswe2026group7/issues/269).
+
+   **Project bootstrap (early):**
+   - Mobile app initialization ([PR #153](https://github.com/bounswe/bounswe2026group7/pull/153) — co-authored with Burak Ögüt).
+   - Stub-app button feature ([PR #69](https://github.com/bounswe/bounswe2026group7/pull/69), March 2026 — very early).
+
+3. **Significant Issues:**
+
+   **Code-related:**
+   - [#141](https://github.com/bounswe/bounswe2026group7/issues/141): Implement mentor availability editing screen — owned end-to-end on mobile, including subsequent UX refinement after demo feedback.
+   - [#259](https://github.com/bounswe/bounswe2026group7/issues/259): Mobile Accessibility Audit and Improvements — ~3,011-LOC pass across components adding `accessibilityLabel`, focus indicators, and reduced-motion respect.
+   - [#257](https://github.com/bounswe/bounswe2026group7/issues/257) / [#318](https://github.com/bounswe/bounswe2026group7/issues/318): Mobile testing infrastructure — Jest scaffolding, critical-flow tests, and screen-level tests across messages / profile / social-feed.
+
+   **Non-code-related:**
+   - [#305](https://github.com/bounswe/bounswe2026group7/issues/305): Frontend–Mobile Feature Parity Tracker — contributed the mobile-side parity audit.
+   - [#331](https://github.com/bounswe/bounswe2026group7/issues/331): Final Demo Plan — covered mobile-side demo readiness via [#269](https://github.com/bounswe/bounswe2026group7/issues/269) (mobile final-demo polish + end-to-end flow validation).
+   - [#424](https://github.com/bounswe/bounswe2026group7/issues/424): Final Milestone Deliverables Report — mobile-track sign-off and submission items.
+
+4. **Pull Requests:**
+
+   **Authored / Implemented (selected from ~18 confirmed-authored merged PRs)**
+   - [PR #69](https://github.com/bounswe/bounswe2026group7/pull/69): Stub-app button feature (early March 2026).
+   - [PR #153](https://github.com/bounswe/bounswe2026group7/pull/153): Mobile app initialization (co-authored with Burak Ögüt).
+   - [PR #165](https://github.com/bounswe/bounswe2026group7/pull/165): Mobile login screen + CI fixes.
+   - [PR #306](https://github.com/bounswe/bounswe2026group7/pull/306): Mobile auth recovery + email-verification parity (~1,064 LOC).
+   - [PR #307](https://github.com/bounswe/bounswe2026group7/pull/307): Mentor availability editor refinement.
+   - [PR #368](https://github.com/bounswe/bounswe2026group7/pull/368): Mobile chat attachment support.
+   - [PR #369](https://github.com/bounswe/bounswe2026group7/pull/369): Mentor-to-mentor messaging on mobile.
+   - [PR #372](https://github.com/bounswe/bounswe2026group7/pull/372): Unread state in mobile messaging.
+   - [PR #374](https://github.com/bounswe/bounswe2026group7/pull/374): Mobile Jest testing setup + auth-flow tests (~2,773 LOC).
+   - [PR #381](https://github.com/bounswe/bounswe2026group7/pull/381): Mobile accessibility audit (~3,011 LOC).
+   - [PR #382](https://github.com/bounswe/bounswe2026group7/pull/382): Mobile final-demo checklist.
+   - [PR #395](https://github.com/bounswe/bounswe2026group7/pull/395): Mobile task detail + feedback flow.
+   - [PR #396](https://github.com/bounswe/bounswe2026group7/pull/396): Mobile social feed post creation.
+   - [PR #398](https://github.com/bounswe/bounswe2026group7/pull/398): Mobile social feed interactions (likes, comments).
+   - [PR #402](https://github.com/bounswe/bounswe2026group7/pull/402): Show unread state in mobile messaging.
+   - [PR #403](https://github.com/bounswe/bounswe2026group7/pull/403): Mobile critical-flow tests.
+   - [PR #442](https://github.com/bounswe/bounswe2026group7/pull/442): Mobile auth-session storage fix.
+   - [PR #444](https://github.com/bounswe/bounswe2026group7/pull/444): Mobile screen tests — messages / profile / feed (~2,327 LOC).
+   - [PR #496](https://github.com/bounswe/bounswe2026group7/pull/496): Load all mentors on Explore instead of first page only.
+   - [PR #502](https://github.com/bounswe/bounswe2026group7/pull/502): Mentorship progress timeline + meeting notes + UX fixes (~601 LOC).
+   - [PR #577](https://github.com/bounswe/bounswe2026group7/pull/577): Mobile banned-user login response handling.
+
+   **Co-authored (with Burak Ögüt)**
+   - [PR #399](https://github.com/bounswe/bounswe2026group7/pull/399): Mobile native push notification setup.
+   - [PR #400](https://github.com/bounswe/bounswe2026group7/pull/400): Mobile shared goals + milestones flow.
+   - [PR #401](https://github.com/bounswe/bounswe2026group7/pull/401): Mobile social feed tabs (For-You / Following).
+
+   **Self-merged into `dev`/`main`**
+   - [PR #165](https://github.com/bounswe/bounswe2026group7/pull/165), [PR #368](https://github.com/bounswe/bounswe2026group7/pull/368), [PR #369](https://github.com/bounswe/bounswe2026group7/pull/369).
+
 5. **AI Transparency & Documentation:**
-   - **Tool summary:** _to be filled_
+
+   - **Tool summary:** _Övgü to fill — AI tools used_
    - **Prompts:** [Prompts log](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Afsar)
-6. **Individual Testing Efforts:** _to be filled_
-7. **Additional Information:** _to be filled_
+
+6. **Individual Testing Efforts:**
+
+   Set up the mobile Jest testing infrastructure ([PR #374](https://github.com/bounswe/bounswe2026group7/pull/374), ~2,773 LOC) — the foundation the mobile test suite is built on (`mobile-app/__tests__/`). Subsequent test PRs added critical-flow coverage and screen-level tests across the mobile surface.
+
+   Key coverage areas:
+   - Auth flow tests (initial coverage in PR #374; `mobile-app/__tests__/login.test.tsx`).
+   - Critical-flow tests covering core mobile journeys ([PR #403](https://github.com/bounswe/bounswe2026group7/pull/403)).
+   - Screen-level tests for messages / profile / social-feed ([PR #444](https://github.com/bounswe/bounswe2026group7/pull/444), ~2,327 LOC).
+   - Connection-profile screen tests (commit `5995661`).
+   - Plus manual mobile-device verification across iOS / Android development builds before each PR.
+
+7. **Additional Information:**
+
+   In addition to feature implementation, contributed:
+   - **Mobile testing baseline** — the Jest infrastructure that the mobile track's test reports build on.
+   - **Mobile accessibility audit** — ~3,011-LOC pass across components.
+   - **Final-demo coordination on the mobile side** — mobile final-demo checklist (PR #382, issue #269).
+   - **Web–mobile parity coordination** — contributed to the parity tracker work in issue #305 and auth-recovery parity work in PR #306.
+
+8. **Code Highlights:**
+
+   - **Mobile testing scaffolding** — `mobile-app/__tests__/` Jest setup + initial auth coverage + critical-flow + screen-level test suites ([PR #374](https://github.com/bounswe/bounswe2026group7/pull/374), [PR #403](https://github.com/bounswe/bounswe2026group7/pull/403), [PR #444](https://github.com/bounswe/bounswe2026group7/pull/444)).
+   - **Mentorship progress timeline + meeting-notes screen** — `mobile-app/connection-profile.tsx` + the meeting-notes screen ([PR #502](https://github.com/bounswe/bounswe2026group7/pull/502), ~601 LOC).
+   - **Auth-recovery parity screens** — forgot/reset password + email verification brought to feature-parity with web ([PR #306](https://github.com/bounswe/bounswe2026group7/pull/306), ~1,064 LOC).
+   - **Mobile accessibility audit** — `accessibilityLabel`, focus indicators, reduced-motion respect across components ([PR #381](https://github.com/bounswe/bounswe2026group7/pull/381), ~3,011 LOC).
+   - **Chat attachments + mentor-to-mentor messaging on mobile** ([PR #368](https://github.com/bounswe/bounswe2026group7/pull/368), [PR #369](https://github.com/bounswe/bounswe2026group7/pull/369)).
+   - **Mentor availability editor refinement** — drag-friendly slot editing on the mobile surface ([PR #307](https://github.com/bounswe/bounswe2026group7/pull/307)).
+
+9. **Lessons Learned:**
+
+   Building a mobile app alongside a fast-moving web codebase made parity coordination the daily challenge — backend API shapes shifted weekly during the final-milestone push, and keeping the mobile client in sync without breaking demo flows required disciplined testing and tight communication with the other mobile developer. The early investment in Jest infrastructure (PR #374) paid off later in the milestone when screen-level tests caught regressions during integration.
+
+   The mobile accessibility audit and the final-demo checklist were two pieces of work that didn't ship visible new features but were essential for a polished demo — a reminder that the last mile of a release is often invisible polish rather than new functionality.
 
 ---
 
