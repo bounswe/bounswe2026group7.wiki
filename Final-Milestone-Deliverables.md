@@ -275,14 +275,14 @@ curl -X GET "http://167.71.44.71:8080/api/feed/posts/search\
 - **Frontend Code:** [frontend/src/](https://github.com/bounswe/bounswe2026group7/tree/main/frontend/src)
 - **Mobile Code:** [mobile-app/app/](https://github.com/bounswe/bounswe2026group7/tree/main/mobile-app/app)
 - **Screenshots** (new or significantly modified UIs since MVP):
-  - _[Screenshot link]_ — Social feed with reposts, bookmarks, comment likes (mobile)
+  - <img width="220" src="https://github.com/user-attachments/assets/7b0fd00c-379c-4f5b-956c-354a93481438" alt="Social feed" /> — Social feed with reposts, bookmarks, comment likes (mobile)
   - _[Screenshot link]_ — Real-time feed STOMP pill and new-posts indicator (web)
-  - _[Screenshot link]_ — AI mentor match with explanation and factor chips (web + mobile)
+  - <img width="220" src="https://github.com/user-attachments/assets/6207d1b3-e861-4666-916d-30101aeee5e7" alt="AI mentor match" /> — AI mentor match with explanation and factor chips (mobile)
   - _[Screenshot link]_ — Admin console: user moderation and report queue (web)
-  - _[Screenshot link]_ — Reporting flow: post report modal (mobile)
-  - _[Screenshot link]_ — Mentorship progress timeline and meeting notes (mobile)
-  - _[Screenshot link]_ — Feed image attachment composer (web + mobile)
-  - _[Screenshot link]_ — Who-to-follow suggestions rail (mobile)
+  - <img width="220" src="https://github.com/user-attachments/assets/e9ccdb9a-effe-4f65-8615-f70bc7aac488" alt="User profile and report" /> — User profile with report flow (mobile)
+  - <img width="220" src="https://github.com/user-attachments/assets/c5ba8e0f-e690-49b6-adbe-c15a51d8dd28" alt="Meetings and sessions" /> — Meetings & sessions with join link (mobile)
+  - <img width="220" src="https://github.com/user-attachments/assets/92f3154a-cde2-4cc8-958a-22c938334cc6" alt="Mentorship chat" /> — Mentorship chat with shared post attachments (mobile)
+  - <img width="220" src="https://github.com/user-attachments/assets/89aa65d9-393f-489d-afb8-eb1154b54b7e" alt="Mentor profile editor" /> — Mentor profile editor: skills, interests, location, capacity (mobile)
 
 ### 4.5 Utilised Standards
 
