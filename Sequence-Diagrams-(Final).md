@@ -47,3 +47,27 @@ Optional attachment upload via `AttachmentController.upload` (with per-user-hour
 `ReportController.createReport` validates the target type (`POST` / `USER` / `MENTORSHIP`), enforces the target's existence + visibility, rejects self-reports, prevents duplicates via a Postgres partial-unique-index translation in `ReportService`, and emits a `ReportSubmittedEvent`. The `ReportFanoutListener` (`@Async`, `AFTER_COMMIT`) fans out `REPORT_RECEIVED` notifications to every admin. Admin transitions the report via `AdminReportController.transition` gated by `ReportStatusMachine.assertValid`. Optional follow-up: admin bans the reported user via `AdminController.banUser`.
 
 ![SD-8: Report flow + admin resolve](images/final-milestone/seq-8-report-flow-puml.png)
+
+## 9. Meeting lifecycle: schedule → confirm → reschedule → reminders → auto-cancel
+
+`MeetingController.createMeetings` stores meetings as `PENDING_CONFIRMATION` with a `confirmationDeadline`; the mentee confirms via `POST /confirm` or declines via `POST /decline`. Either party can open a reschedule request which the counterpart approves or rejects through `MeetingService.approveReschedule` (which may auto-flip a still-pending meeting straight to `CONFIRMED`). `MeetingScheduler.run()` (cron `0 */5 * * * *`) sweeps in per-row `REQUIRES_NEW` transactions: it fires 24h / 1h reminders for `CONFIRMED` meetings inside the configured window and auto-expires `PENDING_CONFIRMATION` rows whose deadline has passed, publishing a `MEETING_AUTO_DECLINED` notification.
+
+![SD-9: Meeting lifecycle](images/final-milestone/seq-9-meeting-lifecycle-puml.png)
+
+## 10. End mentorship → audit → notification → mentee rates
+
+`MentorshipService.endMentorship` (mentor only, mentorship must be `ACTIVE`) flips status to `COMPLETED`, writes a `MentorshipAuditLog` row for the `ACTIVE → COMPLETED` transition, and publishes `MENTORSHIP_ENDED`. The mentee can then `POST /api/mentorships/{id}/rating` once; `MentorRatingService.createRating` enforces the gate (mentorship in `COMPLETED` or `CANCELLED`) and idempotency (`existsByMentorshipId` check plus a `UNIQUE(mentorship_id)` backstop translated to 409 `ALREADY_RATED`). Aggregate stars and rating count are computed on profile read via `MentorRatingRepository.aggregateForMentor` — they are not stored on the user row.
+
+![SD-10: End + rate](images/final-milestone/seq-10-end-and-rate-puml.png)
+
+## 11. Task assigned → submitted → reviewed (APPROVED / NEEDS_REVISION cycle)
+
+`TaskService.createTask` gates on `MentorshipPreconditions.requireSharedGoal` (409 `GOAL_REQUIRED` if the shared goal has not been set yet) and saves the task as `PENDING`. The mentee submits via `POST /api/tasks/{id}/submission` (appends a `TaskSubmission` row and flips the task to `SUBMITTED`); the mentor reviews via `PATCH /api/tasks/{id}/feedback` which sets `feedback` / `reviewedAt` / `reviewedBy` on the latest submission and transitions the task to either `COMPLETED` or `REVISION_REQUESTED`. A `REVISION_REQUESTED` task can be re-submitted — submissions are append-only and surfaced in `submittedAt DESC` order. `ReminderNotificationScheduler.processTaskReminders` (cron `0 0/30 * * * *`) emits 24h-before-due reminders for tasks in `PENDING` or `REVISION_REQUESTED`.
+
+![SD-11: Task cycle](images/final-milestone/seq-11-task-cycle-puml.png)
+
+## 12. Follow user → Postgres → AFTER_COMMIT Neo4j sync + push fanout
+
+`FollowService.follow` uses a native `INSERT … ON CONFLICT DO NOTHING` (`FollowRepository.upsertFollow`) so re-follow returns 200 idempotently while a fresh edge returns 201 and publishes a `FollowChangedEvent`. `FollowGraphSyncListener` (`@TransactionalEventListener(AFTER_COMMIT)`) retries `FollowGraphWriter.apply` up to 3 times — failures land in the `FailedGraphSync` outbox swept nightly by `FollowGraphResyncJob`. In parallel, `NotificationEventListener` (`@Async`, `AFTER_COMMIT`, `REQUIRES_NEW`) persists the in-app `NEW_FOLLOWER` row and dispatches FCM push via `FcmPushDeliveryService`, pruning rejected tokens through `UserDeviceRepository.deleteByToken`. The prod Hikari pool was bumped 10 → 20 to keep this second Neo4j transaction from starving the request-path connection.
+
+![SD-12: Follow + Neo4j](images/final-milestone/seq-12-follow-neo4j-puml.png)
