@@ -997,7 +997,6 @@ All reports are attached to this wiki at [`reports/final-milestone/`](https://gi
 5. **AI Transparency & Documentation:**
 
    - **Claude Code (Anthropic):** Used as the primary AI assistant throughout the project for feature planning, multi-file React implementation, API client design, CSS/design-system iteration, PR description drafting, debugging (CORS, STOMP, auth flows), seed-pipeline scripting, and final-milestone documentation. All significant code changes in my final-milestone PRs were developed with Claude Code assistance, with manual verification against the actual API responses and UI behaviour before opening each PR.
-   - **Prompts:** [Prompts log](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Abu-Hilga)
 
 6. **Individual Testing Efforts:**
 
