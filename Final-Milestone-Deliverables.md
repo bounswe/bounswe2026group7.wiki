@@ -20,7 +20,7 @@
 
 - **Final SRS:** _[Link to SRS wiki page]_
 - **Final Design:** _[Link to UML Diagrams wiki page]_
-- **Deployed Web App:** http://167.71.44.71
+- **Deployed Web App:** [https://mymentornet.org](https://mymentornet.org
 - **Mobile Release:** [GitHub Release — final-milestone](https://github.com/bounswe/bounswe2026group7/releases/tag/final-milestone)
 
 ---
