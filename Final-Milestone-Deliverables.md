@@ -292,26 +292,151 @@ curl -X GET "https://api.example.com/search?..." \
 8. **Code Highlights:** _to be filled (recommended; spec extra)_
 9. **Lessons Learned:** _to be filled (recommended; spec extra)_
 
+
 ### Muhammet Sami Çakmak (Web)
 
-1. **Responsibilities:** _to be filled_
-2. **Main Contributions:** _to be filled_
-3. **Significant Issues (Top 3 per category):**
-   - **Code-Related:**
-     - _[Issue #ID]: [brief explanation]_
-   - **Non-Code-Related:**
-     - _[Issue #ID]: [brief explanation]_
+1. **Responsibilities:**
+
+   I worked mainly as a web frontend team member during the final milestone. My responsibilities included implementing and fixing user-facing web features, integrating frontend components with backend APIs, improving profile and mentorship-related pages, debugging web UI issues, preparing demo/test data support, reviewing frontend behavior before PRs, and helping maintain frontend consistency across shared flows.
+
+   My main implementation responsibilities were mentorship shared-goal UI, mentor capacity/profile-related frontend work, mentee profile rendering fixes, profile dropdown and request-button state fixes, follow UI behavior, social feed interaction improvements, notification UI updates, frontend authentication/API header fixes, and demo persona seed support. For these areas, I worked mostly on React components, page-level state management, API service functions, conditional rendering, UI behavior, and integration with backend-provided data.
+
+   I also contributed to frontend quality and integration safety. Before opening or updating PRs, I manually tested affected user flows, checked whether the UI reflected real backend data, verified role-based rendering behavior, and followed PR review feedback. I also helped identify whether reported problems belonged to frontend logic, backend API behavior, routing, stale/static UI state, or integration issues.
+
+   In addition to coding, I contributed to final milestone coordination and documentation. I worked on the web-mobile feature parity tracking effort, final demo planning, final milestone individual contribution documentation, and AI transparency documentation.
+
+
+2. **Main Contributions:**
+
+   - Implemented the frontend shared-goal definition flow for active mentorships, including the CTA card, shared-goal modal, and milestone/progress gating behavior.
+   - Worked on follow-related web UI and user profile/feed behavior, connecting visible frontend state to backend-provided relationship data.
+   - Contributed to synthetic persona/demo seed data generation and improvements so the project had richer and more realistic mentor/mentee demo data.
+   - Implemented mentor capacity setting on the profile page and connected it with mentorship context refresh behavior.
+   - Fixed the blank-page bug that occurred when a mentor opened a mentee profile from incoming mentorship requests.
+   - Fixed dynamic UI state problems such as hardcoded task/session counts in the profile dropdown and a stuck “Request Sent” mentor-profile button.
+   - Improved feed interactions on the web frontend, including optimistic likes, inline comments, and comment-like support.
+   - Implemented or supported notification UI updates for new notification types.
+   - Fixed API authorization/header handling in the frontend service layer.
+   - Added documentation support for web-mobile feature parity tracking and AI transparency.
+
+
+3. **Significant Issues:**
+
+   **Code-related issues:**
+
+   - [#277](https://github.com/bounswe/bounswe2026group7/issues/277): Shared Goal Definition Flow  
+     Implemented the frontend shared-goal definition flow for active mentorships. This included adding a CTA card when an active mentorship had no shared goal, implementing modal-based goal definition/editing, and gating milestone-related UI until a shared goal was defined.
+
+   - [#357](https://github.com/bounswe/bounswe2026group7/issues/357): Follow UI / User Profile Follow Behavior  
+     Worked on the web frontend follow-related UI and user profile/feed behavior. This issue involved connecting follow state to backend data, improving follow/unfollow interactions, and ensuring that profile/feed UI reflected the correct relationship state.
+
+   - [#407](https://github.com/bounswe/bounswe2026group7/issues/407): Synthetic Persona / Demo Seed Data Generation  
+     Worked on persona seed data generation for demo and testing purposes. This included improving the seed data structure, generating more realistic mentor/mentee personas, debugging seed script behavior, and supporting the project with richer test/demo data.
+
+   **Non-code-related issues:**
+
+   - [#305](https://github.com/bounswe/bounswe2026group7/issues/305): Frontend–Mobile Feature Parity Tracker  
+     Contributed to the web/mobile parity tracking effort for the final milestone. This issue helped map user-visible features across web and mobile implementations, identify mismatches, and support final milestone readiness.
+
+   - [#331](https://github.com/bounswe/bounswe2026group7/issues/331): Final Demo Plan  
+     Contributed to final demo planning from the web frontend perspective by checking which frontend flows were demo-ready, identifying UI issues that could affect the demo scenario, and aligning frontend work with the planned presentation flow.
+
+   - [#422](https://github.com/bounswe/bounswe2026group7/issues/422): Final Milestone Report — Individual Contributions  
+     Contributed to the final milestone report by preparing and organizing my individual contribution section, including frontend responsibilities, significant issues, pull requests, testing efforts, and AI transparency documentation.
+
+
 4. **Pull Requests:**
-   - _[PR #ID]: [Description] — [Conflict Resolution if applicable]_
+
+   **Authored / Implemented**
+   - [PR #311](https://github.com/bounswe/bounswe2026group7/pull/311): Fixed navbar profile dropdown stats by synchronizing them with global dashboard state.
+   - [PR #412](https://github.com/bounswe/bounswe2026group7/pull/412): Feature/persona seed demo.
+   - [PR #440](https://github.com/bounswe/bounswe2026group7/pull/440): Fixed blank page on mentee profile view from mentor dashboard.
+   - [PR #451](https://github.com/bounswe/bounswe2026group7/pull/451): Added mentor capacity setting to the profile page.
+   - [PR #457](https://github.com/bounswe/bounswe2026group7/pull/457): Implemented shared goal definition flow and frontend gating.
+   - [PR #459](https://github.com/bounswe/bounswe2026group7/pull/459): Added frontend support for new notification types.
+   - [PR #464](https://github.com/bounswe/bounswe2026group7/pull/464): Added web-mobile feature parity tracker documentation.
+   - [PR #467](https://github.com/bounswe/bounswe2026group7/pull/467): Fixed frontend auth header handling.
+   - [PR #473](https://github.com/bounswe/bounswe2026group7/pull/473): Made profile dropdown counts and mentor request button state dynamic.
+   - [PR #481](https://github.com/bounswe/bounswe2026group7/pull/481): Added optimistic likes and inline comments for the feed.
+   - [PR #505](https://github.com/bounswe/bounswe2026group7/pull/505): Implemented follow UI work for issue #357.
+   - [PR #554](https://github.com/bounswe/bounswe2026group7/pull/554): Implemented comment-like support on the web feed.
+
+   **Reviewed / Merged**
+
+   - [PR #552](https://github.com/bounswe/bounswe2026group7/pull/552): Reviewed/merged display/edit affiliation on mentee profiles.
+   - [PR #578](https://github.com/bounswe/bounswe2026group7/pull/578): Reviewed/merged hybrid web location entry on the profile editor.
+   - [PR #581](https://github.com/bounswe/bounswe2026group7/pull/581): Reviewed/merged ESCO/ISCED-F/Wikidata taxonomy autocomplete on profile.
+   - [PR #583](https://github.com/bounswe/bounswe2026group7/pull/583): Reviewed/merged mentee affiliation hydration fix.
+   - [PR #584](https://github.com/bounswe/bounswe2026group7/pull/584): Reviewed/merged live like/comment/share count updates on visible feed posts.
+   - [PR #588](https://github.com/bounswe/bounswe2026group7/pull/588): Reviewed/merged reporting flows for posts, mentors, and mentorships.
+   - [PR #589](https://github.com/bounswe/bounswe2026group7/pull/589): Reviewed/merged profile visibility toggle and private-profile state handling.
+   - [PR #590](https://github.com/bounswe/bounswe2026group7/pull/590): Reviewed/merged admin console user moderation and report queue UI.
+   - [PR #591](https://github.com/bounswe/bounswe2026group7/pull/591): Reviewed/merged admin broadcast composer, admin inbox views, and “From admin” badge UI.
+   - [PR #592](https://github.com/bounswe/bounswe2026group7/pull/592): Reviewed/merged advanced mentor search filters and comparison view web work.
+
+   **Conflict Resolution / Merge Safety Notes**
+
+   - I did not have a major PR after #311 where the public GitHub record clearly shows that I resolved a merge conflict. However, I paid attention to merge safety and frontend integration stability during my PRs.
+   - In [PR #467](https://github.com/bounswe/bounswe2026group7/pull/467), the auth header refactor touched the shared `api.js` service layer, which was also affected by several recent frontend additions. I made sure the frontend API layer stayed compatible with the rest of the web app before merge.
+   - In my merged frontend PRs, I generally worked on feature branches, requested reviews, checked feedback and CI/build status, and avoided merging changes that would break shared frontend flows such as profile pages, mentorship pages, feed interactions, and API service utilities.
+   - For PRs that I reviewed/merged from teammates, I checked whether the changes were compatible with existing web frontend flows and whether the PR was safe to merge into `dev`.
+
+
 5. **AI Transparency & Documentation:**
+
    1. **Tool summary:**
-      1. _[Tool 1]: [explanation]_
-   2. **Prompts:** [Prompts log](./Prompts-Cakmak)
+
+      - **GitHub Copilot / GPT-5.2 Codex:** Used mainly inside VS Code for codebase navigation, GitHub issue analysis, branch-based implementation, frontend/backend API investigation, debugging, and implementation suggestions. I used it for tasks such as mentor capacity/profile updates, shared-goal flow investigation, follow UI behavior, feed interaction work, backend authorization debugging, seed script debugging, and documentation-related tasks.
+
+      - **Google Antigravity / Gemini 3 Flash:** Used for agentic planning, implementation assistance, UI debugging, QA-style review, and multi-file frontend investigation. I used it for location entry features, recommendation transparency, notification UI, shared-goal flow, profile/availability persistence issues, mentee profile routing bugs, comment-like functionality, mentorship request testing plans, mentorship timeline UI improvements, and seed persona data improvements.
+
+      - **ChatGPT:** Used to organize exported AI prompt logs into Markdown documentation and to prepare the AI transparency summary. It was used for documentation formatting and summarization, not for direct code implementation in the repository.
+
+   2. **Prompts:** [AI Prompt Log - Muhammet Sami Çakmak](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Cakmak)
+
+
 6. **Individual Testing Efforts:**
-   1. _[Test 1 Name, Commit #ID]: [brief explanation]_
-7. **Additional Information:** _to be filled_
-8. **Code Highlights:** _to be filled (recommended; spec extra)_
-9. **Lessons Learned:** _to be filled (recommended; spec extra)_
+
+   After the MVP milestone, my testing contribution was mainly focused on manual frontend verification, local build checks, and PR-level behavior validation rather than writing new automated test files.
+
+   For the web frontend features and bug fixes I worked on, I manually tested the affected user flows before opening or updating PRs. I checked whether the UI reflected backend data correctly, whether role-based rendering worked as expected, and whether fixed pages no longer crashed or displayed stale/static information.
+
+   My manual testing covered flows such as the shared-goal CTA and modal behavior, mentee profile navigation from the mentor dashboard, dynamic profile dropdown counts, mentorship request button states, follow UI behavior, feed interactions, and generated demo persona data.
+
+   I also used local frontend commands such as `npm run dev`, `npm run build`, and available project test commands when needed during debugging. In addition, I followed GitHub PR checks and review feedback before considering my frontend changes ready for merge.
+
+
+7. **Additional Information:**
+
+   Besides implementation work, I actively participated in web frontend coordination, PR preparation, frontend debugging, final demo preparation, final milestone documentation, and AI transparency documentation. I also helped clarify frontend/backend integration expectations when a reported issue could be caused by routing, API response shape, authentication headers, stale frontend state, or backend-provided data.
+
+   My work was mostly concentrated on user-facing web flows, especially mentorship, profile, feed, notification, and demo-readiness features. I tried to keep the frontend behavior consistent with backend API contracts and ensure that visible UI states were based on real data rather than hardcoded or stale values.
+
+
+8. **Code Highlights:**
+
+   - **Shared goal definition flow:** Implemented the frontend CTA, modal, and gating behavior for active mentorships without a shared goal.
+   - **Follow UI and profile behavior:** Improved web frontend follow-related behavior and connected visible profile/feed state to backend relationship data.
+   - **Persona seed demo support:** Helped generate more realistic mentor/mentee demo data and improved the seed/demo data workflow.
+   - **Mentor capacity setting:** Added profile-page support for mentor capacity and integrated it with mentorship-related state refresh behavior.
+   - **Mentee profile crash fix:** Fixed the blank-page routing/rendering issue that occurred when mentors opened mentee profiles from request-related UI.
+   - **Dynamic dropdown/request button fixes:** Replaced hardcoded profile dropdown values and fixed incorrect mentor request button state.
+   - **Feed interaction improvements:** Implemented or supported optimistic likes, inline comments, and comment-like behavior on the web feed.
+   - **Notification UI improvements:** Added support for new notification types and related frontend navigation/display behavior.
+   - **Auth header handling:** Improved frontend API header handling to avoid authorization-related integration issues.
+
+
+9. **Lessons Learned:**
+
+   During the final milestone, I became more comfortable working in a larger React codebase with many shared pages, components, and API service functions. I learned that even small frontend bugs can come from different layers, such as routing, API response shape, authentication headers, backend state, or incorrect assumptions in UI state.
+
+   I also improved my understanding of frontend/backend integration. Several issues required checking both the React component behavior and the backend API contract before deciding where the real problem was. This helped me write safer frontend code and avoid relying on hardcoded or stale UI values.
+
+   Another important lesson was the value of manual verification for user-facing flows. Since many of my post-MVP tasks involved UI fixes and integration behavior, I learned to test flows from the user's perspective: logging in with the correct role, navigating through the relevant page, checking button states, validating conditional rendering, and confirming that the UI did not crash after changes.
+
+   Finally, I learned to use AI tools more responsibly. AI tools were useful for codebase navigation, planning, debugging, and documentation, but I had to verify their suggestions against the actual code, issue requirements, backend behavior, and PR review feedback. Preparing the AI prompt log also helped me understand the importance of transparency and prompt documentation in software projects.
+
+
 
 ### Beratcan Doğan (Backend)
 
