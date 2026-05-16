@@ -515,17 +515,190 @@ curl -X GET "http://167.71.44.71:8080/api/feed/posts/search\
 
 ### Beratcan Doğan (Backend)
 
-1. **Responsibilities:** _to be filled_
-2. **Main Contributions:** _to be filled_
-3. **Significant Issues (Top 3 per category):**
-   - **Code-Related:** _to be filled_
-   - **Non-Code-Related:** _to be filled_
-4. **Pull Requests:** _to be filled_
+1. **Responsibilities:**
+
+   I worked as the primary backend developer and integrator across the
+   entire project lifecycle. My responsibilities covered owning the Spring
+   Boot backend service, designing and implementing core domain features
+   (auth, mentorship lifecycle, matching, messaging, notifications,
+   moderation), shipping the production deployment, identifying and fixing
+   correctness/security bugs across the backend, and setting up the
+   acceptance/E2E testing infrastructure that the team used for the demo.
+
+   In the final milestone I focused on closing out the mentorship and
+   community feature set: full mentorship lifecycle (cancellation,
+   extension, termination, auto-completion, ratings), automatic temporary
+   ban system with escalating durations, admin ban/unban + admin
+   messaging, FCM push-notification transport, follow recommendations on
+   the social graph, search overhaul, and the cross-feature end-to-end
+   test suite. I also drove the Playwright E2E setup (AT-01..AT-07) and
+   the production deployment hardening (UTC standardization, JWT claim
+   validation, availability authorization, race-condition fix on mentor
+   capacity, spam-bot defences).
+
+   Beyond coding I served as the backend integrator: I reviewed and
+   merged the majority of teammate PRs into `dev`/`main`, coordinated
+   migration version bumps, resolved merge conflicts across long-running
+   feature branches, and authored the umbrella issues (#262, #314, #422)
+   that organized the final-milestone work.
+
+2. **Main Contributions:**
+
+   - Bootstrapped the Spring Boot backend: entities matching the UML
+     class diagram, JWT authentication, PostgreSQL + Flyway migrations,
+     register/login endpoints, Swagger UI, password validation.
+   - Designed and implemented the mentor matching algorithm for mentees.
+   - Implemented the full mentorship lifecycle: cancellation with audit
+     trail and cool-down (#133), extend/end/auto-completion/ratings
+     (#237), and a status=ALL filter for history views.
+   - Built the automatic temporary ban system with mentee cancellation
+     tracking, escalating ban durations, admin override, and a scheduled
+     expiry job (#134).
+   - Implemented admin ban/unban endpoints and admin → user messaging
+     (#280), including admin self-view fix (#553).
+   - Added FCM push-notification transport, device registry, per-user
+     notification preferences, and REQUEST_SUBMITTED wiring (#136).
+   - Added the follow recommendations endpoint, scoring candidates by
+     shared interests and follow-graph proximity (#344).
+   - Implemented layered spam-bot defences for registration: form-token,
+     honeypot, and rate-based heuristics (#345).
+   - Built mentor and mentee dashboard stats endpoints (#253).
+   - Stood up the Playwright E2E test suite from scratch — backend
+     test-support infra, fixtures, e2e-ci workflow, AT-01..AT-07 specs
+     (#315/#316/#317).
+   - Owned the cross-feature E2E workflow test suite covering mentorship
+     + messaging + notifications in one integration scenario (#254).
+   - Production deployment: docker-compose hardening, uploads volume,
+     Neo4j wiring, and the .env documentation for the prod runbook.
+
+3. **Significant Issues:**
+
+   **Code-related issues:**
+
+   - [#237](https://github.com/bounswe/bounswe2026group7/issues/237):
+     Mentorship lifecycle — extend, end, auto-completion, ratings.
+     Implemented end-to-end including the rating model and scheduled
+     auto-completion job.
+   - [#262](https://github.com/bounswe/bounswe2026group7/issues/262):
+     Search overhaul — moved search filtering from in-memory to
+     database-level, added indexing, removed N+1 query path.
+   - [#270](https://github.com/bounswe/bounswe2026group7/issues/270):
+     Race condition in mentor capacity check during request acceptance —
+     fixed with optimistic locking and a regression test
+     (`MentorshipEndRaceConditionTest`).
+   - [#271](https://github.com/bounswe/bounswe2026group7/issues/271):
+     NullPointerException risk when JWT lacks userId/role claims —
+     hardened token validation to reject malformed claims.
+   - [#272](https://github.com/bounswe/bounswe2026group7/issues/272):
+     Inconsistent timezone handling — standardized backend on UTC and
+     `OffsetDateTime` across timestamp-sensitive services.
+   - [#273](https://github.com/bounswe/bounswe2026group7/issues/273):
+     Match-found notification triggered on every mentor browse —
+     restricted notification emission to actual match events.
+   - [#274](https://github.com/bounswe/bounswe2026group7/issues/274):
+     Availability GET lacked per-resource authorization — added access
+     policy and documented the contract.
+   - [#345](https://github.com/bounswe/bounswe2026group7/issues/345):
+     Spam-bot defences for registration — multi-layer defence + scoped
+     unban path for SYSTEM_SPAM bans only.
+
+   **Non-code-related issues:**
+
+   - [#314](https://github.com/bounswe/bounswe2026group7/issues/314):
+     General Acceptance Testing umbrella — planned and tracked the
+     full AT-01..AT-07 acceptance scenarios for the demo.
+   - [#254](https://github.com/bounswe/bounswe2026group7/issues/254):
+     End-to-end integration test suite design for cross-feature
+     workflows — scoped the integration scenarios.
+   - [#422](https://github.com/bounswe/bounswe2026group7/issues/422):
+     Final Milestone Report §5 — individual contributions coordination.
+
+4. **Pull Requests:**
+
+   **Authored / Implemented**
+   - [PR #158](https://github.com/bounswe/bounswe2026group7/pull/158): Email verification system.
+   - [PR #160](https://github.com/bounswe/bounswe2026group7/pull/160): Password reset flow.
+   - [PR #173](https://github.com/bounswe/bounswe2026group7/pull/173): Mentor matching algorithm for mentees.
+   - [PR #199](https://github.com/bounswe/bounswe2026group7/pull/199): Deployment configurations.
+   - [PR #214](https://github.com/bounswe/bounswe2026group7/pull/214): Production-ready project (full deployment).
+   - [PR #300](https://github.com/bounswe/bounswe2026group7/pull/300): Reject JWTs with missing userId/role claims (#271).
+   - [PR #301](https://github.com/bounswe/bounswe2026group7/pull/301): UTC timezone + OffsetDateTime standardization (#272).
+   - [PR #319](https://github.com/bounswe/bounswe2026group7/pull/319): Availability GET access policy (#274).
+   - [PR #325](https://github.com/bounswe/bounswe2026group7/pull/325): STOMP SUBSCRIBE branch + ERROR-frame test coverage.
+   - [PR #377](https://github.com/bounswe/bounswe2026group7/pull/377): FCM push notification infrastructure (#136).
+   - [PR #380](https://github.com/bounswe/bounswe2026group7/pull/380): Automatic temporary ban system (#134).
+   - [PR #383](https://github.com/bounswe/bounswe2026group7/pull/383): Follow recommendations endpoint (#344).
+   - [PR #393](https://github.com/bounswe/bounswe2026group7/pull/393): Playwright E2E suite + e2e-ci workflow (#315).
+   - [PR #394](https://github.com/bounswe/bounswe2026group7/pull/394): AT-02 mentorship+blog spec + AT-04/05 scaffolds (#316).
+   - [PR #397](https://github.com/bounswe/bounswe2026group7/pull/397): AT-06 messaging/reminders + AT-07 NFR (#317).
+   - [PR #425](https://github.com/bounswe/bounswe2026group7/pull/425): Mentorship cancellation, cleanup, audit trail, cool-down (#133).
+   - [PR #439](https://github.com/bounswe/bounswe2026group7/pull/439): Mentorship lifecycle — extend/end/auto-completion/ratings (#237).
+   - [PR #441](https://github.com/bounswe/bounswe2026group7/pull/441): Mentor and mentee dashboard stats endpoints (#253).
+   - [PR #443](https://github.com/bounswe/bounswe2026group7/pull/443): Cross-feature E2E workflow test suite (#254).
+   - [PR #449](https://github.com/bounswe/bounswe2026group7/pull/449): Admin ban/unban + admin messaging (#280).
+   - [PR #466](https://github.com/bounswe/bounswe2026group7/pull/466): Layered spam-bot defences for registration (#345).
+   - [PR #477](https://github.com/bounswe/bounswe2026group7/pull/477): Remove mentor-side branch from match-notification path (#346).
+
+   **Reviewed / Merged**
+   Acted as the primary integrator on `dev`/`main`, reviewing and
+   merging 100+ teammate PRs across web, mobile, and backend — including
+   [PR #561](https://github.com/bounswe/bounswe2026group7/pull/561),
+   [PR #566](https://github.com/bounswe/bounswe2026group7/pull/566),
+   [PR #573](https://github.com/bounswe/bounswe2026group7/pull/573),
+   [PR #574](https://github.com/bounswe/bounswe2026group7/pull/574),
+   [PR #576](https://github.com/bounswe/bounswe2026group7/pull/576),
+   [PR #579](https://github.com/bounswe/bounswe2026group7/pull/579),
+   [PR #580](https://github.com/bounswe/bounswe2026group7/pull/580).
+
 5. **AI Transparency & Documentation:**
-   - **Tool summary:** _to be filled_
-   - **Prompts:** [Prompts log](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Dogan)
-6. **Individual Testing Efforts:** _to be filled_
-7. **Additional Information:** _to be filled_
+
+   - **GitHub Copilot / GPT-5.2 Codex:** Used for backend code
+     navigation, JPA query drafting, test scaffolding, and debugging.
+   - **Claude Code (Opus 4.7):** Used for architectural review,
+     race-condition analysis, multi-file refactors, and PR drafting.
+   - **ChatGPT:** Used to draft documentation and organize prompt logs.
+   - **Prompts:** [AI Prompt Log - Beratcan Doğan](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Dogan)
+
+6. **Individual Testing Efforts:**
+
+   Wrote JUnit unit tests for service-layer logic (mentorship lifecycle,
+   ban escalation, JWT claim validation, STOMP SUBSCRIBE branches),
+   added the `MentorshipEndRaceConditionTest` integration test for the
+   optimistic-locking fix, and authored the cross-feature E2E workflow
+   suite that exercises mentorship + messaging + notifications in one
+   scenario. Set up the Playwright e2e-ci workflow used by the team for
+   AT-01..AT-07 acceptance verification.
+
+7. **Additional Information:**
+
+   Beyond implementation, served as the backend integrator and release
+   manager: drove merge-train hygiene on `dev`/`main`, coordinated
+   migration version bumps, resolved cross-feature conflicts, and shipped
+   the production deployment. Authored the umbrella issues that scoped
+   the final-milestone acceptance testing and reporting work.
+
+8. **Code Highlights:**
+
+   - Mentorship lifecycle state machine with audit trail, cool-down, and
+     scheduled auto-completion.
+   - Automatic temporary ban system with escalating durations driven by
+     mentee cancellation tracking.
+   - FCM push-notification transport with device registry and per-user
+     preferences.
+   - Follow recommendations scoring shared interests + follow-graph
+     proximity.
+   - Playwright AT-01..AT-07 acceptance suite + cross-feature E2E
+     workflow test.
+
+9. **Lessons Learned:**
+
+   Learned that backend correctness lives or dies on the boundary —
+   timezone handling, JWT claim validation, authorization on read
+   endpoints, and race conditions on shared mutable state were the bugs
+   that bit hardest. End-to-end integration tests caught regressions
+   that unit tests missed. As the team's integrator, learned that fast,
+   consistent PR review is itself a feature: the team's velocity
+   depended on a clean merge train more than on any single feature.
 
 ---
 
