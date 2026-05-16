@@ -334,26 +334,173 @@ curl -X GET "https://api.example.com/search?..." \
 8. **Code Highlights:** _to be filled (recommended; spec extra)_
 9. **Lessons Learned:** _to be filled (recommended; spec extra)_
 
-### İbrahim Kayan (Backend)
+### İbrahim Kayan (Group 7, Backend)
 
-1. **Responsibilities:** _to be filled_
-2. **Main Contributions:** _to be filled_
-3. **Significant Issues (Top 3 per category):**
-   - **Code-Related:**
-     - _[Issue #ID]: [brief explanation]_
-   - **Non-Code-Related:**
-     - _[Issue #ID]: [brief explanation]_
+1. **Responsibilities:**
+
+   I worked mainly as a backend team member during the final milestone. My responsibilities included implementing backend features, maintaining consistency with the existing backend architecture, reviewing backend PRs, running local backend tests before/after important merges, following GitHub CI/CD results, and helping teammates investigate backend-related issues reported by frontend/mobile teams.
+
+   My main implementation responsibilities were meeting scheduling, mentor-assigned task management, mentorship milestone/action-item management, task and milestone reminder notifications, mentorship progress/timeline preservation, and smaller feed-related backend endpoint support. For these areas, I worked on database migrations, entity/repository/service/controller layers, DTOs, validation rules, scheduler behavior, notification integration, and related backend tests.
+
+   I also took responsibility for backend quality and integration safety. Before approving or merging backend PRs, I checked the PR scope, compared changes with the current `dev` branch, examined whether the implementation matched requirements and project standards, ran focused or full backend tests when needed, and monitored GitHub checks after merges. When test failures occurred, I helped identify whether they were caused by implementation bugs, merge conflicts, database migration problems, Docker/Testcontainers issues, or CI/environment problems.
+
+   In addition to coding, I contributed to backend/frontend coordination. I helped clarify API expectations for reported issues such as mentorship end/cancel behavior, missing endpoints, author-based post listing, notification behavior, registration/deployment problems, and broadcast-related discussions. I also participated in weekly meetings, customer/demo preparation, final milestone planning, final report work, AI transparency documentation, and backend issue/PR tracking.
+
+
+2. **Main Contributions:**
+
+   - Implemented the backend meeting scheduling flow, including meeting-related database schema, entities, repositories, DTOs, service logic, controller endpoints, reminder scheduling, and tests.
+   - Implemented mentor-assigned task functionality, including task creation, submission, feedback/review lifecycle, validation rules, notification hooks, and backend tests.
+   - Implemented mentorship milestone and action-item backend functionality, including milestone lifecycle operations, action items, validation, and test coverage.
+   - Implemented automated task and milestone reminder notifications with deduplication and preference-aware delivery behavior.
+   - Added an author-based feed posts endpoint so frontend/mobile clients can list posts belonging to a specific user profile.
+   - Fixed mentorship data lifecycle behavior by preserving progress/timeline data after end/cancel/auto-completion and adding an explicit cleanup endpoint for past mentorship data.
+   - Reviewed, tested, commented on, and merged multiple backend PRs after checking implementation quality, GitHub CI status, and local backend test results.
+   - Helped investigate backend/frontend integration reports such as mentorship end/cancel behavior, missing endpoint reports, registration/deployment issues, notification behavior, and broadcast-related discussions.
+   - Contributed to final milestone documentation, prompt transparency documentation, issue selection, PR contribution tracking, testing-effort reporting, and final demo-related documentation.
+
+3. **Significant Issues:**
+
+   **Code-related issues:**
+
+   - [#132](https://github.com/bounswe/bounswe2026group7/issues/132): Task Assignment and Progress Tracking  
+     Worked on a major backend work package covering task management, task submission/review behavior, progress tracking, related sub-issues such as task management `#248`, mentorship milestones `#283`, and task/milestone reminder notifications `#285`.
+
+   - [#131](https://github.com/bounswe/bounswe2026group7/issues/131): Meeting Scheduling with Reminders  
+     Worked on the parent backend feature for mentorship meeting scheduling, including the meeting scheduling API, database model, service layer, reminder scheduler, and related implementation issue `#246`.
+
+   - [#478](https://github.com/bounswe/bounswe2026group7/issues/478): Preserve mentorship timeline after end/cancel  
+     Investigated and implemented the backend change needed to keep progress/timeline data available after a mentorship is ended, cancelled, or auto-completed. Also added an explicit cleanup endpoint for deleting past mentorship data when requested.
+
+   **Non-code-related issues:**
+
+   - [#421](https://github.com/bounswe/bounswe2026group7/issues/421): Final Demo Reflections & Notes  
+     Contributed to final demo note-taking and helped document demo feedback/reflections.
+
+   - [#424](https://github.com/bounswe/bounswe2026group7/issues/424): Final Milestone Deliverables Report  
+     Contributed to final report organization, individual contribution tracking, AI documentation, and deliverables preparation.
+
+   - [#331](https://github.com/bounswe/bounswe2026group7/issues/331): Final Demo Plan  
+     Contributed to planning the final demo flow and aligning backend readiness with the demo scenario.
+
 4. **Pull Requests:**
-   - _[PR #ID]: [Description] — [Conflict Resolution if applicable]_
+
+   **Authored / Implemented**
+
+   - [PR #309](https://github.com/bounswe/bounswe2026group7/pull/309): Decoupled match-found notifications from browse endpoints.
+   - [PR #352](https://github.com/bounswe/bounswe2026group7/pull/352): Implemented meeting scheduling system.
+   - [PR #370](https://github.com/bounswe/bounswe2026group7/pull/370): Implemented mentor-assigned tasks, submissions, and feedback.
+   - [PR #378](https://github.com/bounswe/bounswe2026group7/pull/378): Implemented mentorship milestones and action items.
+   - [PR #404](https://github.com/bounswe/bounswe2026group7/pull/404): Implemented automated task and milestone reminder notifications.
+   - [PR #474](https://github.com/bounswe/bounswe2026group7/pull/474): Added author-based feed posts endpoint.
+   - [PR #491](https://github.com/bounswe/bounswe2026group7/pull/491): Preserved terminated mentorship timeline data and added explicit cleanup endpoint.
+
+   **Reviewed / Merged**
+
+   - [PR #329](https://github.com/bounswe/bounswe2026group7/pull/329): Reviewed/merged match-notification decoupling work.
+   - [PR #377](https://github.com/bounswe/bounswe2026group7/pull/377): Reviewed/merged FCM push notification infrastructure.
+   - [PR #384](https://github.com/bounswe/bounswe2026group7/pull/384): Reviewed/merged social feed post core with hashtags.
+   - [PR #385](https://github.com/bounswe/bounswe2026group7/pull/385): Reviewed/merged feed interactions: like/comment/share/bookmark.
+   - [PR #386](https://github.com/bounswe/bounswe2026group7/pull/386): Reviewed/merged feed surfaces: For You, Following, and search.
+   - [PR #387](https://github.com/bounswe/bounswe2026group7/pull/387): Reviewed/merged real-time feed fanout and unread-count cursor.
+   - [PR #390](https://github.com/bounswe/bounswe2026group7/pull/390): Reviewed/merged shared-goal precondition gate.
+   - [PR #391](https://github.com/bounswe/bounswe2026group7/pull/391): Reviewed/merged mentorship progress aggregation endpoint.
+   - [PR #392](https://github.com/bounswe/bounswe2026group7/pull/392): Reviewed/merged mentorship timeline aggregation endpoint.
+   - [PR #425](https://github.com/bounswe/bounswe2026group7/pull/425): Reviewed/merged mentorship cancellation, cleanup, and audit trail.
+   - [PR #439](https://github.com/bounswe/bounswe2026group7/pull/439): Reviewed/merged mentorship lifecycle work.
+   - [PR #466](https://github.com/bounswe/bounswe2026group7/pull/466): Reviewed/merged spam-bot defence backend work.
+   - [PR #477](https://github.com/bounswe/bounswe2026group7/pull/477): Reviewed/merged cleanup of mentor-side match-notification branch.
+
+
+   **Conflict Resolution / Merge Safety Notes**
+
+   - [PR #370](https://github.com/bounswe/bounswe2026group7/pull/370): Addressed a merge-conflict-related regression where `publishTaskReviewed` had been dropped during conflict resolution, then verified the task review/notification flow again.
+   - [PR #466](https://github.com/bounswe/bounswe2026group7/pull/466): Waited until merge conflicts and E2E failures were resolved by the PR owner, then reviewed the updated branch and merged only after GitHub checks passed.
+   - [PR #477](https://github.com/bounswe/bounswe2026group7/pull/477): Reviewed the branch after it was synchronized with the latest `dev`, then ran focused backend tests for match-notification cleanup before merge.
+   - Feed-related PRs such as [PR #384](https://github.com/bounswe/bounswe2026group7/pull/384), [PR #385](https://github.com/bounswe/bounswe2026group7/pull/385), [PR #386](https://github.com/bounswe/bounswe2026group7/pull/386), and [PR #387](https://github.com/bounswe/bounswe2026group7/pull/387): Paid attention to migration/version conflicts around feed migrations and reviewed/merged only after database migration ordering issues were resolved and checks were green.
+   
 5. **AI Transparency & Documentation:**
+
    1. **Tool summary:**
-      1. _[Tool 1]: [explanation]_
-   2. **Prompts:** [Prompts log](./Prompts-Kayan)
+      - **Antigravity - Gemini 3.1 Pro:** Used for backend issue analysis, implementation planning, Docker/Maven test command planning, and interpreting local test failures.
+      - **Antigravity - Claude 4.6 Sonnet/Opus:** Used for deeper backend reasoning, PR review support, scheduler/reminder design discussion, and debugging implementation or CI-related problems.
+      - **VSCode Codex:** Used for backend investigation, PR review, issue/PR body preparation, test debugging, seed-data planning, and final milestone documentation.
+      - **GitHub Copilot / VSCode Chat:** Used for command-line help, Git/GitHub workflow support, Docker test command support, and smaller backend investigation tasks.
+
+   2. **Prompts:** [AI Prompt Log - İbrahim Kayan](https://github.com/bounswe/bounswe2026group7/wiki/AI-Prompt-Log-%E2%80%90-%C4%B0brahim-Kayan)
+
 6. **Individual Testing Efforts:**
-   1. _[Test 1 Name, Commit #ID]: [brief explanation]_
-7. **Additional Information:** _to be filled_
-8. **Code Highlights:** _to be filled (recommended; spec extra)_
-9. **Lessons Learned:** _to be filled (recommended; spec extra)_
+
+   I was actively involved in both writing backend tests for my own implementations and running regression tests before important backend PR merges. I used local Docker-based Maven test runs and GitHub CI/CD checks to verify backend stability. When tests failed, I investigated whether the cause was implementation logic, database configuration, Flyway migration state, Docker/Testcontainers setup, merge conflicts, or CI environment behavior.
+
+   **General regression and PR verification**
+   - Ran full backend regression tests locally before important merges whenever feasible.
+   - Followed GitHub CI/CD checks after PRs and merges to `dev`.
+   - Used focused tests for PR-specific review when full regression testing was unnecessary or too costly.
+   - Reported test/CI status to teammates and continued merge flow only after failures were clarified or fixed.
+
+   **Meeting scheduling tests**  
+   Related: [#131](https://github.com/bounswe/bounswe2026group7/issues/131), [#246](https://github.com/bounswe/bounswe2026group7/issues/246), [PR #352](https://github.com/bounswe/bounswe2026group7/pull/352)  
+   Commits: `717ae54`, `db688fe`, `d24946c`, `d714384`, `a09acd9`  
+   Test files: `MeetingServiceTest`, `MeetingSchedulerTest`  
+   Covered meeting creation, validation, mentorship authorization, date/time constraints, service exceptions, reminder scheduler behavior, notification triggering, and migration/application-context compatibility.
+
+   **Task assignment/submission/feedback tests**  
+   Related: [#132](https://github.com/bounswe/bounswe2026group7/issues/132), [#248](https://github.com/bounswe/bounswe2026group7/issues/248), [PR #370](https://github.com/bounswe/bounswe2026group7/pull/370)  
+   Commits: `5c0214a`, `650ea65`, `1152789`, `b96c75f`, `e5d6588`  
+   Test files: `TaskServiceTest` and related controller/service tests  
+   Covered task creation, assignment, submission, feedback/review, status transitions, validation, authorization, notification hooks, and domain exception cases.
+
+   **Milestone and action-item tests**  
+   Related: [#132](https://github.com/bounswe/bounswe2026group7/issues/132), [#283](https://github.com/bounswe/bounswe2026group7/issues/283), [PR #378](https://github.com/bounswe/bounswe2026group7/pull/378)  
+   Commits: `1edcd38`, `389da26`, `622bc00`, `1a74792`, `ba9c9b1`, `8324b2f`  
+   Test files: `MilestoneServiceTest` and related milestone/action-item tests  
+   Covered milestone creation, update, completion, action-item behavior, target-date validation, mentorship ownership checks, authorization, and domain exceptions.
+
+   **Task/milestone reminder notification tests**  
+   Related: [#285](https://github.com/bounswe/bounswe2026group7/issues/285), [PR #404](https://github.com/bounswe/bounswe2026group7/pull/404)  
+   Commit: `853acee`  
+   Test files: `ReminderNotificationIntegrationTest`, `PushNotificationIntegrationTest`, `UserNotificationPreferencesControllerTest`, `FcmPushDeliveryServiceTest`  
+   Covered task and milestone deadline reminders, deduplication, notification preferences, push delivery behavior, FCM payload metadata, and integration with the existing notification infrastructure.
+
+   **Mentorship termination and timeline preservation tests**  
+   Related: [#478](https://github.com/bounswe/bounswe2026group7/issues/478), [PR #491](https://github.com/bounswe/bounswe2026group7/pull/491)  
+   Commit: `c65f76b`  
+   Test files: `MentorshipControllerTest`, `EndToEndWorkflowTest`, `MentorshipCancellationIntegrationTest`, `MentorshipAutoCompletionServiceTest`, `MentorshipServiceTest`  
+   Covered end/cancel/auto-completion flows, preservation of progress/timeline data, prevention of immediate deletion of meetings/tasks/milestones, explicit cleanup endpoint behavior, authorization, and regression coverage for previous cleanup behavior.
+
+   **Author-based feed posts endpoint tests**  
+   Related: [#471](https://github.com/bounswe/bounswe2026group7/issues/471), [PR #474](https://github.com/bounswe/bounswe2026group7/pull/474)  
+   Commit: `cf2968c`  
+   Test file: `FeedReadIntegrationTest`  
+   Covered listing posts by author id, pagination, non-deleted post filtering, response-format compatibility, and frontend/mobile profile-post needs.
+
+   Overall, my testing effort covered both feature-level correctness and merge safety for the shared `dev` branch.
+
+
+7. **Additional Information:**
+
+   Besides implementation work, I actively participated in backend coordination, PR review, debugging sessions, weekly meetings, customer/demo preparation, and final milestone documentation. I also helped communicate backend constraints and API expectations to frontend/mobile teammates, especially when reported issues required clarifying whether the fix belonged to backend, frontend, or integration behavior.
+
+8. **Code Highlights:**
+
+   - **Meeting scheduling backend:** Implemented the backend structure for scheduling mentorship meetings, including database schema, entities, repositories, DTOs, controller endpoints, service rules, scheduler behavior, notification integration, and tests.
+   - **Task assignment/submission/feedback backend:** Implemented mentor-assigned tasks, mentee submissions, mentor feedback/review behavior, validation, persistence, notification hooks, and related service tests.
+   - **Milestone and action-item backend:** Implemented mentorship milestone management with action items, lifecycle operations, validation rules, and backend test coverage.
+   - **Task/milestone reminder notification system:** Added automated reminders with deduplication and preference-aware notification delivery for task and milestone deadlines.
+   - **Terminated mentorship timeline preservation:** Changed end/cancel/auto-completion behavior so past mentorships keep progress/timeline data, and added an explicit endpoint for deleting past mentorship data when requested.
+   - **Author-based feed posts endpoint:** Added a paginated endpoint for listing posts authored by a specific user, supporting frontend profile-post views.
+
+9. **Lessons Learned:**
+
+   During the final milestone, I gained much more confidence in backend development and project workflow. I learned how to write more meaningful backend tests, how to use regression testing before merges, and how to debug failing tests by separating real implementation problems from Docker, Testcontainers, database, or Flyway migration issues.
+
+   I also improved my understanding of the full GitHub workflow: creating issues, opening feature branches, preparing PRs, reviewing teammates' PRs, responding to feedback, checking CI/CD results, and merging only after the project was in a safe state. I gained practical experience with deployment-related concepts such as public URLs, environment variables, DigitalOcean usage, and how production configuration can affect features like email verification.
+
+   Another important learning point was managing a large codebase. I became more comfortable navigating many backend directories, understanding existing patterns before adding new code, and keeping new implementations consistent with the project architecture. Weekly meetings, customer/demo preparation, and teammate discussions also helped me understand the importance of communication and shared expectations, especially for backend/frontend API contracts.
+
+   Finally, I learned to use AI tools more responsibly. AI was useful for planning, review, debugging, command support, and documentation, but I learned that its suggestions must always be verified with the actual code, requirements, tests, CI results, and teammate feedback. Preparing the AI prompt log also helped me understand the importance of prompt management and transparency in software projects.
+
 
 ### Burak Ögüt (Mobile)
 
