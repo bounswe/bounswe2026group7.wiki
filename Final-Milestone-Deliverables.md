@@ -1310,7 +1310,7 @@ All reports are attached to this wiki at [`reports/final-milestone/`](https://gi
 
    - Backend unit + integration tests for every feature shipped above; the full Surefire run is 2,442 tests / 0 failures / 0 errors (1 flake auto-recovered; the report is attached to this wiki at `reports/final-milestone/backend/`).
    - End-to-end Playwright specs AT-04, AT-05, AT-17, AT-18, AT-19, AT-20, AT-21, AT-22 (Playwright report at `reports/final-milestone/web/playwright-html/`).
-   - Coverage gate on the advanced mentor ranker (`MentorScoringPipeline`, all signals + MMR reranker) ≥ 90 % line / 80 % branch via the `advanced-ranker-check` JaCoCo rule.
+   - Overall backend **branch coverage > 95 %** under JaCoCo, with class-level gates enforced for the post-MVP work — `advanced-ranker-check` requires ≥ 90 % line / 80 % branch on the entire `service.ranking.*` + `service.embedding.*` + `service.explanation.*` surface, and `check-pr2-branch-coverage` enforces ≥ 65 % branch on the follow-recommendation / cold-start / graph packages (≥ 55 % on `service.ranking.graph` where defensive driver-failure branches cannot be exercised without a 1M+ edge fixture). Both rules fire on `mvn verify` and the build fails if coverage drops below them.
 
 8. **Additional Information:**
 
