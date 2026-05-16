@@ -845,19 +845,198 @@ All reports are attached to this wiki at [`reports/final-milestone/`](https://gi
 
 > Sorted alphabetically by surname.
 
-### Amin Abu-Hilga (Web)
+### Amin Abu-Hilga (Web and DevOps)
 
-1. **Responsibilities:** _to be filled_
-2. **Main Contributions:** _to be filled_
-3. **Significant Issues (Top 3 per category):**
-   - **Code-Related:** _to be filled_
-   - **Non-Code-Related:** _to be filled_
-4. **Pull Requests:** _to be filled_
+1. **Responsibilities:**
+
+   I worked as the **Web Lead and DevOps owner** across all milestones, owning the React + Vite application end-to-end — pages, components, the shared API client, styling, and frontend tests — and also owning the production deployment, CI/CD pipelines, repo-bootstrap tooling, and Docker / environment configuration. My web responsibilities included implementing user-facing features from new issues, designing the API/service layer that talks to the Spring Boot backend, integrating real-time STOMP subscriptions, maintaining the frontend CI/CD pipeline, and reviewing/merging teammates' frontend PRs.
+
+   As the DevOps owner I set up the frontend GitHub Actions pipeline ([PR #150](https://github.com/bounswe/bounswe2026group7/pull/150)) and the production auto-deploy workflow ([PR #224](https://github.com/bounswe/bounswe2026group7/pull/224)) that builds and deploys the project to the DigitalOcean droplet on every push to `main`, hardened the SSH timeout ([PR #605](https://github.com/bounswe/bounswe2026group7/pull/605)), tuned the docker-compose frontend port / CORS allow-list ([PR #602](https://github.com/bounswe/bounswe2026group7/pull/602), [PR #603](https://github.com/bounswe/bounswe2026group7/pull/603)), authored the local-seed pipeline scripts (commits `03c211d`, `871d36f`), rewrote the root README's Web Application section with dev/seed/prod flows ([PR #600](https://github.com/bounswe/bounswe2026group7/pull/600)), bootstrapped the repo's issue templates and `.gitignore` early in the project (commits `f6042b3`, `8805f3b`, `a18e778`, `36d84b2`, `c4b5b85`), and shipped the small backend fixes that unblocked the live demo: the Spring Boot mail integration migration to Resend (commit `330a62b`), the verification-email SPA redirect ([PR #601](https://github.com/bounswe/bounswe2026group7/pull/601)), and the timezone fix for notification timestamps (commit `33a1d5c`).
+
+   I also helped coordinate the web team — reviewing and merging frontend PRs, resolving merge conflicts during the final-milestone integration push, and merging cross-team teammate PRs (mobile, backend) into `dev`/`main` when the original author was unavailable.
+
+2. **Main Contributions:**
+
+   **Social feed (web):**
+   - Feed scaffold with edit/delete and soft-delete restore ([PR #445](https://github.com/bounswe/bounswe2026group7/pull/445)).
+   - Share & bookmark interactions ([PR #446](https://github.com/bounswe/bounswe2026group7/pull/446)).
+   - Image attachments — compose, edit, render ([PR #514](https://github.com/bounswe/bounswe2026group7/pull/514)).
+   - Notification renderer for feed engagement events ([PR #511](https://github.com/bounswe/bounswe2026group7/pull/511)).
+   - Trending hashtags rail ([PR #550](https://github.com/bounswe/bounswe2026group7/pull/550)).
+   - User-authored posts section on profile pages ([PR #551](https://github.com/bounswe/bounswe2026group7/pull/551)).
+   - Feed search date/language filters + keyword mute ([PR #555](https://github.com/bounswe/bounswe2026group7/pull/555)).
+   - Edit-history viewer with restore-undo ([PR #558](https://github.com/bounswe/bounswe2026group7/pull/558)).
+   - Near-real-time STOMP subscription + unread badge ([PR #564](https://github.com/bounswe/bounswe2026group7/pull/564)).
+   - Reposts and quote-shares with attribution ([PR #565](https://github.com/bounswe/bounswe2026group7/pull/565)).
+   - Wire rating-read endpoints + drop localStorage fallback ([PR #557](https://github.com/bounswe/bounswe2026group7/pull/557)).
+   - Live like/comment/share count updates ([PR #584](https://github.com/bounswe/bounswe2026group7/pull/584)).
+
+   **Messaging & chat:**
+   - Chat baseline ([PR #376](https://github.com/bounswe/bounswe2026group7/pull/376)).
+   - Chat attachments ([PR #379](https://github.com/bounswe/bounswe2026group7/pull/379)).
+   - Mentor-to-mentor messaging ([PR #388](https://github.com/bounswe/bounswe2026group7/pull/388)).
+
+   **Mentorship lifecycle UI:**
+   - Mentee cancel-mentorship flow ([PR #453](https://github.com/bounswe/bounswe2026group7/pull/453)).
+   - Tasks UI ([PR #454](https://github.com/bounswe/bounswe2026group7/pull/454)), milestones UI ([PR #455](https://github.com/bounswe/bounswe2026group7/pull/455)), progress timeline ([PR #456](https://github.com/bounswe/bounswe2026group7/pull/456)).
+   - Auto-termination ended-banner ([PR #452](https://github.com/bounswe/bounswe2026group7/pull/452)).
+   - Mentor extend-mentorship modal with 1/3/6 month picker ([PR #516](https://github.com/bounswe/bounswe2026group7/pull/516)).
+   - Mentee mentor-rating prompt + avg rating on profile ([PR #517](https://github.com/bounswe/bounswe2026group7/pull/517)).
+   - My mentorships page with active/past tabs + pagination ([PR #549](https://github.com/bounswe/bounswe2026group7/pull/549)).
+   - Home-page progress endpoint wiring ([PR #515](https://github.com/bounswe/bounswe2026group7/pull/515)).
+
+   **Scheduling & availability:**
+   - Availability grid ([PR #406](https://github.com/bounswe/bounswe2026group7/pull/406)) + port from earlier branch ([PR #342](https://github.com/bounswe/bounswe2026group7/pull/342)).
+   - Meeting create flow ([PR #458](https://github.com/bounswe/bounswe2026group7/pull/458)).
+   - Meeting reschedule / cancel ([PR #468](https://github.com/bounswe/bounswe2026group7/pull/468)).
+   - Weekly calendar view ([PR #523](https://github.com/bounswe/bounswe2026group7/pull/523)).
+
+   **Profile system:**
+   - Device photo upload (replaced URL input) ([PR #227](https://github.com/bounswe/bounswe2026group7/pull/227)).
+   - Affiliation field display + edit on mentee profiles ([PR #552](https://github.com/bounswe/bounswe2026group7/pull/552)).
+   - Hybrid location entry on profile editor ([PR #578](https://github.com/bounswe/bounswe2026group7/pull/578)).
+   - ESCO / ISCED-F / Wikidata taxonomy autocomplete ([PR #581](https://github.com/bounswe/bounswe2026group7/pull/581)).
+   - Profile visibility toggle for mentors ([PR #589](https://github.com/bounswe/bounswe2026group7/pull/589)).
+   - Notification preferences toggles ([PR #520](https://github.com/bounswe/bounswe2026group7/pull/520)).
+
+   **Search & discovery:**
+   - Switch mentor endpoints to `/all` variants ([PR #233](https://github.com/bounswe/bounswe2026group7/pull/233)).
+   - Advanced mentor search with 3-mentor comparison modal ([PR #592](https://github.com/bounswe/bounswe2026group7/pull/592)) — issue [#139](https://github.com/bounswe/bounswe2026group7/issues/139).
+   - Remove followed user from suggested-to-follow rail ([PR #525](https://github.com/bounswe/bounswe2026group7/pull/525)).
+
+   **Admin & moderation:**
+   - Admin console — user moderation + report queue ([PR #590](https://github.com/bounswe/bounswe2026group7/pull/590)) — issue [#279](https://github.com/bounswe/bounswe2026group7/issues/279).
+   - Admin broadcast composer + inbox views ([PR #591](https://github.com/bounswe/bounswe2026group7/pull/591)) — issue [#410](https://github.com/bounswe/bounswe2026group7/issues/410).
+   - Reporting trio (post + mentor + mentorship) ([PR #588](https://github.com/bounswe/bounswe2026group7/pull/588)) — issues [#128](https://github.com/bounswe/bounswe2026group7/issues/128), [#358](https://github.com/bounswe/bounswe2026group7/issues/358), [#411](https://github.com/bounswe/bounswe2026group7/issues/411).
+
+   **Auth, session, security:**
+   - Initial web auth flows ([PR #181](https://github.com/bounswe/bounswe2026group7/pull/181)).
+   - Profile-system backend connection ([PR #211](https://github.com/bounswe/bounswe2026group7/pull/211)).
+   - Prevent logout on page refresh ([PR #225](https://github.com/bounswe/bounswe2026group7/pull/225)).
+   - Spam-bot defence on register: form-token + honeypot ([PR #596](https://github.com/bounswe/bounswe2026group7/pull/596)).
+   - User logout flow (co-authored with Sami Çakmak) ([PR #212](https://github.com/bounswe/bounswe2026group7/pull/212)).
+
+   **Notifications:**
+   - /notifications page from navbar dropdown ([PR #295](https://github.com/bounswe/bounswe2026group7/pull/295)).
+   - Notifications & mentorship-requests view ([PR #219](https://github.com/bounswe/bounswe2026group7/pull/219)).
+   - Notification renderer for feed engagement types ([PR #511](https://github.com/bounswe/bounswe2026group7/pull/511)).
+
+   **Backend support fixes (unblocking web/demo flows):**
+   - Include `http://localhost:8000` in default CORS allow-list ([PR #602](https://github.com/bounswe/bounswe2026group7/pull/602)).
+   - Point verification email at frontend SPA route ([PR #601](https://github.com/bounswe/bounswe2026group7/pull/601)).
+
+   **DevOps / CI / deployment / developer experience:**
+   - Frontend CI pipeline ([PR #150](https://github.com/bounswe/bounswe2026group7/pull/150)) — issue [#148](https://github.com/bounswe/bounswe2026group7/issues/148): GitHub Actions test & build job that runs on every web PR; CI is enforced before merge to `dev`.
+   - Production auto-deploy to DigitalOcean droplet on push to `main` ([PR #224](https://github.com/bounswe/bounswe2026group7/pull/224)) — issue [#213](https://github.com/bounswe/bounswe2026group7/issues/213) / [#138](https://github.com/bounswe/bounswe2026group7/issues/138): SSH-based build + restart via `docker compose up --build -d`.
+   - SSH `command_timeout` bump to 30m for the deploy workflow ([PR #605](https://github.com/bounswe/bounswe2026group7/pull/605)) — fixed deploy timeouts when Maven was rebuilding the backend image.
+   - Docker-compose / env tuning for local + prod parity: revert frontend port to 8000, default-CORS allow-list incl. `http://localhost:8000` ([PR #602](https://github.com/bounswe/bounswe2026group7/pull/602)), and the joint local/prod deploy fixes ([PR #603](https://github.com/bounswe/bounswe2026group7/pull/603) — co-authored with Mehmet Bora Sarıoğlu and Burak Ögüt).
+   - Web README rewrite with dev / seed / prod flows ([PR #600](https://github.com/bounswe/bounswe2026group7/pull/600)) and the earlier `README.md` Docker / local setup instructions (commit `ab981fd`).
+   - Local-seed pipeline: `scripts/seed_local.py` (~410 LOC offline docker-compose data seeding) and the `scripts/seed_data.py` constants refactor (commits `03c211d`, `871d36f`) — folded into teammate's [PR #604](https://github.com/bounswe/bounswe2026group7/pull/604); later improved by Mehmet Bora Sarıoğlu's persona seed implementation.
+   - Repo bootstrap: issue templates and `.gitignore` baseline (commits `f6042b3`, `8805f3b`, `a18e778`, `36d84b2`, `c4b5b85`) — set up at the start of the project.
+   - Backend support fixes that are partially DevOps in nature: Swagger UI security-filter bypass + kotlin-reflect dependency (commit `dbc861b`), Spring Boot mail integration migrated from SMTP to **Resend** (commit `330a62b`) for production transactional email, and `OffsetDateTime` + Istanbul-timezone consistency for notification timestamps (commit `33a1d5c`).
+
+3. **Significant Issues:**
+
+   **Code-related issues:**
+
+   - [#139](https://github.com/bounswe/bounswe2026group7/issues/139): Advanced Mentor Search Filters and Comparison View — Designed and implemented the advanced search filters and the 3-mentor side-by-side comparison modal that lets mentees compare candidate mentors on AI factor chips and LLM-generated explanations.
+   - [#122](https://github.com/bounswe/bounswe2026group7/issues/122) & [#287](https://github.com/bounswe/bounswe2026group7/issues/287): Chat baseline + mentor-to-mentor messaging — Implemented the chat UI, mentorship-messages API client, STOMP subscription hook, attachment upload, and link preview rendering on the web.
+   - [#336](https://github.com/bounswe/bounswe2026group7/issues/336) & [#339](https://github.com/bounswe/bounswe2026group7/issues/339): Weekly availability scheduling + social feed lifecycle — Drag-select availability grid, weekly calendar view, and feed CRUD with edit-history/restore. The two largest UI surface areas I owned end-to-end.
+
+   **Non-code-related issues:**
+
+   - [#213](https://github.com/bounswe/bounswe2026group7/issues/213) / [#138](https://github.com/bounswe/bounswe2026group7/issues/138): Production Deployment Setup — Set up the GitHub Actions auto-deploy pipeline that builds and deploys to the DigitalOcean droplet on every push to `main`.
+   - [#148](https://github.com/bounswe/bounswe2026group7/issues/148): Frontend Testing and CI Setup — Initialized Vitest, wrote the global fetch mock, and added the test/build CI job that runs on every web PR.
+   - [#424](https://github.com/bounswe/bounswe2026group7/issues/424) / [#422](https://github.com/bounswe/bounswe2026group7/issues/422): Final Milestone Deliverables Report / Individual Contributions — Contributed to organising and documenting the final-milestone deliverables (this report, README rewrite, local-seed scripts used in the demo).
+
+4. **Pull Requests:**
+
+   **Authored / Implemented (selected from 60 confirmed-authored PRs)**
+   - [PR #150](https://github.com/bounswe/bounswe2026group7/pull/150): Frontend CI pipeline with GitHub Actions (test & build).
+   - [PR #224](https://github.com/bounswe/bounswe2026group7/pull/224): Auto-deploy to production droplet on push to `main`.
+   - [PR #225](https://github.com/bounswe/bounswe2026group7/pull/225): Prevent logout on page refresh.
+   - [PR #227](https://github.com/bounswe/bounswe2026group7/pull/227): Replace profile photo URL input with device file upload.
+   - [PR #295](https://github.com/bounswe/bounswe2026group7/pull/295): /notifications page from navbar dropdown.
+   - [PR #376](https://github.com/bounswe/bounswe2026group7/pull/376): Chat baseline.
+   - [PR #379](https://github.com/bounswe/bounswe2026group7/pull/379): Chat attachments.
+   - [PR #388](https://github.com/bounswe/bounswe2026group7/pull/388): Mentor-to-mentor messaging.
+   - [PR #406](https://github.com/bounswe/bounswe2026group7/pull/406): Availability grid.
+   - [PR #445](https://github.com/bounswe/bounswe2026group7/pull/445): Feed scaffold + edit/delete/restore.
+   - [PR #446](https://github.com/bounswe/bounswe2026group7/pull/446): Feed share & bookmark.
+   - [PR #458](https://github.com/bounswe/bounswe2026group7/pull/458): Meeting create flow.
+   - [PR #468](https://github.com/bounswe/bounswe2026group7/pull/468): Meeting reschedule/cancel.
+   - [PR #514](https://github.com/bounswe/bounswe2026group7/pull/514): Feed image attachments.
+   - [PR #516](https://github.com/bounswe/bounswe2026group7/pull/516): Mentor extend-mentorship modal (1/3/6 months).
+   - [PR #517](https://github.com/bounswe/bounswe2026group7/pull/517): Mentee mentor-rating prompt + avg rating.
+   - [PR #523](https://github.com/bounswe/bounswe2026group7/pull/523): Weekly calendar view.
+   - [PR #549](https://github.com/bounswe/bounswe2026group7/pull/549): My mentorships page with active/past tabs.
+   - [PR #564](https://github.com/bounswe/bounswe2026group7/pull/564): Feed near-real-time STOMP + unread badge.
+   - [PR #565](https://github.com/bounswe/bounswe2026group7/pull/565): Feed reposts and quote-shares.
+   - [PR #588](https://github.com/bounswe/bounswe2026group7/pull/588): Reporting trio (post + mentor + mentorship).
+   - [PR #590](https://github.com/bounswe/bounswe2026group7/pull/590): Admin console (user moderation + report queue).
+   - [PR #591](https://github.com/bounswe/bounswe2026group7/pull/591): Admin broadcast composer + inbox views.
+   - [PR #592](https://github.com/bounswe/bounswe2026group7/pull/592): Advanced mentor search + 3-mentor comparison modal.
+   - [PR #596](https://github.com/bounswe/bounswe2026group7/pull/596): Spam-bot defence on register (form-token + honeypot).
+   - [PR #600](https://github.com/bounswe/bounswe2026group7/pull/600): Web README rewrite + local seed flow docs.
+   - [PR #601](https://github.com/bounswe/bounswe2026group7/pull/601): Point verification email at frontend SPA route.
+   - [PR #602](https://github.com/bounswe/bounswe2026group7/pull/602): CORS allow-list incl. `http://localhost:8000`.
+   - [PR #605](https://github.com/bounswe/bounswe2026group7/pull/605): Bump SSH command_timeout to 30m for deploy.
+
+   **Co-authored**
+   - [PR #212](https://github.com/bounswe/bounswe2026group7/pull/212) (with Sami Çakmak): User logout flow.
+   - [PR #603](https://github.com/bounswe/bounswe2026group7/pull/603) (with Mehmet Bora Sarıoğlu and Burak Ögüt): Local + prod deploy fixes (env, CORS, docker-compose port alignment).
+
+   **Reviewed / Merged (teammate PRs I opened or merged into `dev`/`main` but whose commits are authored by others)**
+   - [PR #604](https://github.com/bounswe/bounswe2026group7/pull/604): Reproducible demo seed via snapshot dump/load (commits by Mehmet Bora Sarıoğlu — my `seed_local.py` and `seed_data.py` refactor commits ride along inside).
+   - [PR #594](https://github.com/bounswe/bounswe2026group7/pull/594): Mobile `.env.example` + README rewrite (Burak Ögüt).
+   - [PR #587](https://github.com/bounswe/bounswe2026group7/pull/587): Mobile feed reposts/bookmarks/STOMP (Burak Ögüt).
+   - [PR #585](https://github.com/bounswe/bounswe2026group7/pull/585): MatchingService OpenAI timeout fix (Burak Ögüt).
+   - [PR #577](https://github.com/bounswe/bounswe2026group7/pull/577): Mobile ban handling (Burak Ögüt).
+   - [PR #214](https://github.com/bounswe/bounswe2026group7/pull/214): Production-Ready Project (Beratcan Doğan).
+
 5. **AI Transparency & Documentation:**
-   - **Tool summary:** _to be filled_
+
+   - **Claude Code (Anthropic):** Used as the primary AI assistant throughout the project for feature planning, multi-file React implementation, API client design, CSS/design-system iteration, PR description drafting, debugging (CORS, STOMP, auth flows), seed-pipeline scripting, and final-milestone documentation. All significant code changes in my final-milestone PRs were developed with Claude Code assistance, with manual verification against the actual API responses and UI behaviour before opening each PR.
    - **Prompts:** [Prompts log](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Abu-Hilga)
-6. **Individual Testing Efforts:** _to be filled_
-7. **Additional Information:** _to be filled_
+
+6. **Individual Testing Efforts:**
+
+   Set up the web Vitest testing infrastructure (commit `e666717`) with a global fetch mock, and added unit/integration coverage alongside feature work. The CI pipeline I set up (`frontend-ci.yml`, [PR #150](https://github.com/bounswe/bounswe2026group7/pull/150)) runs the test/build job automatically on every web PR.
+
+   Key coverage areas:
+   - Auth API functions — happy path and edge cases (commits `94e9610`, `9e6dbe0`).
+   - `MentorshipDetailPage` — mocked `listMentorshipMeetings` to test rendering across active/ended states (commit `baf8433`).
+   - Mentorship request flow — unit tests across roles (commit `df3ad19`).
+   - HomePage and ExplorePage — fixed failing vitest tests after API changes (commit `da075e9`).
+   - Plus manual flow verification (`npm run dev` / `npm run build`) and PR-level behaviour validation on every PR before merge.
+
+7. **Additional Information:**
+
+   In addition to implementation work, I contributed to:
+   - **Cross-team PR coordination** — reviewing/merging teammate PRs (mobile, backend) when needed; resolving frontend merge conflicts during the final-milestone integration push.
+   - **README & developer onboarding** — rewrote the Web Application section of the root README ([PR #600](https://github.com/bounswe/bounswe2026group7/pull/600)) with dev / seed / prod flows.
+   - **CI/CD maintenance** — frontend pipeline ([PR #150](https://github.com/bounswe/bounswe2026group7/pull/150)), prod auto-deploy ([PR #224](https://github.com/bounswe/bounswe2026group7/pull/224)), SSH timeout bump ([PR #605](https://github.com/bounswe/bounswe2026group7/pull/605)).
+   - **Local-seed pipeline** — `scripts/seed_local.py` and the `scripts/seed_data.py` constants refactor (commits `03c211d`, `871d36f`, folded into teammate's PR #604), used by the team during demo prep. Further got improved by Mehmet Bora Sarıoğlu's much better version for seeding script. 
+
+8. **Code Highlights:**
+
+   - **Central API client** — `frontend/src/services/api.js`: shared fetch wrapper with JWT interceptor, evolved across 43 commits and reused by every page-level service.
+   - **Feed STOMP subscription + unread badge** — wired the web feed to the backend's STOMP fanout so new posts surface with a "new posts" pill without a full page reload ([PR #564](https://github.com/bounswe/bounswe2026group7/pull/564)).
+   - **Spam-bot defence on register** — form-token + honeypot fields integrated with the backend's spam scoring ([PR #596](https://github.com/bounswe/bounswe2026group7/pull/596)).
+   - **Weekly availability/meeting calendar** — drag-select availability grid + meeting overlay ([PR #406](https://github.com/bounswe/bounswe2026group7/pull/406), [PR #523](https://github.com/bounswe/bounswe2026group7/pull/523)) — the most complex single UI in my surface area.
+   - **3-mentor comparison modal in advanced search** — side-by-side comparison of AI match factor chips + LLM explanations ([PR #592](https://github.com/bounswe/bounswe2026group7/pull/592)).
+   - **Backend unblocks for the demo** — verification-email SPA redirect ([PR #601](https://github.com/bounswe/bounswe2026group7/pull/601)) and CORS allow-list fix ([PR #602](https://github.com/bounswe/bounswe2026group7/pull/602)): small backend changes that unblocked the live verification flow and the local dev frontend.
+   - **`scripts/seed_local.py` (~410 LOC)** — offline docker-compose data seeding utility, written as standalone commits and later folded into teammate's PR #604 alongside the persona seed.
+   - **CI/CD pipeline (DevOps)** — `.github/workflows/frontend-ci.yml` ([PR #150](https://github.com/bounswe/bounswe2026group7/pull/150)) for test/build on every web PR, and the production auto-deploy workflow ([PR #224](https://github.com/bounswe/bounswe2026group7/pull/224) + [PR #605](https://github.com/bounswe/bounswe2026group7/pull/605)) that ships every push to `main` to the droplet via SSH + `docker compose up --build -d`.
+
+9. **Lessons Learned:**
+
+   Working on a high-volume web codebase taught me how to scope frontend PRs tight enough to merge quickly while still landing real user-visible value. The biggest single lesson was investing in shared infrastructure early — the `api.js` client and the CI/CD pipeline saved enormous time later, but each was painful to set up before there was clear payoff. The local-seed pipeline (`scripts/seed_local.py`) felt like a detour at the time but turned out to be critical for the final demo.
+
+   On AI tooling, Claude Code accelerated almost every feature I shipped, but the discipline that mattered was verifying suggestions against the actual API responses and UI before opening the PR. Skipping that step once or twice during the busy final-milestone push produced subtle bugs that PR review caught — a useful reminder that AI assistance amplifies both speed and the cost of skipping verification.
+
+   It's important to know in what direction our project goes. Instead of carelessly implementing features that first come to mind, it's important to first draw the path and then move on.
+   However, them main headache of project is to draw that path. While code is doable for anything you want to add - the thing you want to add should also ACTUALLY BE WHAT YOU NEED. Having determined idea of project and its steps - is hardest and most important part of any project ! 
 
 ---
 
