@@ -1309,9 +1309,9 @@ All reports are attached to this wiki at [`reports/final-milestone/`](https://gi
    - [#487](https://github.com/bounswe/bounswe2026group7/issues/487) — Social-feed soft-delete + edit-history + restore + trending hashtags.
 
    **Non-Code-Related:**
-   - [#424](https://github.com/bounswe/bounswe2026group7/issues/424) — Final Milestone Deliverables Report (this report's tracking issue).
-   - [#417](https://github.com/bounswe/bounswe2026group7/issues/417) — §4.3 API Endpoints + 4 sample scenarios.
-   - [#416](https://github.com/bounswe/bounswe2026group7/issues/416) — §4.2 Status of Requirements audit.
+   - [#424](https://github.com/bounswe/bounswe2026group7/issues/424) — Final Milestone Deliverables Report: top-level umbrella issue I authored to coordinate the wiki report's 11 sub-deliverables across the team (§3 Executive Summary, §4.1–§4.7, §5 individual contributions, §6 release & setup), set the milestone freeze date, and own the wiki page structure.
+   - [#310](https://github.com/bounswe/bounswe2026group7/issues/310) — Lab 9: Requirements Review & Acceptance Testing: drove the lab-cycle deliverable that audited the SRS against the shipped backend and anchored the AT-01..AT-22 acceptance-test catalogue (subsequently realised as the Playwright + backend-integration acceptance suite documented in §4.6 / [Acceptance Tests](https://github.com/bounswe/bounswe2026group7/wiki/Acceptance-Tests)).
+   - [#490](https://github.com/bounswe/bounswe2026group7/issues/490) — Social Feed — Standards coverage (Activity Streams 2.0 + JSON-LD 1.1 + Schema.org): researched and adopted the W3C semantic-web standards for the entire feed surface, picked the vocabulary terms (AS 2.0 `Note` / `Like` / `Person` / `OrderedCollectionPage`, Schema.org `author` / `dateCreated` / `text` / `byDay`), and designed the `Accept: application/ld+json` content-negotiation model that ships in [PR #536](https://github.com/bounswe/bounswe2026group7/pull/536). The decision is documented in §4.5 of this report.
 
 4. **Pull Requests:**
 
