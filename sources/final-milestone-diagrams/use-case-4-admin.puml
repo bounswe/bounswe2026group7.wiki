@@ -1,0 +1,51 @@
+@startuml Use Case — Admin
+!theme plain
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam shadowing false
+title Admin — Moderation, User Management, Direct Messaging
+
+actor "Admin" as Admin
+
+rectangle "User Management" {
+  usecase "List users + view detail\n(with ban history)" as UC_Users
+  usecase "Ban / unban user" as UC_Ban
+  usecase "Lift a specific ban" as UC_Lift
+  usecase "Clear suspected-bot flag" as UC_BotFlag
+  usecase "View own admin context\n(GET /api/admin/me)" as UC_AdmMe
+}
+
+rectangle "Report Moderation" {
+  usecase "List / filter report queue\n(by status, target type)" as UC_Queue
+  usecase "Transition report\n(open → under review → resolved / dismissed)" as UC_Transition
+  usecase "View report detail" as UC_ReportDetail
+}
+
+rectangle "Admin Messaging" {
+  usecase "Send admin direct message\n(to a specific user)" as UC_AdmDM
+  usecase "List admin DM inbox" as UC_AdmInbox
+  usecase "Broadcast to all admins" as UC_AdmBroad
+  usecase "Mark admin broadcast read" as UC_AdmBroadRead
+}
+
+Admin --> UC_Users
+Admin --> UC_Ban
+Admin --> UC_Lift
+Admin --> UC_BotFlag
+Admin --> UC_AdmMe
+Admin --> UC_Queue
+Admin --> UC_Transition
+Admin --> UC_ReportDetail
+Admin --> UC_AdmDM
+Admin --> UC_AdmInbox
+Admin --> UC_AdmBroad
+Admin --> UC_AdmBroadRead
+
+note bottom of UC_Transition
+  State machine enforced server-side by
+  ReportStatusMachine.assertValid;
+  invalid transitions return 409.
+end note
+
+@enduml

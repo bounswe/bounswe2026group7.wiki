@@ -1,0 +1,67 @@
+@startuml Use Case — Mentor
+!theme plain
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam shadowing false
+title Mentor — Mentee Discovery, Mentorship Lifecycle (mentor side), Peer Network, Reporting
+
+actor "Mentor" as Mentor
+
+rectangle "Mentee Discovery" {
+  usecase "Browse candidate mentees" as UC_Candidates
+  usecase "View mentee public profile\n(privacy-masked)" as UC_ViewMentee
+}
+
+rectangle "Mentorship Lifecycle (mentor side)" {
+  usecase "View received requests" as UC_RecvReqs
+  usecase "Accept request" as UC_Accept
+  usecase "Reject request" as UC_Reject
+  usecase "End active mentorship" as UC_End
+  usecase "Extend mentorship duration" as UC_Extend
+  usecase "Set / update shared goal\n(joint with mentee)" as UC_Goal
+  usecase "Create / update / delete milestone" as UC_Mile
+  usecase "Add / update / delete action item" as UC_AI
+  usecase "Assign task" as UC_AssignTask
+  usecase "Review submitted task" as UC_ReviewTask
+  usecase "Schedule meeting" as UC_Schedule
+  usecase "Cancel / reschedule meeting" as UC_MeetTx
+}
+
+rectangle "Mentor Self-service" {
+  usecase "Configure mentor availability + overrides" as UC_MtAvail
+  usecase "Edit mentor profile\n(field, expertise, preferred-mentee criteria, capacity, duration)" as UC_EdProf
+  usecase "Export availability as iCal\n(RFC 5545 .ics)" as UC_Ical
+}
+
+rectangle "Peer-Mentor Network" {
+  usecase "List peer-mentor inbox" as UC_PeerInbox
+  usecase "Send peer-mentor message\n(with attachments)" as UC_PeerMsg
+}
+
+Mentor --> UC_Candidates
+Mentor --> UC_ViewMentee
+Mentor --> UC_RecvReqs
+Mentor --> UC_Accept
+Mentor --> UC_Reject
+Mentor --> UC_End
+Mentor --> UC_Extend
+Mentor --> UC_Goal
+Mentor --> UC_Mile
+Mentor --> UC_AI
+Mentor --> UC_AssignTask
+Mentor --> UC_ReviewTask
+Mentor --> UC_Schedule
+Mentor --> UC_MeetTx
+Mentor --> UC_MtAvail
+Mentor --> UC_EdProf
+Mentor --> UC_Ical
+Mentor --> UC_PeerInbox
+Mentor --> UC_PeerMsg
+
+note bottom of UC_Mile
+  Requires the shared goal to be defined
+  on the mentorship (GOAL_REQUIRED gate).
+end note
+
+@enduml

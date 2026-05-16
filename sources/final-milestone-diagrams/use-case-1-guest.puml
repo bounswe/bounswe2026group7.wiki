@@ -1,0 +1,38 @@
+@startuml Use Case — Guest
+!theme plain
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam shadowing false
+title Guest — Authentication & Account Lifecycle
+
+actor "Guest" as Guest
+
+rectangle "Authentication & Account Lifecycle" {
+  usecase "Fetch signup form token" as UC_FormTok
+  usecase "Register account" as UC_Reg
+  usecase "Verify email" as UC_Verify
+  usecase "Resend verification email" as UC_Resend
+  usecase "Log in" as UC_Login
+  usecase "Request password reset" as UC_Forgot
+  usecase "Validate reset token" as UC_VTok
+  usecase "Reset password" as UC_Reset
+}
+
+Guest --> UC_FormTok
+Guest --> UC_Reg
+Guest --> UC_Verify
+Guest --> UC_Resend
+Guest --> UC_Login
+Guest --> UC_Forgot
+Guest --> UC_VTok
+Guest --> UC_Reset
+
+note bottom of UC_Reg
+  Spam-bot defence: form-token + honeypot fields,
+  enforced by SpamDetectionService.
+  Trips an auto-ban via the AFTER_COMMIT listener
+  on registration if the signal threshold is crossed.
+end note
+
+@enduml

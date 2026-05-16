@@ -1,0 +1,59 @@
+@startuml Use Case — System / Scheduler
+!theme plain
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam shadowing false
+title System / Scheduler — Background Jobs & Inline Auto-actions
+
+actor "System /\nScheduler" as Sys
+
+rectangle "Scheduled Sweeps (@Scheduled cron jobs)" {
+  usecase "Auto-cancel unconfirmed meetings" as UC_AutoMeet
+  usecase "Auto-complete expired mentorships" as UC_AutoMen
+  usecase "Send meeting reminders\n(T-24h, T-1h)" as UC_RemindMeet
+  usecase "Send milestone / task reminders" as UC_RemindTask
+  usecase "Prune orphan attachments" as UC_Prune
+  usecase "Refresh trending hashtags MV" as UC_RefTrend
+  usecase "Fire match-changed notifications" as UC_MatchNotif
+  usecase "Expire bans" as UC_BanExp
+  usecase "Purge expired auth tokens" as UC_PurgeTokens
+  usecase "Purge old bot-signal rows" as UC_PurgeBot
+  usecase "Hard-delete expired soft-deleted posts" as UC_PurgeFeed
+}
+
+rectangle "Inline Auto-actions (AFTER_COMMIT)" {
+  usecase "Impose auto-ban\n(excessive cancellations)" as UC_AutoBanCancel
+  usecase "Impose auto-ban\n(suspected bot signup)" as UC_AutoBanBot
+  usecase "Fan out feed-post to followers\n(STOMP)" as UC_Fanout
+  usecase "Update bandit posteriors\n(For-You ranker)" as UC_Bandit
+}
+
+Sys --> UC_AutoMeet
+Sys --> UC_AutoMen
+Sys --> UC_RemindMeet
+Sys --> UC_RemindTask
+Sys --> UC_Prune
+Sys --> UC_RefTrend
+Sys --> UC_MatchNotif
+Sys --> UC_BanExp
+Sys --> UC_PurgeTokens
+Sys --> UC_PurgeBot
+Sys --> UC_PurgeFeed
+Sys --> UC_AutoBanCancel
+Sys --> UC_AutoBanBot
+Sys --> UC_Fanout
+Sys --> UC_Bandit
+
+note bottom of UC_AutoMen
+  Per-row REQUIRES_NEW transaction so a
+  single failure doesn't abort the sweep.
+end note
+
+note bottom of UC_Bandit
+  Runs on a SECOND Hikari connection
+  (the reason the prod pool was bumped
+  from 10 → 20 in application-prod.properties).
+end note
+
+@enduml

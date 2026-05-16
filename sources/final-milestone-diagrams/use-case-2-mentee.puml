@@ -1,0 +1,63 @@
+@startuml Use Case — Mentee
+!theme plain
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam shadowing false
+title Mentee — Discovery, Mentorship Lifecycle (mentee side), Social, Reporting
+
+actor "Mentee" as Mentee
+
+rectangle "Mentor Discovery" {
+  usecase "Browse mentor matches\n(matching ranker)" as UC_Matches
+  usecase "Filter mentors\n(availability / duration / distance / score)" as UC_FiltMentors
+  usecase "View mentor public profile" as UC_ViewMentor
+}
+
+rectangle "Mentorship Lifecycle (mentee side)" {
+  usecase "Send mentorship request" as UC_SendReq
+  usecase "Cancel own pending request" as UC_CancelReq
+  usecase "View sent requests" as UC_SentReqs
+  usecase "Cancel active mentorship" as UC_CancelMen
+  usecase "Submit task work" as UC_SubmitTask
+  usecase "Toggle action item complete" as UC_ToggleAI
+  usecase "Rate mentor (after termination)" as UC_Rate
+  usecase "Set / update shared goal\n(joint with mentor)" as UC_Goal
+}
+
+rectangle "Mentee Self-service" {
+  usecase "Configure mentee availability slots" as UC_MeAvail
+  usecase "Edit mentee profile\n(goals, interests, skills, major)" as UC_EdProf
+}
+
+rectangle "Social & Reporting (mentee)" {
+  usecase "Create / interact with feed posts" as UC_Feed
+  usecase "Follow / unfollow users" as UC_Follow
+  usecase "Report mentor / post" as UC_Report
+}
+
+Mentee --> UC_Matches
+Mentee --> UC_FiltMentors
+Mentee --> UC_ViewMentor
+Mentee --> UC_SendReq
+Mentee --> UC_CancelReq
+Mentee --> UC_SentReqs
+Mentee --> UC_CancelMen
+Mentee --> UC_SubmitTask
+Mentee --> UC_ToggleAI
+Mentee --> UC_Rate
+Mentee --> UC_Goal
+Mentee --> UC_MeAvail
+Mentee --> UC_EdProf
+Mentee --> UC_Feed
+Mentee --> UC_Follow
+Mentee --> UC_Report
+
+note bottom of UC_CancelReq
+  Recorded by BanService.
+  Crossing the cancellation threshold
+  triggers an automatic temporary ban
+  (<<extend>> Impose auto-ban).
+end note
+
+@enduml
