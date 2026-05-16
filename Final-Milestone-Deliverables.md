@@ -318,6 +318,7 @@ curl -X GET "https://api.example.com/search?..." \
    - Implemented or supported notification UI updates for new notification types.
    - Fixed API authorization/header handling in the frontend service layer.
    - Added documentation support for web-mobile feature parity tracking and AI transparency.
+   - Fixed navbar/profile dropdown count synchronization by removing dummy values and connecting dropdown stats to shared dashboard state.
 
 
 3. **Significant Issues:**
