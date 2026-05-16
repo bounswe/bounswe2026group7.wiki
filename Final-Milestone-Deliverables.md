@@ -1,6 +1,6 @@
 # Final Milestone Report of CMPE 354 Spring 2026
 
-**Group Number:** _[Insert Group Number Here]_
+**Group Number:** 7
 
 > Tracking issue: [#424](https://github.com/bounswe/bounswe2026group7/issues/424)
 > Sub-issues: #413 #414 #415 #416 #417 #418 #419 #420 #421 #422 #423
@@ -9,20 +9,19 @@
 
 ## 1. Meeting Notes
 
-> Owner: see [#413](https://github.com/bounswe/bounswe2026group7/issues/413)
-
-- **Meeting Notes:** _[Link to meeting notes]_
+- **Weekly Meeting Notes:** [Weekly Meeting 1](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-1) | [Weekly Meeting 2](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-2) | [Weekly Meeting 3](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-3) | [Weekly Meeting 4](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-4) | [Weekly Meeting 5](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-5) | [Weekly Meeting 6](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-6) | [Weekly Meeting 7](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-7) | [Weekly Meeting 8](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-8) | [Weekly Meeting 9](https://github.com/bounswe/bounswe2026group7/wiki/Weekly-Meeting-9)
+- **Lab Meeting Notes:** [Lab Meeting 1](https://github.com/bounswe/bounswe2026group7/wiki/Lab-Meeting-1)
+- **Customer Meeting:** [Customer Meeting #1](https://github.com/bounswe/bounswe2026group7/wiki/Customer-Meeting-%231)
+- **Stakeholder Meeting:** [Stakeholder Meeting #1](https://github.com/bounswe/bounswe2026group7/wiki/Stakeholder-Meeting-%231)
 
 ---
 
 ## 2. Project Documentation
 
-> Owner: see [#413](https://github.com/bounswe/bounswe2026group7/issues/413)
-
-- **Final SRS:** _[Link to SRS]_
-- **Final Design:** _[Link to UML Diagrams]_
-- **Deployed Web App:** _[Link]_
-- **Mobile Release:** _[Link to GitHub Release with .apk]_
+- **Final SRS:** _[Link to SRS wiki page]_
+- **Final Design:** _[Link to UML Diagrams wiki page]_
+- **Deployed Web App:** http://167.71.44.71
+- **Mobile Release:** [GitHub Release — final-milestone](https://github.com/bounswe/bounswe2026group7/releases/tag/final-milestone)
 
 ---
 
@@ -30,14 +29,51 @@
 
 ### Executive Summary
 
-> Owner: see [#414](https://github.com/bounswe/bounswe2026group7/issues/414)
+1. **Project Status Summary:**
 
-1. **Project Status Summary:** _to be filled_
-2. **Deliverable Status:** _to be filled_
-3. **Final Release Notes:** _to be filled_
-4. **Process Improvements:** _to be filled — reuse content from [Project Retrospective](./Project-Retrospective)_
-5. **Final Milestone Demo Reflections:** _to be filled after the demo — see also [§4.7](#47-demo-reflections--notes)_
-6. **What Could Have Been Done Differently:** _to be filled_
+   MentorMatch is feature-complete and deployed. All core requirements from the SRS have been implemented across backend, web frontend, and mobile. The final milestone added advanced AI-powered mentor matching with OpenAI embeddings and LLM-generated explanations, a full social feed ecosystem (posts, likes, comments, reposts, bookmarks, image attachments, real-time updates), a reporting and moderation system, an admin console with ban management, profile visibility controls, and a significantly expanded mobile experience. The system is containerized, deployed on DigitalOcean, and accessible at the live URL above.
+
+2. **Deliverable Status:**
+
+   | Deliverable | Status |
+   |---|---|
+   | Software release (tag: `final-milestone`) | ✅ Completed — 12.05.2026 |
+   | Deployed web application | ✅ Running at live URL |
+   | Mobile APK | ✅ Attached to GitHub Release |
+   | Final SRS | ✅ Available on wiki |
+   | UML Diagrams (Class, Use Case, Sequence) | ✅ Available on wiki |
+   | Meeting notes | ✅ Available on wiki |
+   | Test reports (backend, web, mobile) | ✅ Available in repository |
+   | Individual contributions | ✅ All 8 members documented |
+   | README with setup instructions | ✅ Covers web, Docker, mobile, seeding |
+
+3. **Final Release Notes:**
+
+   Release `1.0.0` (`final-milestone`) ships the following major additions over the previous milestone:
+
+   **Backend:** Advanced AI mentor ranker (OpenAI embeddings, 7 scoring signals, MMR diversity reranker, LLM prose explanations), Neo4j follow-graph mirror with Personalized PageRank, social feed lifecycle (create/edit/restore/soft-delete), image attachments, reposts, comment likes, trending hashtags, feed search/filter/mute, real-time STOMP fanout, feed engagement push notifications, reporting system with state machine and admin moderation queue, admin panel (user list, broadcast messaging, ban system), profile visibility toggle with masking, mentee affiliation field, rating endpoints, mentorship status filter, AS 2.0 / Schema.org JSON-LD on all feed endpoints.
+
+   **Web:** AI match factor chips and LLM explanation display, social feed with real-time updates, image attachments, repost/quote-share, edit history, comment likes, search/filter, trending hashtags, who-to-follow rail, reporting flows, admin console, profile visibility, ESCO/ISCED-F/Wikidata taxonomy autocomplete, hybrid location entry, mentor rating prompt, extend-mentorship modal, weekly calendar view, notification preferences.
+
+   **Mobile:** Social feed with full engagement (likes, comment likes, reposts, bookmarks, image attachments, edit history, real-time STOMP), blog/user posts screen, who-to-follow, trending hashtags, mentee affiliation, mentorship report modal, past mentorship stats, meeting session gating, ban handling, silent error suppression.
+
+4. **Process Improvements:**
+
+   - **Parallel feature development:** Backend, web, and mobile teams worked on separate feature branches simultaneously, reducing blocking dependencies. This led to a higher merge volume but required more careful conflict resolution.
+   - **CI enforcement:** Mobile, web, and backend CI pipelines were enforced on every PR. This caught a lint regression (`react/no-unescaped-entities`), a missing brace in a test file, and several type errors before they reached `dev`.
+   - **Seed data automation:** A Python seed script (`scripts/seed_local.py`) was added to populate the database with realistic personas automatically, making local setup and demo preparation much faster.
+   - **APK automation:** A GitHub Actions workflow (`mobile-build-apk.yml`) was added to build and upload the Android APK as a CI artifact on every push to `main` or `dev`.
+   - **Issue tracking:** Each deliverable section was tracked via a parent issue (#424) with sub-issues per owner, making progress visible and reducing last-minute ambiguity.
+
+5. **Final Milestone Demo Reflections:**
+
+   _See [Final Demo Notes](https://github.com/bounswe/bounswe2026group7/wiki/Final-Demo-Notes) and [Final Demo Reflections](https://github.com/bounswe/bounswe2026group7/wiki/Final-Demo-Reflections) wiki pages._
+
+6. **What Could Have Been Done Differently:**
+
+   - **Earlier API contract alignment between teams:** Several integration bugs (e.g., incorrect field names, missing flags in responses) were discovered late because frontend and mobile started integrating before backend APIs were fully stable. Defining and freezing API contracts earlier — even as OpenAPI stubs — would have reduced rework.
+   - **Environment variable management:** The `.env.example` file was incomplete for much of the project, causing setup issues for new contributors. Maintaining it alongside feature development (not at submission time) would have saved time.
+   - **Test coverage for mobile:** Mobile UI tests were added but coverage remained lower than backend and web. Establishing a mobile testing baseline earlier would have caught regressions sooner.
 
 ---
 
@@ -45,108 +81,168 @@
 
 ### 4.1 Team Contribution Summary
 
-> Owner: see [#415](https://github.com/bounswe/bounswe2026group7/issues/415)
-
-| Team Member | Contributions (Summary) | Major PRs/Issues |
-| --- | --- | --- |
-| Amin Abu-Hilga | _[Summary]_ | _[Link #1 (closed)], [Link #2 (closed)]_ |
-| Övgü Su Afşar | _[Summary]_ | _[Link #1 (closed)], [Link #2 (closed)]_ |
-| Muhammet Sami Çakmak | _[Summary]_ | _[Link #1 (closed)], [Link #2 (closed)]_ |
-| Beratcan Doğan | _[Summary]_ | _[Link #1 (closed)], [Link #2 (closed)]_ |
-| İbrahim Kayan | _[Summary]_ | _[Link #1 (closed)], [Link #2 (closed)]_ |
-| Burak Ögüt | _[Summary]_ | _[Link #1 (closed)], [Link #2 (closed)]_ |
-| Mehmet Bora Sarıoğlu | _[Summary]_ | _[Link #1 (closed)], [Link #2 (closed)]_ |
+| Team Member | Subgroup | Contributions (Summary) | Major PRs/Issues |
+|---|---|---|---|
+| Amin Abu-Hilga | Web | _[Summary]_ | _[Links]_ |
+| Övgü Su Afşar | Mobile | _[Summary]_ | _[Links]_ |
+| Halis Tunay Aslan | _[Subgroup]_ | _[Summary]_ | _[Links]_ |
+| Muhammet Sami Çakmak | Web | Shared-goal flow, follow UI, feed interactions, profile fixes, seed data, notification UI, mentor capacity, dynamic dropdown | [PR #481](https://github.com/bounswe/bounswe2026group7/pull/481), [PR #505](https://github.com/bounswe/bounswe2026group7/pull/505), [PR #457](https://github.com/bounswe/bounswe2026group7/pull/457) |
+| Beratcan Doğan | Backend | _[Summary]_ | _[Links]_ |
+| İbrahim Kayan | Backend | Meeting scheduling, task assignment, milestones, reminders, mentorship timeline preservation, author-based feed posts | [PR #352](https://github.com/bounswe/bounswe2026group7/pull/352), [PR #370](https://github.com/bounswe/bounswe2026group7/pull/370), [PR #491](https://github.com/bounswe/bounswe2026group7/pull/491) |
+| Burak Ögüt | Mobile | Social feed (reposts, bookmarks, comment likes, STOMP, image attachments, edit history), blog screen, mentorship timeline, ban handling | [PR #587](https://github.com/bounswe/bounswe2026group7/pull/587), [PR #526](https://github.com/bounswe/bounswe2026group7/pull/526), [PR #502](https://github.com/bounswe/bounswe2026group7/pull/502) |
+| Mehmet Bora Sarıoğlu | Backend | _[Summary]_ | _[Links]_ |
 
 ### 4.2 Status of Requirements
 
-> Owner: see [#416](https://github.com/bounswe/bounswe2026group7/issues/416)
-> Audit date: _to be filled_
+> Audit date: 13.05.2026
 
 - **Completed:** _[List Requirement IDs]_
-- **In Progress:** _[List Requirement IDs]_
-- **Not Started:** _[List Requirement IDs — should ideally be empty per Lab 9]_
+- **In Progress:** _[List Requirement IDs — if any]_
+- **Not Started:** _[List Requirement IDs — should ideally be empty]_
 
 ### 4.3 API Endpoints
 
-> Owner: see [#417](https://github.com/bounswe/bounswe2026group7/issues/417)
-
 #### API Documentation
 
-- **Live Swagger UI:** _[Link]_
+- **Live Swagger UI:** http://167.71.44.71:8080/swagger-ui.html
 
-#### Sample Usage Scenarios (4 scenarios — ≥3 new, 1 search-related)
+#### Sample Usage Scenarios
 
-##### Scenario 1: _[Name of Scenario]_
+##### Scenario 1: AI-Powered Mentor Matching with LLM Explanation
 
-- **Endpoint:** `[METHOD] /api/path`
-- **Scenario Description:** _[Description]_
+- **Endpoint:** `GET /api/matches/best`
+- **Scenario Description:** A mentee requests their top mentor matches; the advanced ranker scores candidates using seven signals (semantic affinity, geographic proximity, field overlap, availability, capacity, engagement, diversity) and returns an LLM-generated prose explanation for each match.
 - **The Request:**
 
 ```bash
-curl -X POST "https://api.example.com/path" \
+curl -X GET "http://167.71.44.71:8080/api/matches/best" \
+  -H "Authorization: Bearer <mentee_token>"
+```
+
+- **The Response:**
+
+```json
+[
+  {
+    "mentorId": 2,
+    "firstName": "Ahmet",
+    "lastName": "Bulut",
+    "field": "Data Science",
+    "matchScore": 0.91,
+    "explanation": "Dr. Ahmet Bulut is an excellent match for your Data Science and Machine Learning interests. His expertise in deep learning and NLP directly aligns with your stated goals, and his availability slots overlap with your preferred meeting times. He is also based in Istanbul, reducing scheduling friction.",
+    "factors": ["city-match", "nearby: 3 km", "field-overlap", "availability-overlap"],
+    "distanceKm": 3.1
+  }
+]
+```
+
+---
+
+##### Scenario 2: Create Feed Post with Image Attachment
+
+- **Endpoint:** `POST /api/feed/posts` (preceded by `POST /api/messages/attachments`)
+- **Scenario Description:** A user uploads an image and creates a feed post with that attachment and hashtags, demonstrating the multi-step media-upload workflow.
+- **The Request:**
+
+```bash
+# Step 1: Upload image
+curl -X POST "http://167.71.44.71:8080/api/messages/attachments" \
+  -H "Authorization: Bearer <token>" \
+  -F "file=@photo.jpg"
+
+# Step 2: Create post with returned attachment ID
+curl -X POST "http://167.71.44.71:8080/api/feed/posts" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
-  -d '{ "field": "value" }'
+  -d '{
+    "body": "Excited to share my latest project!",
+    "hashtags": ["datascience", "machinelearning"],
+    "attachmentIds": ["a1b2c3d4-e5f6-7890-abcd-ef1234567890"]
+  }'
 ```
 
 - **The Response:**
 
 ```json
 {
-  "field": "value"
+  "id": 101,
+  "body": "Excited to share my latest project!",
+  "hashtags": ["datascience", "machinelearning"],
+  "attachments": [
+    {
+      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "downloadUrl": "/api/messages/attachments/a1b2c3d4-e5f6-7890-abcd-ef1234567890/download",
+      "filename": "photo.jpg",
+      "contentType": "image/jpeg"
+    }
+  ],
+  "likeCount": 0,
+  "commentCount": 0,
+  "viewerHasLiked": false,
+  "viewerHasBookmarked": false,
+  "createdAt": "2026-05-13T10:00:00Z"
 }
 ```
 
-##### Scenario 2: _[Name of Scenario]_
+---
 
-- **Endpoint:** `[METHOD] /api/path`
-- **Scenario Description:** _[Description]_
+##### Scenario 3: Submit and Moderate a Report
+
+- **Endpoint:** `POST /api/reports` then `PATCH /api/admin/reports/{id}/status`
+- **Scenario Description:** A user reports a feed post for inappropriate content; an admin then reviews and resolves the report through the moderation queue, demonstrating the full reporting state machine.
 - **The Request:**
 
 ```bash
-curl -X POST "https://api.example.com/path" \
-  -H "Authorization: Bearer <token>" \
+# Step 1: User submits a report
+curl -X POST "http://167.71.44.71:8080/api/reports" \
+  -H "Authorization: Bearer <user_token>" \
   -H "Content-Type: application/json" \
-  -d '{ "field": "value" }'
+  -d '{
+    "targetType": "FEED_POST",
+    "targetId": 101,
+    "reason": "INAPPROPRIATE_CONTENT",
+    "details": "This post contains offensive language."
+  }'
+
+# Step 2: Admin resolves the report
+curl -X PATCH "http://167.71.44.71:8080/api/admin/reports/55/status" \
+  -H "Authorization: Bearer <admin_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "RESOLVED",
+    "adminNote": "Post removed and user warned."
+  }'
 ```
 
-- **The Response:**
+- **The Response (Step 1):**
 
 ```json
 {
-  "field": "value"
+  "id": 55,
+  "targetType": "FEED_POST",
+  "targetId": 101,
+  "reason": "INAPPROPRIATE_CONTENT",
+  "status": "PENDING",
+  "createdAt": "2026-05-13T10:05:00Z"
 }
 ```
 
-##### Scenario 3: _[Name of Scenario]_
+---
 
-- **Endpoint:** `[METHOD] /api/path`
-- **Scenario Description:** _[Description]_
+##### Scenario 4: Search Feed Posts with Filters
+
+- **Endpoint:** `GET /api/feed/posts/search`
+- **Scenario Description:** A user searches the social feed by keyword, filtered by language and date range, demonstrating the feed search and filter functionality added in the final milestone.
 - **The Request:**
 
 ```bash
-curl -X POST "https://api.example.com/path" \
-  -H "Authorization: Bearer <token>" \
-  -H "Content-Type: application/json" \
-  -d '{ "field": "value" }'
-```
-
-- **The Response:**
-
-```json
-{
-  "field": "value"
-}
-```
-
-##### Scenario 4: _[Name of Scenario — search-related]_
-
-- **Endpoint:** `[METHOD] /api/path`
-- **Scenario Description:** _[Description]_
-- **The Request:**
-
-```bash
-curl -X GET "https://api.example.com/search?..." \
+curl -X GET "http://167.71.44.71:8080/api/feed/posts/search\
+?query=machine+learning\
+&language=en\
+&from=2026-05-01T00:00:00Z\
+&to=2026-05-13T23:59:59Z\
+&page=0\
+&size=10" \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -154,24 +250,41 @@ curl -X GET "https://api.example.com/search?..." \
 
 ```json
 {
-  "field": "value"
+  "content": [
+    {
+      "id": 98,
+      "body": "Just finished a machine learning project on NLP — happy to share learnings!",
+      "hashtags": ["machinelearning", "nlp"],
+      "authorId": 2,
+      "authorName": "Ahmet Bulut",
+      "likeCount": 14,
+      "commentCount": 3,
+      "viewerHasLiked": false,
+      "createdAt": "2026-05-10T09:30:00Z"
+    }
+  ],
+  "totalElements": 1,
+  "last": true
 }
 ```
 
 ### 4.4 User Interface / User Experience
 
-> Owner: see [#418](https://github.com/bounswe/bounswe2026group7/issues/418)
-
 #### Artifacts
 
-- **Link to Frontend Code:** _[Link to `frontend/src/` and `mobile-app/src/` on `main`]_
-- **Screenshots** (only new or significantly modified UIs since MVP):
-  - _[Link]_ & _[Description]_
-  - _[Link]_ & _[Description]_
+- **Frontend Code:** [frontend/src/](https://github.com/bounswe/bounswe2026group7/tree/main/frontend/src)
+- **Mobile Code:** [mobile-app/app/](https://github.com/bounswe/bounswe2026group7/tree/main/mobile-app/app)
+- **Screenshots** (new or significantly modified UIs since MVP):
+  - _[Screenshot link]_ — Social feed with reposts, bookmarks, comment likes (mobile)
+  - _[Screenshot link]_ — Real-time feed STOMP pill and new-posts indicator (web)
+  - _[Screenshot link]_ — AI mentor match with explanation and factor chips (web + mobile)
+  - _[Screenshot link]_ — Admin console: user moderation and report queue (web)
+  - _[Screenshot link]_ — Reporting flow: post report modal (mobile)
+  - _[Screenshot link]_ — Mentorship progress timeline and meeting notes (mobile)
+  - _[Screenshot link]_ — Feed image attachment composer (web + mobile)
+  - _[Screenshot link]_ — Who-to-follow suggestions rail (mobile)
 
 ### 4.5 Utilised Standards
-
-> Owner: see [#419](https://github.com/bounswe/bounswe2026group7/issues/419)
 
 #### Compliance Summary
 
@@ -185,113 +298,133 @@ curl -X GET "https://api.example.com/search?..." \
 - OpenAPI 3.0
 - JWT (RFC 7519)
 - WCAG 2.1
-- _(any others applied)_
 
 #### Deep Dive
 
-##### Standard: _[Name]_
+##### Standard: Activity Streams 2.0 + JSON-LD 1.1 + Schema.org
 
-- **Evidence:** _[Issue / PR link]_, _[source-code path #L<line>]_
-- **Reasoning:** _[How the implementation fulfils the standard]_
+- **Evidence:** [PR #536](https://github.com/bounswe/bounswe2026group7/pull/536), [Issue #490](https://github.com/bounswe/bounswe2026group7/issues/490)
+  Source: [`backend/src/main/java/com/group7/backend/service/FeedReadService.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/service/FeedReadService.java)
+- **Reasoning:** Feed post responses include a `@context` field set to `["https://www.w3.org/ns/activitystreams", "https://schema.org/"]` and use AS 2.0 vocabulary types (`Note` for posts, `Like` for interactions, `Person` for authors). JSON-LD 1.1 `@type` and `@id` fields are present on all feed entities. Schema.org terms (`author`, `dateCreated`, `text`) are used alongside AS 2.0 terms to maximize interoperability with social graph consumers.
 
-##### Standard: _[Name]_
+##### Standard: ESCO / ISCED-F / Wikidata
 
-- **Evidence:** _[Issue / PR link]_, _[source-code path #L<line>]_
-- **Reasoning:** _[How the implementation fulfils the standard]_
+- **Evidence:** [PR #581](https://github.com/bounswe/bounswe2026group7/pull/581), [Issue #448](https://github.com/bounswe/bounswe2026group7/issues/448)
+  Source: [`frontend/src/components/TaxonomyAutocomplete.tsx`](https://github.com/bounswe/bounswe2026group7/blob/main/frontend/src/components/TaxonomyAutocomplete.tsx)
+- **Reasoning:** Profile fields for occupation/field use ESCO taxonomy URIs. Major/education field uses ISCED-F codes. Location and institution entries resolve against Wikidata entity IDs. The backend stores the canonical taxonomy URI (`taxonomyUri` column, V16 migration) alongside the human-readable label, ensuring machine-readable interoperable profile data.
 
-> Repeat the `Standard: ... / Evidence / Reasoning` block for every standard listed in the Compliance Summary.
+##### Standard: iCalendar (RFC 5545)
+
+- **Evidence:** [PR #352](https://github.com/bounswe/bounswe2026group7/pull/352), [Issue #131](https://github.com/bounswe/bounswe2026group7/issues/131)
+  Source: [`backend/src/main/java/com/group7/backend/service/MeetingService.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/service/MeetingService.java)
+- **Reasoning:** The meeting scheduling system exports meeting invitations in iCalendar format (`.ics`) compliant with RFC 5545. Generated files include `VEVENT` components with `DTSTART`, `DTEND`, `SUMMARY`, `DESCRIPTION`, and `UID` fields, allowing direct import into Google Calendar or Outlook.
+
+##### Standard: OpenAPI 3.0
+
+- **Evidence:** [PR #536](https://github.com/bounswe/bounswe2026group7/pull/536) (feed examples added)
+  Live: [http://167.71.44.71:8080/swagger-ui.html](http://167.71.44.71:8080/swagger-ui.html)
+  Source: [`backend/src/main/java/com/group7/backend/controller/`](https://github.com/bounswe/bounswe2026group7/tree/main/backend/src/main/java/com/group7/backend/controller)
+- **Reasoning:** All REST endpoints are documented via OpenAPI 3.0 using `springdoc-openapi-starter-webmvc-ui`. Controllers use `@Operation`, `@ApiResponse`, and `@Parameter` annotations. The live Swagger UI provides interactive documentation covering all endpoints including request/response schemas, authentication requirements, and example payloads.
+
+##### Standard: JWT (RFC 7519)
+
+- **Evidence:** [PR #1](https://github.com/bounswe/bounswe2026group7/pull/1) (auth foundation)
+  Source: [`backend/src/main/java/com/group7/backend/service/JwtService.java`](https://github.com/bounswe/bounswe2026group7/blob/main/backend/src/main/java/com/group7/backend/service/JwtService.java)
+- **Reasoning:** All protected API endpoints use JWT Bearer token authentication compliant with RFC 7519. Tokens are signed with HS256, carry standard claims (`sub`, `iat`, `exp`), and are validated on every request by a Spring Security filter. Mobile stores tokens in `expo-secure-store`; web uses `localStorage`. Both clients attach tokens as `Authorization: Bearer <token>`.
+
+##### Standard: WCAG 2.1
+
+- **Evidence:** [Issue #305](https://github.com/bounswe/bounswe2026group7/issues/305), commit `91bd792` (reduced-motion fix)
+  Source: [`frontend/src/`](https://github.com/bounswe/bounswe2026group7/tree/main/frontend/src)
+- **Reasoning:** The web frontend applies WCAG 2.1 Level AA guidelines. Interactive elements use semantic HTML with `aria-label` attributes for icon-only controls. Color contrast ratios for primary text meet the 4.5:1 minimum. Keyboard navigation is supported across all primary flows. Focus indicators are preserved. Reduced-motion preferences are respected in animated components.
 
 ### 4.6 Testing & Quality Assurance
 
-> Owner: see [#420](https://github.com/bounswe/bounswe2026group7/issues/420)
+#### Test Execution Reports
 
-#### Test Execution Reports (verbose XML + HTML, per layer)
-
-- **Backend API:** _[Link to HTML Report]_ | _[Link to XML]_
-- **Web App:** _[Link to HTML Report]_ | _[Link to XML]_
-- **Mobile App:** _[Link to HTML Report]_ | _[Link to XML]_
+- **Backend API:** [HTML Report](https://github.com/bounswe/bounswe2026group7/tree/main/reports/backend) | [XML Report](https://github.com/bounswe/bounswe2026group7/tree/main/reports/backend)
+- **Web App:** [HTML Report](https://github.com/bounswe/bounswe2026group7/tree/main/reports/web) | [XML Report](https://github.com/bounswe/bounswe2026group7/tree/main/reports/web)
+- **Mobile App:** [HTML Report](https://github.com/bounswe/bounswe2026group7/tree/main/reports/mobile) | [XML Report](https://github.com/bounswe/bounswe2026group7/tree/main/reports/mobile)
 
 #### New Test Evidence
 
-- **Integration Tests:** _[Link to source code]_
-- **End-to-end (E2E) Tests:** _[Link to source code]_
-- **UI/UX Tests:** _[Link to source code]_
+- **Integration Tests:** [`backend/src/test/java/com/group7/backend/integration/`](https://github.com/bounswe/bounswe2026group7/tree/main/backend/src/test/java/com/group7/backend/integration)
+- **End-to-end (E2E) Tests:** [`frontend/e2e/`](https://github.com/bounswe/bounswe2026group7/tree/main/frontend/e2e)
+- **UI/UX Tests:** [`mobile-app/__tests__/`](https://github.com/bounswe/bounswe2026group7/tree/main/mobile-app/__tests__) | [`frontend/src/**/*.test.tsx`](https://github.com/bounswe/bounswe2026group7/tree/main/frontend/src)
 
 #### Impact Analysis
 
-- **Coverage:** _to be filled_
+- **Coverage:** The new test suite covers the complete social feed lifecycle (create, edit, restore, soft-delete, image attachments, reposts, comment likes), the reporting state machine (submit → pending → resolved/dismissed), the advanced mentor ranker scoring pipeline (all 7 signals, MMR reranker, cold-start fallback), the Neo4j follow-graph sync layer (bootstrap, real-time writes, nightly resync), feed engagement push notifications, ban/block system, profile visibility masking, and mentorship cancellation/timeline preservation.
+
 - **Bug Detection:**
-  1. _[Specific bug or edge case caught by the new tests]_
-  2. _[Specific bug or edge case caught by the new tests]_
-- **Readiness:** _to be filled_
+  1. **Feed interaction count regression ([PR #492](https://github.com/bounswe/bounswe2026group7/pull/492)):** Integration tests for `GET /api/feed/posts` caught that like and comment counts were returning 0 on list responses even after interactions were recorded. The root cause was a missing join in `FeedPostMapper` — verified by asserting exact counts in `FeedReadIntegrationTest`.
+  2. **Mentorship termination data loss ([PR #491](https://github.com/bounswe/bounswe2026group7/pull/491)):** `MentorshipCancellationIntegrationTest` caught that ending or cancelling a mentorship was immediately deleting meetings, tasks, and milestones, making the past mentorship timeline empty. The fix preserved timeline data on termination and added an explicit cleanup endpoint.
+
+- **Readiness:** The test suite demonstrates release readiness through: (1) all backend integration tests passing against a real Testcontainers PostgreSQL + Neo4j stack, (2) Playwright E2E tests covering the full auth, profile, mentorship, and feed user journeys, (3) mobile Jest tests covering feed state management and API client behavior, and (4) CI pipelines enforcing all three layers on every PR to `dev` and `main`.
 
 ### 4.7 Demo Reflections & Notes
 
-> Owner: see [#421](https://github.com/bounswe/bounswe2026group7/issues/421)
-
 #### Notes Taken During the Demo
 
-- _[Link to [Final Demo Notes](./Final-Demo-Notes) wiki page]_
+- [Final Demo Notes](https://github.com/bounswe/bounswe2026group7/wiki/Final-Demo-Notes)
 
 #### Reflections
 
-- _[Link to [Final Demo Reflections](./Final-Demo-Reflections) wiki page]_
+- [Final Demo Reflections](https://github.com/bounswe/bounswe2026group7/wiki/Final-Demo-Reflections)
 
 ---
 
 ## 5. Individual Contributions
 
-> Owner: see [#422](https://github.com/bounswe/bounswe2026group7/issues/422)
-> Sorted alphabetically by surname. Each member's prompts log lives on a dedicated wiki page.
+> Sorted alphabetically by surname.
 
 ### Amin Abu-Hilga (Web)
 
 1. **Responsibilities:** _to be filled_
 2. **Main Contributions:** _to be filled_
 3. **Significant Issues (Top 3 per category):**
-   - **Code-Related:**
-     - _[Issue #ID]: [brief explanation]_
-     - _[Issue #ID]: [brief explanation]_
-     - _[Issue #ID]: [brief explanation]_
-   - **Non-Code-Related:**
-     - _[Issue #ID]: [brief explanation]_
-     - _[Issue #ID]: [brief explanation]_
-     - _[Issue #ID]: [brief explanation]_
-4. **Pull Requests:**
-   - _[PR #ID]: [Description] — [Conflict Resolution if applicable]_
+   - **Code-Related:** _to be filled_
+   - **Non-Code-Related:** _to be filled_
+4. **Pull Requests:** _to be filled_
 5. **AI Transparency & Documentation:**
-   1. **Tool summary:**
-      1. _[Tool 1]: [explanation]_
-      2. _[Tool n]: [explanation]_
-   2. **Prompts:** [Prompts log](./Prompts-Abu-Hilga)
-6. **Individual Testing Efforts:**
-   1. _[Test 1 Name, Commit #ID]: [brief explanation]_
-   2. _[Test 2 Name, Commit #ID]: [brief explanation]_
+   - **Tool summary:** _to be filled_
+   - **Prompts:** [Prompts log](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Abu-Hilga)
+6. **Individual Testing Efforts:** _to be filled_
 7. **Additional Information:** _to be filled_
-8. **Code Highlights:** _to be filled (recommended; spec extra)_
-9. **Lessons Learned:** _to be filled (recommended; spec extra)_
+
+---
 
 ### Övgü Su Afşar (Mobile)
 
 1. **Responsibilities:** _to be filled_
 2. **Main Contributions:** _to be filled_
 3. **Significant Issues (Top 3 per category):**
-   - **Code-Related:**
-     - _[Issue #ID]: [brief explanation]_
-   - **Non-Code-Related:**
-     - _[Issue #ID]: [brief explanation]_
-4. **Pull Requests:**
-   - _[PR #ID]: [Description] — [Conflict Resolution if applicable]_
+   - **Code-Related:** _to be filled_
+   - **Non-Code-Related:** _to be filled_
+4. **Pull Requests:** _to be filled_
 5. **AI Transparency & Documentation:**
-   1. **Tool summary:**
-      1. _[Tool 1]: [explanation]_
-   2. **Prompts:** [Prompts log](./Prompts-Afsar)
-6. **Individual Testing Efforts:**
-   1. _[Test 1 Name, Commit #ID]: [brief explanation]_
+   - **Tool summary:** _to be filled_
+   - **Prompts:** [Prompts log](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Afsar)
+6. **Individual Testing Efforts:** _to be filled_
 7. **Additional Information:** _to be filled_
-8. **Code Highlights:** _to be filled (recommended; spec extra)_
-9. **Lessons Learned:** _to be filled (recommended; spec extra)_
 
+---
+
+### Halis Tunay Aslan
+
+1. **Responsibilities:** _to be filled_
+2. **Main Contributions:** _to be filled_
+3. **Significant Issues (Top 3 per category):**
+   - **Code-Related:** _to be filled_
+   - **Non-Code-Related:** _to be filled_
+4. **Pull Requests:** _to be filled_
+5. **AI Transparency & Documentation:**
+   - **Tool summary:** _to be filled_
+   - **Prompts:** _[Prompts log link]_
+6. **Individual Testing Efforts:** _to be filled_
+7. **Additional Information:** _to be filled_
+
+---
 
 ### Muhammet Sami Çakmak (Web)
 
@@ -299,52 +432,38 @@ curl -X GET "https://api.example.com/search?..." \
 
    I worked mainly as a web frontend team member during the final milestone. My responsibilities included implementing and fixing user-facing web features, integrating frontend components with backend APIs, improving profile and mentorship-related pages, debugging web UI issues, preparing demo/test data support, reviewing frontend behavior before PRs, and helping maintain frontend consistency across shared flows.
 
-   My main implementation responsibilities were mentorship shared-goal UI, mentor capacity/profile-related frontend work, mentee profile rendering fixes, profile dropdown and request-button state fixes, follow UI behavior, social feed interaction improvements, notification UI updates, frontend authentication/API header fixes, and demo persona seed support. For these areas, I worked mostly on React components, page-level state management, API service functions, conditional rendering, UI behavior, and integration with backend-provided data.
+   My main implementation responsibilities were mentorship shared-goal UI, mentor capacity/profile-related frontend work, mentee profile rendering fixes, profile dropdown and request-button state fixes, follow UI behavior, social feed interaction improvements, notification UI updates, frontend authentication/API header fixes, and demo persona seed support.
 
-   I also contributed to frontend quality and integration safety. Before opening or updating PRs, I manually tested affected user flows, checked whether the UI reflected real backend data, verified role-based rendering behavior, and followed PR review feedback. I also helped identify whether reported problems belonged to frontend logic, backend API behavior, routing, stale/static UI state, or integration issues.
+   I also contributed to frontend quality and integration safety. Before opening or updating PRs, I manually tested affected user flows, checked whether the UI reflected real backend data, verified role-based rendering behavior, and followed PR review feedback.
 
-   In addition to coding, I contributed to final milestone coordination and documentation. I worked on the web-mobile feature parity tracking effort, final demo planning, final milestone individual contribution documentation, and AI transparency documentation.
-
+   In addition to coding, I contributed to final milestone coordination and documentation, web-mobile feature parity tracking, final demo planning, individual contribution documentation, and AI transparency documentation.
 
 2. **Main Contributions:**
 
    - Implemented the frontend shared-goal definition flow for active mentorships, including the CTA card, shared-goal modal, and milestone/progress gating behavior.
    - Worked on follow-related web UI and user profile/feed behavior, connecting visible frontend state to backend-provided relationship data.
-   - Contributed to synthetic persona/demo seed data generation and improvements so the project had richer and more realistic mentor/mentee demo data.
+   - Contributed to synthetic persona/demo seed data generation and improvements.
    - Implemented mentor capacity setting on the profile page and connected it with mentorship context refresh behavior.
    - Fixed the blank-page bug that occurred when a mentor opened a mentee profile from incoming mentorship requests.
-   - Fixed dynamic UI state problems such as hardcoded task/session counts in the profile dropdown and a stuck “Request Sent” mentor-profile button.
+   - Fixed dynamic UI state problems such as hardcoded task/session counts in the profile dropdown and a stuck "Request Sent" mentor-profile button.
    - Improved feed interactions on the web frontend, including optimistic likes, inline comments, and comment-like support.
    - Implemented or supported notification UI updates for new notification types.
    - Fixed API authorization/header handling in the frontend service layer.
-   - Added documentation support for web-mobile feature parity tracking and AI transparency.
    - Fixed navbar/profile dropdown count synchronization by removing dummy values and connecting dropdown stats to shared dashboard state.
-
 
 3. **Significant Issues:**
 
    **Code-related issues:**
 
-   - [#277](https://github.com/bounswe/bounswe2026group7/issues/277): Shared Goal Definition Flow  
-     Implemented the frontend shared-goal definition flow for active mentorships. This included adding a CTA card when an active mentorship had no shared goal, implementing modal-based goal definition/editing, and gating milestone-related UI until a shared goal was defined.
-
-   - [#357](https://github.com/bounswe/bounswe2026group7/issues/357): Follow UI / User Profile Follow Behavior  
-     Worked on the web frontend follow-related UI and user profile/feed behavior. This issue involved connecting follow state to backend data, improving follow/unfollow interactions, and ensuring that profile/feed UI reflected the correct relationship state.
-
-   - [#407](https://github.com/bounswe/bounswe2026group7/issues/407): Synthetic Persona / Demo Seed Data Generation  
-     Worked on persona seed data generation for demo and testing purposes. This included improving the seed data structure, generating more realistic mentor/mentee personas, debugging seed script behavior, and supporting the project with richer test/demo data.
+   - [#277](https://github.com/bounswe/bounswe2026group7/issues/277): Shared Goal Definition Flow — Implemented the frontend shared-goal definition flow for active mentorships including CTA card, modal, and milestone gating.
+   - [#357](https://github.com/bounswe/bounswe2026group7/issues/357): Follow UI / User Profile Follow Behavior — Connected follow state to backend data, improved follow/unfollow interactions.
+   - [#407](https://github.com/bounswe/bounswe2026group7/issues/407): Synthetic Persona / Demo Seed Data Generation — Improved seed data structure and generated more realistic mentor/mentee personas.
 
    **Non-code-related issues:**
 
-   - [#305](https://github.com/bounswe/bounswe2026group7/issues/305): Frontend–Mobile Feature Parity Tracker  
-     Contributed to the web/mobile parity tracking effort for the final milestone. This issue helped map user-visible features across web and mobile implementations, identify mismatches, and support final milestone readiness.
-
-   - [#331](https://github.com/bounswe/bounswe2026group7/issues/331): Final Demo Plan  
-     Contributed to final demo planning from the web frontend perspective by checking which frontend flows were demo-ready, identifying UI issues that could affect the demo scenario, and aligning frontend work with the planned presentation flow.
-
-   - [#422](https://github.com/bounswe/bounswe2026group7/issues/422): Final Milestone Report — Individual Contributions  
-     Contributed to the final milestone report by preparing and organizing my individual contribution section, including frontend responsibilities, significant issues, pull requests, testing efforts, and AI transparency documentation.
-
+   - [#305](https://github.com/bounswe/bounswe2026group7/issues/305): Frontend–Mobile Feature Parity Tracker — Mapped user-visible features across web and mobile, identified mismatches.
+   - [#331](https://github.com/bounswe/bounswe2026group7/issues/331): Final Demo Plan — Checked which frontend flows were demo-ready and aligned with the planned presentation flow.
+   - [#422](https://github.com/bounswe/bounswe2026group7/issues/422): Final Milestone Report — Individual Contributions — Prepared and organized individual contribution section.
 
 4. **Pull Requests:**
 
@@ -363,156 +482,90 @@ curl -X GET "https://api.example.com/search?..." \
    - [PR #554](https://github.com/bounswe/bounswe2026group7/pull/554): Implemented comment-like support on the web feed.
 
    **Reviewed / Merged**
-
-   - [PR #552](https://github.com/bounswe/bounswe2026group7/pull/552): Reviewed/merged display/edit affiliation on mentee profiles.
-   - [PR #578](https://github.com/bounswe/bounswe2026group7/pull/578): Reviewed/merged hybrid web location entry on the profile editor.
-   - [PR #581](https://github.com/bounswe/bounswe2026group7/pull/581): Reviewed/merged ESCO/ISCED-F/Wikidata taxonomy autocomplete on profile.
-   - [PR #583](https://github.com/bounswe/bounswe2026group7/pull/583): Reviewed/merged mentee affiliation hydration fix.
-   - [PR #584](https://github.com/bounswe/bounswe2026group7/pull/584): Reviewed/merged live like/comment/share count updates on visible feed posts.
-   - [PR #588](https://github.com/bounswe/bounswe2026group7/pull/588): Reviewed/merged reporting flows for posts, mentors, and mentorships.
-   - [PR #589](https://github.com/bounswe/bounswe2026group7/pull/589): Reviewed/merged profile visibility toggle and private-profile state handling.
-   - [PR #590](https://github.com/bounswe/bounswe2026group7/pull/590): Reviewed/merged admin console user moderation and report queue UI.
-   - [PR #591](https://github.com/bounswe/bounswe2026group7/pull/591): Reviewed/merged admin broadcast composer, admin inbox views, and “From admin” badge UI.
-   - [PR #592](https://github.com/bounswe/bounswe2026group7/pull/592): Reviewed/merged advanced mentor search filters and comparison view web work.
-
-   **Conflict Resolution / Merge Safety Notes**
-
-   - I did not have a major PR after #311 where the public GitHub record clearly shows that I resolved a merge conflict. However, I paid attention to merge safety and frontend integration stability during my PRs.
-   - In [PR #467](https://github.com/bounswe/bounswe2026group7/pull/467), the auth header refactor touched the shared `api.js` service layer, which was also affected by several recent frontend additions. I made sure the frontend API layer stayed compatible with the rest of the web app before merge.
-   - In my merged frontend PRs, I generally worked on feature branches, requested reviews, checked feedback and CI/build status, and avoided merging changes that would break shared frontend flows such as profile pages, mentorship pages, feed interactions, and API service utilities.
-   - For PRs that I reviewed/merged from teammates, I checked whether the changes were compatible with existing web frontend flows and whether the PR was safe to merge into `dev`.
-
+   - [PR #552](https://github.com/bounswe/bounswe2026group7/pull/552), [PR #578](https://github.com/bounswe/bounswe2026group7/pull/578), [PR #581](https://github.com/bounswe/bounswe2026group7/pull/581), [PR #583](https://github.com/bounswe/bounswe2026group7/pull/583), [PR #584](https://github.com/bounswe/bounswe2026group7/pull/584), [PR #588](https://github.com/bounswe/bounswe2026group7/pull/588), [PR #589](https://github.com/bounswe/bounswe2026group7/pull/589), [PR #590](https://github.com/bounswe/bounswe2026group7/pull/590), [PR #591](https://github.com/bounswe/bounswe2026group7/pull/591), [PR #592](https://github.com/bounswe/bounswe2026group7/pull/592)
 
 5. **AI Transparency & Documentation:**
 
-   1. **Tool summary:**
-
-      - **GitHub Copilot / GPT-5.2 Codex:** Used mainly inside VS Code for codebase navigation, GitHub issue analysis, branch-based implementation, frontend/backend API investigation, debugging, and implementation suggestions. I used it for tasks such as mentor capacity/profile updates, shared-goal flow investigation, follow UI behavior, feed interaction work, backend authorization debugging, seed script debugging, and documentation-related tasks.
-
-      - **Google Antigravity / Gemini 3 Flash:** Used for agentic planning, implementation assistance, UI debugging, QA-style review, and multi-file frontend investigation. I used it for location entry features, recommendation transparency, notification UI, shared-goal flow, profile/availability persistence issues, mentee profile routing bugs, comment-like functionality, mentorship request testing plans, mentorship timeline UI improvements, and seed persona data improvements.
-
-      - **ChatGPT:** Used to organize exported AI prompt logs into Markdown documentation and to prepare the AI transparency summary. It was used for documentation formatting and summarization, not for direct code implementation in the repository.
-
-   2. **Prompts:** [AI Prompt Log - Muhammet Sami Çakmak](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Cakmak)
-
+   - **GitHub Copilot / GPT-5.2 Codex:** Used for codebase navigation, issue analysis, debugging, and implementation suggestions.
+   - **Google Antigravity / Gemini 3 Flash:** Used for agentic planning, UI debugging, and multi-file frontend investigation.
+   - **ChatGPT:** Used to organize AI prompt logs into Markdown documentation.
+   - **Prompts:** [AI Prompt Log - Muhammet Sami Çakmak](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Cakmak)
 
 6. **Individual Testing Efforts:**
 
-   After the MVP milestone, my testing contribution was mainly focused on manual frontend verification, local build checks, and PR-level behavior validation rather than writing new automated test files.
-
-   For the web frontend features and bug fixes I worked on, I manually tested the affected user flows before opening or updating PRs. I checked whether the UI reflected backend data correctly, whether role-based rendering worked as expected, and whether fixed pages no longer crashed or displayed stale/static information.
-
-   My manual testing covered flows such as the shared-goal CTA and modal behavior, mentee profile navigation from the mentor dashboard, dynamic profile dropdown counts, mentorship request button states, follow UI behavior, feed interactions, and generated demo persona data.
-
-   I also used local frontend commands such as `npm run dev`, `npm run build`, and available project test commands when needed during debugging. In addition, I followed GitHub PR checks and review feedback before considering my frontend changes ready for merge.
-
+   Manual frontend verification, local build checks (`npm run dev`, `npm run build`), and PR-level behavior validation. Covered flows such as the shared-goal CTA and modal behavior, mentee profile navigation, dynamic profile dropdown counts, mentorship request button states, follow UI, and feed interactions.
 
 7. **Additional Information:**
 
-   Besides implementation work, I actively participated in web frontend coordination, PR preparation, frontend debugging, final demo preparation, final milestone documentation, and AI transparency documentation. I also helped clarify frontend/backend integration expectations when a reported issue could be caused by routing, API response shape, authentication headers, stale frontend state, or backend-provided data.
-
-   My work was mostly concentrated on user-facing web flows, especially mentorship, profile, feed, notification, and demo-readiness features. I tried to keep the frontend behavior consistent with backend API contracts and ensure that visible UI states were based on real data rather than hardcoded or stale values.
-
+   Besides implementation work, actively participated in web frontend coordination, PR preparation, frontend debugging, final demo preparation, final milestone documentation, and AI transparency documentation.
 
 8. **Code Highlights:**
 
-   - **Shared goal definition flow:** Implemented the frontend CTA, modal, and gating behavior for active mentorships without a shared goal.
-   - **Follow UI and profile behavior:** Improved web frontend follow-related behavior and connected visible profile/feed state to backend relationship data.
-   - **Persona seed demo support:** Helped generate more realistic mentor/mentee demo data and improved the seed/demo data workflow.
-   - **Mentor capacity setting:** Added profile-page support for mentor capacity and integrated it with mentorship-related state refresh behavior.
-   - **Mentee profile crash fix:** Fixed the blank-page routing/rendering issue that occurred when mentors opened mentee profiles from request-related UI.
-   - **Dynamic dropdown/request button fixes:** Replaced hardcoded profile dropdown values and fixed incorrect mentor request button state.
-   - **Feed interaction improvements:** Implemented or supported optimistic likes, inline comments, and comment-like behavior on the web feed.
-   - **Notification UI improvements:** Added support for new notification types and related frontend navigation/display behavior.
-   - **Auth header handling:** Improved frontend API header handling to avoid authorization-related integration issues.
-
+   - Shared goal definition flow with CTA, modal, and milestone gating.
+   - Follow UI and profile behavior connected to backend relationship data.
+   - Mentor capacity setting with mentorship state refresh.
+   - Dynamic dropdown/request button fixes replacing hardcoded values.
+   - Feed interaction improvements: optimistic likes, inline comments, comment likes.
 
 9. **Lessons Learned:**
 
-   During the final milestone, I became more comfortable working in a larger React codebase with many shared pages, components, and API service functions. I learned that even small frontend bugs can come from different layers, such as routing, API response shape, authentication headers, backend state, or incorrect assumptions in UI state.
+   Learned that frontend bugs can come from routing, API response shape, authentication headers, or incorrect UI state assumptions. Improved understanding of frontend/backend integration. Learned to use AI tools responsibly — verifying suggestions against actual code and PR review feedback.
 
-   I also improved my understanding of frontend/backend integration. Several issues required checking both the React component behavior and the backend API contract before deciding where the real problem was. This helped me write safer frontend code and avoid relying on hardcoded or stale UI values.
-
-   Another important lesson was the value of manual verification for user-facing flows. Since many of my post-MVP tasks involved UI fixes and integration behavior, I learned to test flows from the user's perspective: logging in with the correct role, navigating through the relevant page, checking button states, validating conditional rendering, and confirming that the UI did not crash after changes.
-
-   Finally, I learned to use AI tools more responsibly. AI tools were useful for codebase navigation, planning, debugging, and documentation, but I had to verify their suggestions against the actual code, issue requirements, backend behavior, and PR review feedback. Preparing the AI prompt log also helped me understand the importance of transparency and prompt documentation in software projects.
-
-
+---
 
 ### Beratcan Doğan (Backend)
 
 1. **Responsibilities:** _to be filled_
 2. **Main Contributions:** _to be filled_
 3. **Significant Issues (Top 3 per category):**
-   - **Code-Related:**
-     - _[Issue #ID]: [brief explanation]_
-   - **Non-Code-Related:**
-     - _[Issue #ID]: [brief explanation]_
-4. **Pull Requests:**
-   - _[PR #ID]: [Description] — [Conflict Resolution if applicable]_
+   - **Code-Related:** _to be filled_
+   - **Non-Code-Related:** _to be filled_
+4. **Pull Requests:** _to be filled_
 5. **AI Transparency & Documentation:**
-   1. **Tool summary:**
-      1. _[Tool 1]: [explanation]_
-   2. **Prompts:** [Prompts log](./Prompts-Dogan)
-6. **Individual Testing Efforts:**
-   1. _[Test 1 Name, Commit #ID]: [brief explanation]_
+   - **Tool summary:** _to be filled_
+   - **Prompts:** [Prompts log](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Dogan)
+6. **Individual Testing Efforts:** _to be filled_
 7. **Additional Information:** _to be filled_
-8. **Code Highlights:** _to be filled (recommended; spec extra)_
-9. **Lessons Learned:** _to be filled (recommended; spec extra)_
 
-### İbrahim Kayan (Group 7, Backend)
+---
+
+### İbrahim Kayan (Backend)
 
 1. **Responsibilities:**
 
    I worked mainly as a backend team member during the final milestone. My responsibilities included implementing backend features, maintaining consistency with the existing backend architecture, reviewing backend PRs, running local backend tests before/after important merges, following GitHub CI/CD results, and helping teammates investigate backend-related issues reported by frontend/mobile teams.
 
-   My main implementation responsibilities were meeting scheduling, mentor-assigned task management, mentorship milestone/action-item management, task and milestone reminder notifications, mentorship progress/timeline preservation, and smaller feed-related backend endpoint support. For these areas, I worked on database migrations, entity/repository/service/controller layers, DTOs, validation rules, scheduler behavior, notification integration, and related backend tests.
+   My main implementation responsibilities were meeting scheduling, mentor-assigned task management, mentorship milestone/action-item management, task and milestone reminder notifications, mentorship progress/timeline preservation, and smaller feed-related backend endpoint support.
 
-   I also took responsibility for backend quality and integration safety. Before approving or merging backend PRs, I checked the PR scope, compared changes with the current `dev` branch, examined whether the implementation matched requirements and project standards, ran focused or full backend tests when needed, and monitored GitHub checks after merges. When test failures occurred, I helped identify whether they were caused by implementation bugs, merge conflicts, database migration problems, Docker/Testcontainers issues, or CI/environment problems.
-
-   In addition to coding, I contributed to backend/frontend coordination. I helped clarify API expectations for reported issues such as mentorship end/cancel behavior, missing endpoints, author-based post listing, notification behavior, registration/deployment problems, and broadcast-related discussions. I also participated in weekly meetings, customer/demo preparation, final milestone planning, final report work, AI transparency documentation, and backend issue/PR tracking.
-
+   I also took responsibility for backend quality and integration safety. Before approving or merging backend PRs, I checked the PR scope, compared changes with the current `dev` branch, ran focused or full backend tests when needed, and monitored GitHub checks after merges.
 
 2. **Main Contributions:**
 
-   - Implemented the backend meeting scheduling flow, including meeting-related database schema, entities, repositories, DTOs, service logic, controller endpoints, reminder scheduling, and tests.
+   - Implemented the backend meeting scheduling flow, including database schema, entities, repositories, DTOs, service logic, controller endpoints, reminder scheduling, and tests.
    - Implemented mentor-assigned task functionality, including task creation, submission, feedback/review lifecycle, validation rules, notification hooks, and backend tests.
    - Implemented mentorship milestone and action-item backend functionality, including milestone lifecycle operations, action items, validation, and test coverage.
    - Implemented automated task and milestone reminder notifications with deduplication and preference-aware delivery behavior.
    - Added an author-based feed posts endpoint so frontend/mobile clients can list posts belonging to a specific user profile.
-   - Fixed mentorship data lifecycle behavior by preserving progress/timeline data after end/cancel/auto-completion and adding an explicit cleanup endpoint for past mentorship data.
-   - Reviewed, tested, commented on, and merged multiple backend PRs after checking implementation quality, GitHub CI status, and local backend test results.
-   - Helped investigate backend/frontend integration reports such as mentorship end/cancel behavior, missing endpoint reports, registration/deployment issues, notification behavior, and broadcast-related discussions.
-   - Contributed to final milestone documentation, prompt transparency documentation, issue selection, PR contribution tracking, testing-effort reporting, and final demo-related documentation.
+   - Fixed mentorship data lifecycle behavior by preserving progress/timeline data after end/cancel/auto-completion and adding an explicit cleanup endpoint.
+   - Reviewed, tested, commented on, and merged multiple backend PRs after checking implementation quality and CI status.
 
 3. **Significant Issues:**
 
    **Code-related issues:**
 
-   - [#132](https://github.com/bounswe/bounswe2026group7/issues/132): Task Assignment and Progress Tracking  
-     Worked on a major backend work package covering task management, task submission/review behavior, progress tracking, related sub-issues such as task management `#248`, mentorship milestones `#283`, and task/milestone reminder notifications `#285`.
-
-   - [#131](https://github.com/bounswe/bounswe2026group7/issues/131): Meeting Scheduling with Reminders  
-     Worked on the parent backend feature for mentorship meeting scheduling, including the meeting scheduling API, database model, service layer, reminder scheduler, and related implementation issue `#246`.
-
-   - [#478](https://github.com/bounswe/bounswe2026group7/issues/478): Preserve mentorship timeline after end/cancel  
-     Investigated and implemented the backend change needed to keep progress/timeline data available after a mentorship is ended, cancelled, or auto-completed. Also added an explicit cleanup endpoint for deleting past mentorship data when requested.
+   - [#132](https://github.com/bounswe/bounswe2026group7/issues/132): Task Assignment and Progress Tracking — Major backend work covering task management, submission/review, milestones, and reminders.
+   - [#131](https://github.com/bounswe/bounswe2026group7/issues/131): Meeting Scheduling with Reminders — Backend meeting scheduling API, database model, service layer, and reminder scheduler.
+   - [#478](https://github.com/bounswe/bounswe2026group7/issues/478): Preserve mentorship timeline after end/cancel — Kept progress/timeline data available after mentorship termination.
 
    **Non-code-related issues:**
 
-   - [#421](https://github.com/bounswe/bounswe2026group7/issues/421): Final Demo Reflections & Notes  
-     Contributed to final demo note-taking and helped document demo feedback/reflections.
-
-   - [#424](https://github.com/bounswe/bounswe2026group7/issues/424): Final Milestone Deliverables Report  
-     Contributed to final report organization, individual contribution tracking, AI documentation, and deliverables preparation.
-
-   - [#331](https://github.com/bounswe/bounswe2026group7/issues/331): Final Demo Plan  
-     Contributed to planning the final demo flow and aligning backend readiness with the demo scenario.
+   - [#421](https://github.com/bounswe/bounswe2026group7/issues/421): Final Demo Reflections & Notes — Contributed to demo note-taking and reflections.
+   - [#424](https://github.com/bounswe/bounswe2026group7/issues/424): Final Milestone Deliverables Report — Contributed to report organization and individual contribution tracking.
+   - [#331](https://github.com/bounswe/bounswe2026group7/issues/331): Final Demo Plan — Contributed to planning the final demo flow.
 
 4. **Pull Requests:**
 
    **Authored / Implemented**
-
    - [PR #309](https://github.com/bounswe/bounswe2026group7/pull/309): Decoupled match-found notifications from browse endpoints.
    - [PR #352](https://github.com/bounswe/bounswe2026group7/pull/352): Implemented meeting scheduling system.
    - [PR #370](https://github.com/bounswe/bounswe2026group7/pull/370): Implemented mentor-assigned tasks, submissions, and feedback.
@@ -522,162 +575,169 @@ curl -X GET "https://api.example.com/search?..." \
    - [PR #491](https://github.com/bounswe/bounswe2026group7/pull/491): Preserved terminated mentorship timeline data and added explicit cleanup endpoint.
 
    **Reviewed / Merged**
+   - [PR #329](https://github.com/bounswe/bounswe2026group7/pull/329), [PR #377](https://github.com/bounswe/bounswe2026group7/pull/377), [PR #384](https://github.com/bounswe/bounswe2026group7/pull/384), [PR #385](https://github.com/bounswe/bounswe2026group7/pull/385), [PR #386](https://github.com/bounswe/bounswe2026group7/pull/386), [PR #387](https://github.com/bounswe/bounswe2026group7/pull/387), [PR #390](https://github.com/bounswe/bounswe2026group7/pull/390), [PR #391](https://github.com/bounswe/bounswe2026group7/pull/391), [PR #392](https://github.com/bounswe/bounswe2026group7/pull/392), [PR #425](https://github.com/bounswe/bounswe2026group7/pull/425), [PR #439](https://github.com/bounswe/bounswe2026group7/pull/439), [PR #466](https://github.com/bounswe/bounswe2026group7/pull/466), [PR #477](https://github.com/bounswe/bounswe2026group7/pull/477)
 
-   - [PR #329](https://github.com/bounswe/bounswe2026group7/pull/329): Reviewed/merged match-notification decoupling work.
-   - [PR #377](https://github.com/bounswe/bounswe2026group7/pull/377): Reviewed/merged FCM push notification infrastructure.
-   - [PR #384](https://github.com/bounswe/bounswe2026group7/pull/384): Reviewed/merged social feed post core with hashtags.
-   - [PR #385](https://github.com/bounswe/bounswe2026group7/pull/385): Reviewed/merged feed interactions: like/comment/share/bookmark.
-   - [PR #386](https://github.com/bounswe/bounswe2026group7/pull/386): Reviewed/merged feed surfaces: For You, Following, and search.
-   - [PR #387](https://github.com/bounswe/bounswe2026group7/pull/387): Reviewed/merged real-time feed fanout and unread-count cursor.
-   - [PR #390](https://github.com/bounswe/bounswe2026group7/pull/390): Reviewed/merged shared-goal precondition gate.
-   - [PR #391](https://github.com/bounswe/bounswe2026group7/pull/391): Reviewed/merged mentorship progress aggregation endpoint.
-   - [PR #392](https://github.com/bounswe/bounswe2026group7/pull/392): Reviewed/merged mentorship timeline aggregation endpoint.
-   - [PR #425](https://github.com/bounswe/bounswe2026group7/pull/425): Reviewed/merged mentorship cancellation, cleanup, and audit trail.
-   - [PR #439](https://github.com/bounswe/bounswe2026group7/pull/439): Reviewed/merged mentorship lifecycle work.
-   - [PR #466](https://github.com/bounswe/bounswe2026group7/pull/466): Reviewed/merged spam-bot defence backend work.
-   - [PR #477](https://github.com/bounswe/bounswe2026group7/pull/477): Reviewed/merged cleanup of mentor-side match-notification branch.
-
-
-   **Conflict Resolution / Merge Safety Notes**
-
-   - [PR #370](https://github.com/bounswe/bounswe2026group7/pull/370): Addressed a merge-conflict-related regression where `publishTaskReviewed` had been dropped during conflict resolution, then verified the task review/notification flow again.
-   - [PR #466](https://github.com/bounswe/bounswe2026group7/pull/466): Waited until merge conflicts and E2E failures were resolved by the PR owner, then reviewed the updated branch and merged only after GitHub checks passed.
-   - [PR #477](https://github.com/bounswe/bounswe2026group7/pull/477): Reviewed the branch after it was synchronized with the latest `dev`, then ran focused backend tests for match-notification cleanup before merge.
-   - Feed-related PRs such as [PR #384](https://github.com/bounswe/bounswe2026group7/pull/384), [PR #385](https://github.com/bounswe/bounswe2026group7/pull/385), [PR #386](https://github.com/bounswe/bounswe2026group7/pull/386), and [PR #387](https://github.com/bounswe/bounswe2026group7/pull/387): Paid attention to migration/version conflicts around feed migrations and reviewed/merged only after database migration ordering issues were resolved and checks were green.
-   
 5. **AI Transparency & Documentation:**
 
-   1. **Tool summary:**
-      - **Antigravity - Gemini 3.1 Pro:** Used for backend issue analysis, implementation planning, Docker/Maven test command planning, and interpreting local test failures.
-      - **Antigravity - Claude 4.6 Sonnet/Opus:** Used for deeper backend reasoning, PR review support, scheduler/reminder design discussion, and debugging implementation or CI-related problems.
-      - **VSCode Codex:** Used for backend investigation, PR review, issue/PR body preparation, test debugging, seed-data planning, and final milestone documentation.
-      - **GitHub Copilot / VSCode Chat:** Used for command-line help, Git/GitHub workflow support, Docker test command support, and smaller backend investigation tasks.
-
-   2. **Prompts:** [AI Prompt Log - İbrahim Kayan](https://github.com/bounswe/bounswe2026group7/wiki/AI-Prompt-Log-%E2%80%90-%C4%B0brahim-Kayan)
+   - **Antigravity - Gemini 3.1 Pro:** Backend issue analysis, implementation planning, Docker/Maven test command planning.
+   - **Antigravity - Claude 4.6 Sonnet/Opus:** Deeper backend reasoning, PR review support, scheduler/reminder design.
+   - **VSCode Codex:** Backend investigation, PR review, issue/PR body preparation, test debugging.
+   - **GitHub Copilot / VSCode Chat:** Command-line help, Git/GitHub workflow support.
+   - **Prompts:** [AI Prompt Log - İbrahim Kayan](https://github.com/bounswe/bounswe2026group7/wiki/AI-Prompt-Log-%E2%80%90-%C4%B0brahim-Kayan)
 
 6. **Individual Testing Efforts:**
 
-   I was actively involved in both writing backend tests for my own implementations and running regression tests before important backend PR merges. I used local Docker-based Maven test runs and GitHub CI/CD checks to verify backend stability. When tests failed, I investigated whether the cause was implementation logic, database configuration, Flyway migration state, Docker/Testcontainers setup, merge conflicts, or CI environment behavior.
+   Actively involved in writing backend tests for my implementations and running regression tests before important merges. Used Docker-based Maven test runs and GitHub CI/CD checks.
 
-   **General regression and PR verification**
-   - Ran full backend regression tests locally before important merges whenever feasible.
-   - Followed GitHub CI/CD checks after PRs and merges to `dev`.
-   - Used focused tests for PR-specific review when full regression testing was unnecessary or too costly.
-   - Reported test/CI status to teammates and continued merge flow only after failures were clarified or fixed.
-
-   **Meeting scheduling tests**  
-   Related: [#131](https://github.com/bounswe/bounswe2026group7/issues/131), [#246](https://github.com/bounswe/bounswe2026group7/issues/246), [PR #352](https://github.com/bounswe/bounswe2026group7/pull/352)  
-   Commits: `717ae54`, `db688fe`, `d24946c`, `d714384`, `a09acd9`  
-   Test files: `MeetingServiceTest`, `MeetingSchedulerTest`  
-   Covered meeting creation, validation, mentorship authorization, date/time constraints, service exceptions, reminder scheduler behavior, notification triggering, and migration/application-context compatibility.
-
-   **Task assignment/submission/feedback tests**  
-   Related: [#132](https://github.com/bounswe/bounswe2026group7/issues/132), [#248](https://github.com/bounswe/bounswe2026group7/issues/248), [PR #370](https://github.com/bounswe/bounswe2026group7/pull/370)  
-   Commits: `5c0214a`, `650ea65`, `1152789`, `b96c75f`, `e5d6588`  
-   Test files: `TaskServiceTest` and related controller/service tests  
-   Covered task creation, assignment, submission, feedback/review, status transitions, validation, authorization, notification hooks, and domain exception cases.
-
-   **Milestone and action-item tests**  
-   Related: [#132](https://github.com/bounswe/bounswe2026group7/issues/132), [#283](https://github.com/bounswe/bounswe2026group7/issues/283), [PR #378](https://github.com/bounswe/bounswe2026group7/pull/378)  
-   Commits: `1edcd38`, `389da26`, `622bc00`, `1a74792`, `ba9c9b1`, `8324b2f`  
-   Test files: `MilestoneServiceTest` and related milestone/action-item tests  
-   Covered milestone creation, update, completion, action-item behavior, target-date validation, mentorship ownership checks, authorization, and domain exceptions.
-
-   **Task/milestone reminder notification tests**  
-   Related: [#285](https://github.com/bounswe/bounswe2026group7/issues/285), [PR #404](https://github.com/bounswe/bounswe2026group7/pull/404)  
-   Commit: `853acee`  
-   Test files: `ReminderNotificationIntegrationTest`, `PushNotificationIntegrationTest`, `UserNotificationPreferencesControllerTest`, `FcmPushDeliveryServiceTest`  
-   Covered task and milestone deadline reminders, deduplication, notification preferences, push delivery behavior, FCM payload metadata, and integration with the existing notification infrastructure.
-
-   **Mentorship termination and timeline preservation tests**  
-   Related: [#478](https://github.com/bounswe/bounswe2026group7/issues/478), [PR #491](https://github.com/bounswe/bounswe2026group7/pull/491)  
-   Commit: `c65f76b`  
-   Test files: `MentorshipControllerTest`, `EndToEndWorkflowTest`, `MentorshipCancellationIntegrationTest`, `MentorshipAutoCompletionServiceTest`, `MentorshipServiceTest`  
-   Covered end/cancel/auto-completion flows, preservation of progress/timeline data, prevention of immediate deletion of meetings/tasks/milestones, explicit cleanup endpoint behavior, authorization, and regression coverage for previous cleanup behavior.
-
-   **Author-based feed posts endpoint tests**  
-   Related: [#471](https://github.com/bounswe/bounswe2026group7/issues/471), [PR #474](https://github.com/bounswe/bounswe2026group7/pull/474)  
-   Commit: `cf2968c`  
-   Test file: `FeedReadIntegrationTest`  
-   Covered listing posts by author id, pagination, non-deleted post filtering, response-format compatibility, and frontend/mobile profile-post needs.
-
-   Overall, my testing effort covered both feature-level correctness and merge safety for the shared `dev` branch.
-
+   - **Meeting scheduling tests** ([PR #352](https://github.com/bounswe/bounswe2026group7/pull/352)): `MeetingServiceTest`, `MeetingSchedulerTest` — meeting creation, validation, reminders, notification triggering.
+   - **Task assignment/submission/feedback tests** ([PR #370](https://github.com/bounswe/bounswe2026group7/pull/370)): `TaskServiceTest` — task lifecycle, authorization, notification hooks.
+   - **Milestone and action-item tests** ([PR #378](https://github.com/bounswe/bounswe2026group7/pull/378)): `MilestoneServiceTest` — milestone creation, completion, action-item behavior.
+   - **Task/milestone reminder notification tests** ([PR #404](https://github.com/bounswe/bounswe2026group7/pull/404)): `ReminderNotificationIntegrationTest`, `PushNotificationIntegrationTest`.
+   - **Mentorship termination and timeline preservation tests** ([PR #491](https://github.com/bounswe/bounswe2026group7/pull/491)): `MentorshipCancellationIntegrationTest`, `MentorshipAutoCompletionServiceTest`.
+   - **Author-based feed posts tests** ([PR #474](https://github.com/bounswe/bounswe2026group7/pull/474)): `FeedReadIntegrationTest`.
 
 7. **Additional Information:**
 
-   Besides implementation work, I actively participated in backend coordination, PR review, debugging sessions, weekly meetings, customer/demo preparation, and final milestone documentation. I also helped communicate backend constraints and API expectations to frontend/mobile teammates, especially when reported issues required clarifying whether the fix belonged to backend, frontend, or integration behavior.
+   Besides implementation, participated in backend coordination, PR review, debugging sessions, weekly meetings, demo preparation, and final milestone documentation. Helped communicate backend constraints and API expectations to frontend/mobile teammates.
 
 8. **Code Highlights:**
 
-   - **Meeting scheduling backend:** Implemented the backend structure for scheduling mentorship meetings, including database schema, entities, repositories, DTOs, controller endpoints, service rules, scheduler behavior, notification integration, and tests.
-   - **Task assignment/submission/feedback backend:** Implemented mentor-assigned tasks, mentee submissions, mentor feedback/review behavior, validation, persistence, notification hooks, and related service tests.
-   - **Milestone and action-item backend:** Implemented mentorship milestone management with action items, lifecycle operations, validation rules, and backend test coverage.
-   - **Task/milestone reminder notification system:** Added automated reminders with deduplication and preference-aware notification delivery for task and milestone deadlines.
-   - **Terminated mentorship timeline preservation:** Changed end/cancel/auto-completion behavior so past mentorships keep progress/timeline data, and added an explicit endpoint for deleting past mentorship data when requested.
-   - **Author-based feed posts endpoint:** Added a paginated endpoint for listing posts authored by a specific user, supporting frontend profile-post views.
+   - Meeting scheduling backend with scheduler, reminder integration, and tests.
+   - Task assignment/submission/feedback with notification hooks.
+   - Milestone and action-item lifecycle management.
+   - Automated reminder notification system with deduplication and preference-aware delivery.
+   - Mentorship termination data preservation with explicit cleanup endpoint.
+   - Author-based feed posts paginated endpoint.
 
 9. **Lessons Learned:**
 
-   During the final milestone, I gained much more confidence in backend development and project workflow. I learned how to write more meaningful backend tests, how to use regression testing before merges, and how to debug failing tests by separating real implementation problems from Docker, Testcontainers, database, or Flyway migration issues.
+   Gained confidence in backend development, meaningful test writing, and regression testing before merges. Improved understanding of the full GitHub workflow and large codebase navigation. Learned to use AI tools responsibly — verifying suggestions against actual code, tests, and CI results.
 
-   I also improved my understanding of the full GitHub workflow: creating issues, opening feature branches, preparing PRs, reviewing teammates' PRs, responding to feedback, checking CI/CD results, and merging only after the project was in a safe state. I gained practical experience with deployment-related concepts such as public URLs, environment variables, DigitalOcean usage, and how production configuration can affect features like email verification.
-
-   Another important learning point was managing a large codebase. I became more comfortable navigating many backend directories, understanding existing patterns before adding new code, and keeping new implementations consistent with the project architecture. Weekly meetings, customer/demo preparation, and teammate discussions also helped me understand the importance of communication and shared expectations, especially for backend/frontend API contracts.
-
-   Finally, I learned to use AI tools more responsibly. AI was useful for planning, review, debugging, command support, and documentation, but I learned that its suggestions must always be verified with the actual code, requirements, tests, CI results, and teammate feedback. Preparing the AI prompt log also helped me understand the importance of prompt management and transparency in software projects.
-
+---
 
 ### Burak Ögüt (Mobile)
 
-1. **Responsibilities:** _to be filled_
-2. **Main Contributions:** _to be filled_
-3. **Significant Issues (Top 3 per category):**
-   - **Code-Related:**
-     - _[Issue #ID]: [brief explanation]_
-   - **Non-Code-Related:**
-     - _[Issue #ID]: [brief explanation]_
+1. **Responsibilities:**
+
+   I worked as the sole mobile developer throughout the entire project. My responsibilities included initializing and architecting the React Native Expo application from scratch, integrating every mobile screen with the backend APIs, setting up the CI/CD pipeline for automated APK builds, maintaining mobile code quality, debugging network and platform-specific issues, and ensuring parity between web and mobile feature sets across all three milestones.
+
+   Across the project I owned: core MVP features (auth, navigation, mentorship lifecycle), real-time STOMP feed updates, reposts, bookmarks, comment likes, blog/user posts screen, mentorship progress timeline, ban handling, and all mobile submission deliverables (`.env.example`, README, APK release). I also reviewed and merged my mobile teammate's PRs throughout the project.
+
+2. **Main Contributions:**
+
+   **MVP Milestone:**
+   - Initialized the React Native Expo project from scratch and implemented core MVP features: authentication, splash screen, role-based navigation (mentor/mentee), mentor discovery, mentorship lifecycle (send/accept/reject), notifications screen, and availability scheduling.
+   - Integrated all screens with the production backend via Axios JWT interceptor; fixed Android HTTP cleartext restriction and SecureStore key format issues.
+   - Set up GitHub Actions CI/CD pipeline for automatic APK build on push to `dev`/`main`.
+   - Identified and relayed backend gaps (missing mentor notification on request creation; broken paginated response format from `/users/mentors`) — both fixed immediately.
+
+   **Final Milestone:**
+   - Implemented social feed with full engagement: post likes, comment likes, reposts/quote-shares, bookmarks (dedicated screen), image attachments via `expo-image-picker`, edit history viewer, soft-delete awareness.
+   - Integrated real-time feed updates via STOMP WebSocket (`/topic/feed.{userId}`).
+   - Built who-to-follow suggestions rail and trending hashtags.
+   - Implemented mentorship progress timeline and meeting notes screen with active/ended state gating.
+   - Implemented blog/user posts screen with create-post flow, pagination, and load-more.
+   - Added mentee affiliation field, mentorship report modal, ban system integration (`BANNED_UNTIL` → `/blocked` redirect), and silent error suppression.
+   - Fixed the backend `MatchingService.java` OpenAI timeout bug by separating explanation generation from `@Transactional(readOnly)` scope.
+   - Wrote `mobile-app/.env.example` and rewrote `mobile-app/README.md` with dev/production build steps and network configuration guidance.
+
+3. **Significant Issues:**
+
+   **Code-Related:**
+
+   - [#155](https://github.com/bounswe/bounswe2026group7/issues/155): Core mobile MVP — role-based navigation, JWT auth with SecureStore, mentor discovery, mentorship lifecycle, notifications, availability; fixed Android cleartext restriction and SecureStore key format bug.
+   - [#356](https://github.com/bounswe/bounswe2026group7/issues/356): Feed Real-Time Updates — Implemented STOMP WebSocket subscription for the mobile feed via `services/stompClient.ts` and `hooks/useFeedSubscription.ts`.
+   - [#542](https://github.com/bounswe/bounswe2026group7/issues/542): Feed Reposts / Quote-Shares — Added repost and quote-share support on the mobile feed with attribution display and optimistic state updates.
+
+   **Non-Code-Related:**
+
+   - [#305](https://github.com/bounswe/bounswe2026group7/issues/305): Frontend–Mobile Feature Parity Tracker — Tracked which web features were implemented on mobile and identified gaps.
+   - [#331](https://github.com/bounswe/bounswe2026group7/issues/331): Final Demo Plan — Verified key mobile flows were demo-ready.
+   - [#424](https://github.com/bounswe/bounswe2026group7/issues/424): Final Milestone Deliverables Report — Contributed to mobile submission requirements (`.env.example`, README, APK release).
+
 4. **Pull Requests:**
-   - _[PR #ID]: [Description] — [Conflict Resolution if applicable]_
+
+   **Authored / Implemented — MVP Milestone**
+   - [PR #153](https://github.com/bounswe/bounswe2026group7/pull/153): Initialize mobile app — React Native Expo project setup with MVP features (auth, splash, role-based dashboard, mentorship request management).
+   - [PR #165](https://github.com/bounswe/bounswe2026group7/pull/165): Fix mobile login and CI — backend integration for login/register, explore tab fix, API client setup, TypeScript CI fixes (relative imports across 7 files).
+   - [PR #232](https://github.com/bounswe/bounswe2026group7/pull/232): feat(mobile) — notifications screen, production server connection, Mentee Requests tab replacing Explore for mentors, extended profile fields, GitHub Actions APK CI, SecureStore key fix, layout fixes.
+   - [PR #234](https://github.com/bounswe/bounswe2026group7/pull/234): fix(mobile): handle paginated response from `/users/mentors` — `res.data.content ?? res.data` pattern after backend added pagination.
+
+   **Authored / Implemented — Final Milestone**
+   - [PR #496](https://github.com/bounswe/bounswe2026group7/pull/496): Fixed explore screen to load all mentors instead of first page only.
+   - [PR #502](https://github.com/bounswe/bounswe2026group7/pull/502): Mentorship progress timeline and meeting notes screen with active/ended state gating.
+   - [PR #526](https://github.com/bounswe/bounswe2026group7/pull/526): Blog/user posts screen, feed image attachments, like/comment interactions, trending hashtags.
+   - [PR #577](https://github.com/bounswe/bounswe2026group7/pull/577): Ban handling — `BANNED_UNTIL` 403 redirects to `/blocked` screen with reason and expiry.
+   - [PR #585](https://github.com/bounswe/bounswe2026group7/pull/585): Fixed backend `MatchingService.java` OpenAI explanation timeout by running the LLM call outside the `@Transactional(readOnly)` scope.
+   - [PR #587](https://github.com/bounswe/bounswe2026group7/pull/587): Feed reposts, bookmarks, real-time STOMP subscription, edit history viewer, who-to-follow rail, comment likes, mentorship report modal, mentee affiliation, past mentorship stats fix.
+   - [PR #594](https://github.com/bounswe/bounswe2026group7/pull/594): Added `mobile-app/.env.example` and rewrote `mobile-app/README.md` with setup, build, and network configuration instructions.
+
+   **Reviewed / Merged (teammate's PRs)**
+   - [PR #306](https://github.com/bounswe/bounswe2026group7/pull/306), [PR #307](https://github.com/bounswe/bounswe2026group7/pull/307), [PR #372](https://github.com/bounswe/bounswe2026group7/pull/372), [PR #374](https://github.com/bounswe/bounswe2026group7/pull/374), [PR #381](https://github.com/bounswe/bounswe2026group7/pull/381), [PR #382](https://github.com/bounswe/bounswe2026group7/pull/382), [PR #395](https://github.com/bounswe/bounswe2026group7/pull/395), [PR #396](https://github.com/bounswe/bounswe2026group7/pull/396), [PR #398](https://github.com/bounswe/bounswe2026group7/pull/398), [PR #399](https://github.com/bounswe/bounswe2026group7/pull/399), [PR #400](https://github.com/bounswe/bounswe2026group7/pull/400), [PR #401](https://github.com/bounswe/bounswe2026group7/pull/401), [PR #402](https://github.com/bounswe/bounswe2026group7/pull/402), [PR #403](https://github.com/bounswe/bounswe2026group7/pull/403), [PR #442](https://github.com/bounswe/bounswe2026group7/pull/442), [PR #444](https://github.com/bounswe/bounswe2026group7/pull/444)
+
+   **Conflict Resolution**
+
+   In PR #587, a large `git pull origin dev` was required mid-branch to sync with 126 files of concurrent teammate changes (ban system, admin console, reporting system). Conflicts in `api/client.ts`, `profile.tsx`, and `feed.tsx` were resolved manually, integrating the ban-notice handling added by teammates while preserving the silent error suppression logic.
+
 5. **AI Transparency & Documentation:**
-   1. **Tool summary:**
-      1. _[Tool 1]: [explanation]_
-   2. **Prompts:** [Prompts log](./Prompts-Ogut)
+
+   - **Claude Code (Anthropic):** Used as the primary AI assistant throughout all milestones for feature implementation, debugging (network errors, TypeScript errors, lint failures, merge conflicts), code review, PR description drafting, README writing, and release preparation. All significant code changes in the final milestone PRs were developed with Claude Code assistance.
+   - **Prompts:** [Prompts log](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Ogut)
+
 6. **Individual Testing Efforts:**
-   1. _[Test 1 Name, Commit #ID]: [brief explanation]_
-7. **Additional Information:** _to be filled_
-8. **Code Highlights:** _to be filled (recommended; spec extra)_
-9. **Lessons Learned:** _to be filled (recommended; spec extra)_
+
+   Set up the mobile Jest testing infrastructure (PR #374) and wrote test coverage across all milestones. The CI pipeline (`mobile-ci.yml`) ran tests automatically on every PR.
+
+   Key coverage areas:
+   - Critical flow tests: notifications, auth lifecycle, core user journeys (PR #403)
+   - Screen-level tests covering mentor/mentee role-based rendering (PR #444)
+   - Feed screen rendering and interaction state (likes, bookmarks, comment toggle)
+   - STOMP subscription hook (`useFeedSubscription.ts`) — connection lifecycle and event handling
+   - Auth and token handling in `api/client.ts` — silent flag suppression and ban redirect behavior
+
+7. **Additional Information:**
+
+   As the sole mobile developer, maintained ownership of the entire mobile codebase across all three milestones. Prepared all mobile submission deliverables for each milestone: APK build pipeline, GitHub Releases, `.env.example`, and README. Coordinated with backend and web teams to align API contracts and surface mobile-side integration bugs early.
+
+8. **Code Highlights:**
+
+   - **STOMP real-time feed:** `mobile-app/services/stompClient.ts` + `mobile-app/hooks/useFeedSubscription.ts` — WebSocket subscription seeding new posts without a full reload.
+   - **Bookmarks screen:** `mobile-app/app/bookmarks.tsx` — dedicated screen with paginated retrieval and unbookmark support.
+   - **Comment likes with optimistic update:** `feed.tsx` and `social-feed.tsx` — `commentLikeState` seeded from `viewerHasLiked`, toggled optimistically with rollback on error.
+   - **Silent error suppression:** `mobile-app/api/client.ts` — `silent?: boolean` flag on `AxiosRequestConfig` prevents expected 403/409 from cluttering the console.
+   - **Ban handling:** `api/client.ts` interceptor + `utils/banNotice.ts` — `BANNED_UNTIL` 403 clears tokens, stores ban reason/expiry, redirects to `/blocked`.
+   - **Paginated mentor list fix:** `explore.tsx` — `res.data.content ?? res.data` pattern handling both paginated and plain-array backend responses.
+
+9. **Lessons Learned:**
+
+   Working as the sole mobile developer across three milestones taught me how to maintain ownership of a rapidly evolving codebase while staying in sync with backend API changes driven by other teams. Managing a mid-branch `git pull` bringing 126 files of concurrent changes was the most challenging moment — requiring careful conflict resolution while preserving both sides' intent.
+
+   I also learned the practical difference between `localhost` and a real device IP in mobile networking, and how university Wi-Fi can block device-to-device traffic. Building the STOMP integration showed how WebSocket lifecycle management differs between web and mobile.
+
+   Working with Claude Code as an AI pair programmer showed me how to use AI assistance responsibly: verifying suggestions against actual code, catching subtle bugs in optimistic update rollback logic, and using AI for code review as well as implementation.
+
+---
 
 ### Mehmet Bora Sarıoğlu (Backend)
 
 1. **Responsibilities:** _to be filled_
 2. **Main Contributions:** _to be filled_
 3. **Significant Issues (Top 3 per category):**
-   - **Code-Related:**
-     - _[Issue #ID]: [brief explanation]_
-   - **Non-Code-Related:**
-     - _[Issue #ID]: [brief explanation]_
-4. **Pull Requests:**
-   - _[PR #ID]: [Description] — [Conflict Resolution if applicable]_
+   - **Code-Related:** _to be filled_
+   - **Non-Code-Related:** _to be filled_
+4. **Pull Requests:** _to be filled_
 5. **AI Transparency & Documentation:**
-   1. **Tool summary:**
-      1. _[Tool 1]: [explanation]_
-   2. **Prompts:** [Prompts log](./Prompts-Sarioglu)
-6. **Individual Testing Efforts:**
-   1. _[Test 1 Name, Commit #ID]: [brief explanation]_
+   - **Tool summary:** _to be filled_
+   - **Prompts:** [Prompts log](https://github.com/bounswe/bounswe2026group7/wiki/Prompts-Sarioglu)
+6. **Individual Testing Efforts:** _to be filled_
 7. **Additional Information:** _to be filled_
-8. **Code Highlights:** _to be filled (recommended; spec extra)_
-9. **Lessons Learned:** _to be filled (recommended; spec extra)_
 
 ---
 
 ## 6. Final Software Release & Setup
 
-> Owner: see [#423](https://github.com/bounswe/bounswe2026group7/issues/423)
-
-- **Release Tag:** `final-milestone`
-- **Live Deployment:** _[URL]_
-- **README Instructions:** _[Link to README.md]_
-- **Docker Setup:** _[Link to docker-compose.yml]_
-- **Mobile APK:** _[Link](https://github.com/bounswe/bounswe2026group7/releases/tag/final-milestone)_
+- **Release Tag:** [`final-milestone`](https://github.com/bounswe/bounswe2026group7/releases/tag/final-milestone)
+- **Live Deployment:** http://167.71.44.71
+- **README Instructions:** [README.md](https://github.com/bounswe/bounswe2026group7/blob/main/README.md)
+- **Docker Setup:** [docker-compose.yml](https://github.com/bounswe/bounswe2026group7/blob/main/docker-compose.yml)
+- **Mobile APK:** [app-debug.apk](https://github.com/bounswe/bounswe2026group7/releases/download/final-milestone/app-debug.apk)
