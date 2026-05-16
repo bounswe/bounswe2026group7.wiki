@@ -22,7 +22,7 @@
 - **Final Design — UML Diagrams (Final):**
   - [Use Case Diagram (Final)](https://github.com/bounswe/bounswe2026group7/wiki/Use-Case-Diagram-(Final)) — 5 actors + ~165 use cases verified against the deployed REST + scheduler surface
   - [Class Diagram (Final)](https://github.com/bounswe/bounswe2026group7/wiki/Class-Diagram-(Final)) — 6 bounded-context blocks (Identity & Profile, Mentorship Lifecycle, Social Feed, Messaging & Attachments, Notifications & Moderation, Key Services) covering ~56 JPA entities + 14 enums
-  - [Sequence Diagrams (Final)](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagrams-(Final)) — 8 end-to-end workflows (onboarding, cancel/ban/lift, post fanout, For-You + bandit, feed search + mute, mentor-pair messaging, scheduled auto-completion, report + admin resolve)
+  - [Sequence Diagrams (Final)](https://github.com/bounswe/bounswe2026group7/wiki/Sequence-Diagrams-(Final)) — 12 end-to-end workflows: onboarding, cancel/ban/lift, post fanout, For-You + bandit, feed search + mute, mentor-pair messaging, scheduled auto-completion, report + admin resolve, **meeting lifecycle (schedule → confirm/decline → reschedule → reminders → auto-cancel)**, **end-mentorship + mentee rates mentor**, **task assign / submit / review cycle (APPROVED / NEEDS_REVISION)**, and **follow + Neo4j projection sync + FCM push fanout**
 - **Deployed Web App:** https://mymentornet.org
 - **Mobile Release:** [GitHub Release — final-milestone](https://github.com/bounswe/bounswe2026group7/releases/tag/final-milestone)
 
